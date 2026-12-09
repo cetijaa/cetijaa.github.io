@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecnologia e Infocracia · Material de estudo 3º ano</title>
+<style>:root{--p:#2b2d6e;--p2:#0f6b5c;--a:#7ee0c3;--soft:#ecedfb;--bg:#f4f5fa;--card:#ffffff;--ink:#1b1c2e;--mut:#5d6075;--line:#dfe1ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+a{color:var(--p)}
+header.hero{background:linear-gradient(150deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero .esc{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.hero h1{font-size:30px;margin:10px 0 6px}
+header.hero p{margin:6px 0 0;opacity:.95}
+header.hero .tag{display:inline-block;background:var(--a);color:var(--p);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:4px}
+header.hero svg.deco{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.18}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px}
+section{margin-top:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+h2{font-size:25px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--soft);border-left:5px solid var(--p)}
+.warn{background:#fff3e6;border-left:5px solid #e07a1f}
+.ask{background:#eef6ff;border-left:5px solid #2f6fd6}
+.ex{background:#effaf1;border-left:5px solid #2e9a4f}
+.box b.lb{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.frase{font-family:Georgia,serif;font-size:20px;line-height:1.4;color:var(--p);margin:6px 0 10px}
+.autor{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.autor .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif;border:3px solid var(--a)}
+.autor h3{font-size:21px}
+.autor small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+ul.pts{padding-left:20px;margin:8px 0}
+ul.pts li{margin:5px 0}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gl{display:grid;gap:8px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px}
+.gl b{color:var(--p)}
+details.fc{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.fc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary:before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--a);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+details.fc[open]{border-color:var(--p)}
+details.fc[open] summary:before{content:"✓";background:var(--p);color:#fff}
+details.fc .ans{padding:0 16px 14px 52px;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .qn{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.q p{margin:4px 0 10px}
+.opt{display:block;margin:7px 0;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.opt input:checked+span{border-color:#d33;background:#fdecec}
+.opt.ok input:checked+span{border-color:#2e9a4f;background:#e7f7ec}
+.opt.ok input:checked+span:after{content:"  ✔ Correta!";font-weight:800;color:#2e9a4f}
+.opt.no input:checked+span:after{content:"  ✘ Ainda não";font-weight:800;color:#d33}
+.q:has(.no input:checked) .opt.ok span{border-style:dashed;border-color:#2e9a4f}
+.q .fb{display:none;margin-top:10px}
+.q:has(input:checked) .fb{display:block}
+.q details.alt{margin-top:8px;font-size:15px;color:var(--mut)}
+.q details.alt summary{cursor:pointer}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--p);flex:0 0 22px;margin-top:3px}
+.tl{position:relative;padding-left:26px;margin:10px 0}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--a);border-radius:3px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--p);border:3px solid var(--bg)}
+.tl b{color:var(--p)}
+.tl small{display:block;color:var(--mut)}
+.res{background:var(--p);color:#fff;border-radius:20px;padding:18px}
+.res h2{color:#fff}
+.res li{margin:6px 0}
+.res b{color:var(--a)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--soft);color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+/* svg classes */
+.fp{fill:var(--p)}.fp2{fill:var(--p2)}.fa{fill:var(--a)}.fs{fill:var(--soft)}.fw{fill:#fff}.fi{fill:var(--ink)}.fm{fill:var(--mut)}.fn{fill:none}
+.sp{stroke:var(--p)}.sa{stroke:var(--a)}.si{stroke:var(--ink)}.sm{stroke:var(--mut)}.sw{stroke:#fff}
+.t{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+.tb{font-weight:700}.tc{text-anchor:middle}.ts{font-size:11px}.tl2{font-size:16px}.tg{font-family:Georgia,serif}
+.tw{fill:#fff}.tpp{fill:var(--p)}
+@media (min-width:640px){header.hero h1{font-size:38px}.gl{grid-template-columns:1fr 1fr}}
+@media print{nav.chips{display:none}.card,.q,figure{break-inside:avoid}details.fc .ans{display:block}}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div>
+<span class="tag">3º Ano · Material de estudo</span>
+<h1>Tecnologia, Saberes Situados e Infocracia</h1>
+<p>Verdade, vigilância, quem produz conhecimento, o direito ao descanso e a responsabilidade com o futuro.</p>
+</div><svg class="deco" viewBox="0 0 100 100"><rect x="26" y="8" width="48" height="84" rx="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="80" r="4" fill="#fff"/><path d="M36 30h28M36 42h28M36 54h18" stroke="#fff" stroke-width="5"/></svg></header>
+<div class="wrap">
+<nav class="chips"><a href="#plano">Como usar</a><a href="#mapa">Mapa</a><a href="#termos">Termos</a><a href="#han1">Han: verdade</a><a href="#han2">Han: vigilância</a><a href="#haraway">Haraway</a><a href="#harding">Harding</a><a href="#crary">Crary</a><a href="#jonas">Jonas</a><a href="#linha">Linha do tempo</a><a href="#cartoes">Cartões</a><a href="#prova">Na prova</a><a href="#treino">Treino</a><a href="#resumo">Resumo</a></nav>
+
+<section id="plano">
+<div class="kicker">Antes de tudo</div>
+<h2>Como usar este material</h2>
+<p>Estudar um pouco em dias diferentes funciona melhor do que estudar tudo de uma vez na véspera (isso se chama <b>repetição espaçada</b>). E testar a memória ensina mais do que só reler (isso é <b>prática de recuperação</b>).</p>
+<ol class="steps">
+<li><b>Dia 1 (20 min):</b> veja o <a href="#mapa">mapa</a> e estude os 3 primeiros textos. Olhe com calma cada desenho.</li>
+<li><b>Dia 2 (20 min):</b> estude os 3 últimos textos. Depois, <b>explique um autor em voz alta</b> para alguém de casa, sem olhar.</li>
+<li><b>Dia 3 (15 min):</b> faça os <a href="#cartoes">cartões de memória</a>. Tente responder antes de abrir. Anote os que errou.</li>
+<li><b>Véspera (15 min):</b> faça o <a href="#treino">treino</a>, revise os cartões que errou e leia o <a href="#resumo">resumo de 1 tela</a>.</li>
+</ol>
+<div class="box tip"><b class="lb">Dica de ouro</b>Em cada autor há uma pergunta "Pense nisso". Responda com suas palavras antes de seguir. Explicar o porquê faz a ideia grudar na memória.</div>
+</section>
+
+<section id="mapa"><div class="kicker">Visão geral</div><h2>O mapa da prova</h2>
+<p>Seis textos de filosofia contemporânea, em três blocos. Todos perguntam, de algum jeito: <b>como viver bem num mundo cheio de tecnologia?</b></p>
+<figure><svg viewBox="0 0 360 300">
+<g class="t tc">
+<rect x="6" y="6" width="348" height="88" rx="16" class="fs"/><text x="180" y="28" class="tb tpp tg tl2">1. Verdade e poder digital</text>
+<rect x="18" y="38" width="158" height="46" rx="10" class="fw"/><text x="97" y="57" class="tb tpp">Han I</text><text x="97" y="73" class="ts">informação ≠ verdade</text>
+<rect x="184" y="38" width="158" height="46" rx="10" class="fw"/><text x="263" y="57" class="tb tpp">Han II</text><text x="263" y="73" class="ts">vigilância voluntária</text>
+<rect x="6" y="104" width="348" height="88" rx="16" fill="#dff7ef"/><text x="180" y="126" class="tb tg tl2" fill="#0f6b5c">2. Quem produz conhecimento?</text>
+<rect x="18" y="136" width="158" height="46" rx="10" class="fw"/><text x="97" y="155" class="tb tpp">Haraway</text><text x="97" y="171" class="ts">saberes situados</text>
+<rect x="184" y="136" width="158" height="46" rx="10" class="fw"/><text x="263" y="155" class="tb tpp">Harding</text><text x="263" y="171" class="ts">objetividade forte</text>
+<rect x="6" y="202" width="348" height="88" rx="16" fill="#fff1d6"/><text x="180" y="224" class="tb tg tl2" fill="#8a5a00">3. Tempo e futuro</text>
+<rect x="18" y="234" width="158" height="46" rx="10" class="fw"/><text x="97" y="253" class="tb tpp">Crary</text><text x="97" y="269" class="ts">direito de descansar</text>
+<rect x="184" y="234" width="158" height="46" rx="10" class="fw"/><text x="263" y="253" class="tb tpp">Jonas</text><text x="263" y="269" class="ts">responsabilidade</text>
+</g></svg><figcaption>Volte a este mapa sempre que se perder.</figcaption></figure></section>
+<section id="termos"><div class="kicker">Palavras-chave</div><h2>Termos para conhecer antes</h2>
+<div class="gl"><div><b>Infocracia:</b> poder exercido pela circulação de informações, não pelos bons argumentos.</div><div><b>Narrativa:</b> modo de contar e ligar os fatos, dando sentido a eles.</div><div><b>Contexto:</b> situação em que algo acontece e que ajuda a entendê-lo.</div><div><b>Dados:</b> registros do que fazemos nas plataformas: cliques, curtidas, buscas, localização.</div><div><b>Neutro:</b> que não toma partido, sem ponto de vista.</div><div><b>Parcial:</b> que mostra apenas uma parte da realidade.</div><div><b>Situado:</b> ligado a um lugar, a um corpo e a um momento.</div><div><b>Objetividade:</b> busca de um conhecimento confiável e honesto.</div><div><b>Margem:</b> posição de quem fica fora dos centros de poder.</div><div><b>Cautela:</b> cuidado para evitar riscos.</div></div></section>
+
+<section id="han1">
+<div class="kicker">Texto 1 · Informação não é verdade</div>
+<div class="card">
+<div class="autor"><div class="av">H</div><div><h3>Byung-Chul Han</h3><small>nascido em 1959 · filósofo sul-coreano que vive na Alemanha · obra: <i>Infocracia</i></small></div></div>
+<div class="frase">“Informação não é o mesmo que verdade.”</div>
+<figure><svg viewBox="0 0 360 240">
+<rect x="4" y="4" width="170" height="232" rx="14" class="fs"/><rect x="186" y="4" width="170" height="232" rx="14" fill="#dff7ef"/>
+<text x="89" y="28" class="t tb tc tpp">INFORMAÇÃO</text><text x="271" y="28" class="t tb tc" fill="#0f6b5c">VERDADE</text>
+<g class="fp" opacity=".85"><rect x="20" y="50" width="34" height="18" rx="4" transform="rotate(-14 37 59)"/><rect x="70" y="44" width="40" height="18" rx="4" transform="rotate(10 90 53)"/><rect x="120" y="58" width="34" height="18" rx="4" transform="rotate(-6 137 67)"/>
+<rect x="30" y="92" width="44" height="18" rx="4" transform="rotate(16 52 101)"/><rect x="92" y="96" width="30" height="18" rx="4" transform="rotate(-20 107 105)"/><rect x="128" y="104" width="30" height="18" rx="4" transform="rotate(8 143 113)"/>
+<rect x="50" y="132" width="38" height="18" rx="4" transform="rotate(-8 69 141)"/><rect x="104" y="138" width="40" height="18" rx="4" transform="rotate(14 124 147)"/></g>
+<path d="M150 40 l-8 14 h8 l-6 14" class="fn" stroke="#e8a317" stroke-width="3"/>
+<g class="t tc ts"><text x="89" y="182">pedaços soltos</text><text x="89" y="197">rápida, sem contexto</text><text x="89" y="222" class="tb tpp">→ só REAGIMOS</text></g>
+<polyline points="206,130 236,70 268,110 300,58 334,96" class="fn" stroke="#0f6b5c" stroke-width="3"/>
+<g fill="#0f6b5c"><circle cx="206" cy="130" r="8"/><circle cx="236" cy="70" r="8"/><circle cx="268" cy="110" r="8"/><circle cx="300" cy="58" r="8"/><circle cx="334" cy="96" r="8"/></g>
+<g class="t tc ts"><text x="271" y="182">tempo, atenção</text><text x="271" y="197">e narrativa (fatos ligados)</text><text x="271" y="222" class="tb" fill="#0f6b5c">→ REFLETIMOS</text></g>
+</svg><figcaption>Pedaços soltos versus fatos ligados que fazem sentido.</figcaption></figure>
+<ul class="pts"><li>Recebemos <b>mais informação</b> do que nunca, mas isso não é mais <b>verdade</b>.</li><li>A <b>verdade</b> exige <b>tempo, atenção e narrativa</b> (ligar os fatos).</li><li>A <b>informação</b> chega em <b>pedaços soltos</b>, rápida e sem contexto.</li><li>Inundados de informação, deixamos de <b>refletir</b> e só <b>reagimos</b>.</li><li><b>Infocracia:</b> o que prende a atenção vale mais do que o que é verdadeiro.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Ler só a manchete de um vídeo de 15 segundos e comentar com raiva (reagir) versus ler a notícia inteira e checar outras fontes (refletir).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que informação é sempre falsa, nem que mais informação significa mais verdade.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Quantas mensagens você recebe por dia? Em quantas delas você para e reflete antes de reagir?</div>
+</div>
+</section>
+<section id="han2">
+<div class="kicker">Texto 2 · Quem nos vigia somos nós</div>
+<div class="card">
+<div class="autor"><div class="av">H</div><div><h3>Byung-Chul Han</h3><small>obra: <i>Infocracia</i></small></div></div>
+<div class="frase">“Ninguém nos obriga, e nos sentimos livres. É por isso que essa vigilância é tão eficaz.”</div>
+<figure><svg viewBox="0 0 360 240">
+<rect x="4" y="4" width="150" height="232" rx="14" class="fs"/><text x="79" y="28" class="t tb tc tpp">ANTES</text>
+<rect x="60" y="60" width="38" height="110" class="fp"/><rect x="50" y="44" width="58" height="22" class="fp"/><circle cx="79" cy="55" r="7" class="fa"/>
+<path d="M86 55 l60 30 v-60z" fill="#f3e9a0" opacity=".7"/>
+<g class="t tc ts"><text x="79" y="192">vigilância à força:</text><text x="79" y="207">polícia, câmeras</text><text x="79" y="222">(a pessoa sabe)</text></g>
+<text x="171" y="125" class="t tb tc tl2">→</text>
+<rect x="190" y="4" width="166" height="232" rx="14" fill="#dff7ef"/><text x="273" y="28" class="t tb tc" fill="#0f6b5c">HOJE</text>
+<rect x="200" y="62" width="58" height="88" rx="8" class="fp"/><rect x="205" y="70" width="48" height="64" rx="3" class="fa"/>
+<g class="t tb" font-size="10"><text x="208" y="86">♥ curtida</text><text x="208" y="102">⌕ busca</text><text x="208" y="118">⌖ local</text></g>
+<g fill="#0f6b5c"><circle cx="268" cy="80" r="4"/><circle cx="282" cy="74" r="4"/><circle cx="296" cy="68" r="4"/><circle cx="268" cy="110" r="4"/><circle cx="284" cy="104" r="4"/><circle cx="300" cy="96" r="4"/></g>
+<path d="M300 76 a16 16 0 0 1 30-6 a12 12 0 0 1 14 18 h-46 a10 10 0 0 1 2-12z" class="fp2"/>
+<text x="321" y="84" class="t ts tc tw tb">dados</text>
+<g class="t tc ts"><text x="273" y="172">entregamos por</text><text x="273" y="187">vontade própria</text><text x="273" y="207" class="tb">→ preveem e orientam</text><text x="273" y="222" class="tb">o que vamos querer</text></g>
+</svg><figcaption>Da torre de vigia ao celular no bolso.</figcaption></figure>
+<ul class="pts"><li>Antes: regimes vigiavam <b>à força</b>, com polícia e câmeras.</li><li>Hoje: entregamos dados <b>voluntariamente</b> (cliques, curtidas, buscas, localização).</li><li>Como nos <b>sentimos livres</b>, a vigilância é <b>mais eficaz</b>.</li><li>Os dados permitem <b>prever e orientar</b> o que vamos desejar, comprar e pensar.</li><li>Caminho de volta: <b>silêncio, privacidade</b> e decidir com calma.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Você comenta que quer um tênis e, horas depois, aparecem anúncios dele em todo aplicativo.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que a vigilância é feita só pelo Estado, que acabou ou que os dados não valem nada.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que uma vigilância que a gente <i>não sente</i> pode ser mais forte do que uma que a gente vê?</div>
+</div>
+</section>
+<section id="haraway">
+<div class="kicker">Texto 3 · Todo olhar vem de algum lugar</div>
+<div class="card">
+<div class="autor"><div class="av">H</div><div><h3>Donna Haraway</h3><small>nascida em 1944 · bióloga e filósofa estadunidense · obra: <i>Saberes localizados</i></small></div></div>
+<div class="frase">“Todo conhecimento é produzido por alguém, em algum lugar, com um corpo, uma história e interesses.”</div>
+<figure><svg viewBox="0 0 360 240">
+<rect x="4" y="4" width="150" height="232" rx="14" fill="#fdeaea"/><text x="79" y="28" class="t tb tc" fill="#b03030">"TRUQUE DE DEUS"</text>
+<path d="M30 90 q49-44 98 0 q-49 44-98 0z" class="fw" stroke="#b03030" stroke-width="3"/><circle cx="79" cy="90" r="16" fill="#b03030"/>
+<g class="t tc ts"><text x="79" y="150">olho que vê tudo</text><text x="79" y="165">de lugar nenhum</text><text x="79" y="180">(neutro, sem corpo)</text></g>
+<path d="M50 196 l58 30 M108 196 l-58 30" stroke="#b03030" stroke-width="4"/>
+<rect x="166" y="4" width="190" height="232" rx="14" fill="#dff7ef"/><text x="261" y="28" class="t tb tc" fill="#0f6b5c">SABERES SITUADOS</text>
+<rect x="241" y="96" width="40" height="40" rx="6" class="fa"/><text x="261" y="121" class="t ts tc tb">tema</text>
+<g fill="#0f6b5c"><circle cx="190" cy="60" r="11"/><circle cx="334" cy="60" r="11"/><circle cx="190" cy="176" r="11"/><circle cx="334" cy="176" r="11"/><circle cx="261" cy="196" r="11"/></g>
+<g stroke="#0f6b5c" stroke-width="2" stroke-dasharray="4 4"><line x1="198" y1="68" x2="241" y2="100"/><line x1="326" y1="68" x2="281" y2="100"/><line x1="198" y1="168" x2="241" y2="132"/><line x1="326" y1="168" x2="281" y2="132"/><line x1="261" y1="185" x2="261" y2="136"/></g>
+<g class="t tc ts"><text x="261" y="222">muitos olhares parciais, em conversa</text></g>
+</svg><figcaption>Ninguém vê de lugar nenhum. Conhecer melhor é juntar olhares.</figcaption></figure>
+<ul class="pts"><li>A ciência às vezes finge ver tudo de <b>lugar nenhum</b>: Haraway chama isso de <b>"truque de deus"</b>.</li><li>Todo saber é <b>situado</b>: tem autor, lugar, corpo, história e interesses. Por isso é <b>parcial</b>.</li><li>Isso <b>não quer dizer</b> que tudo é opinião!</li><li>A <b>verdadeira objetividade</b> = reconhecer de onde falamos + assumir responsabilidade + reunir muitos olhares.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um estudo sobre a seca feito só em escritório na capital versus um estudo que ouve também agricultores, técnicos e moradores da Chapada.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que a ciência deve ser abandonada, que tudo é opinião ou que o conhecimento só vale no lugar onde foi produzido.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Se "situado" não significa "só opinião", o que faz um saber situado ser confiável?</div>
+</div>
+</section>
+<section id="harding">
+<div class="kicker">Texto 4 · Quem está na margem enxerga outras coisas</div>
+<div class="card">
+<div class="autor"><div class="av">S</div><div><h3>Sandra Harding</h3><small>nascida em 1935 · filósofa estadunidense · ideia: <i>objetividade forte</i></small></div></div>
+<div class="frase">“A ciência melhora quando inclui vozes diferentes e examina todos os pontos de vista.”</div>
+<figure><svg viewBox="0 0 360 250">
+<circle cx="180" cy="125" r="118" fill="#dff7ef"/><circle cx="180" cy="125" r="56" class="fp"/>
+<text x="180" y="120" class="t tb tc tw">CENTRO</text><text x="180" y="136" class="t ts tc tw">do poder</text>
+<text x="180" y="30" class="t tb tc" fill="#0f6b5c">MARGEM</text>
+<g fill="#0f6b5c"><circle cx="72" cy="80" r="10"/><circle cx="62" cy="160" r="10"/><circle cx="296" cy="90" r="10"/><circle cx="292" cy="178" r="10"/><circle cx="180" cy="222" r="10"/></g>
+<g class="sp" stroke-width="2" fill="none"><path d="M82 84 L128 104"/><path d="M286 94 L234 110"/></g>
+<path d="M128 104 l-9-1 5 7z" class="fp"/><path d="M234 110 l9-4-2 8z" class="fp"/>
+<g class="t ts tc"><text x="72" y="56">vê o próprio mundo</text><text x="72" y="70">E o de quem manda</text>
+<text x="300" y="226">o centro tende a não</text><text x="300" y="240">ver o que não o atinge</text></g>
+</svg><figcaption>Quem está na margem precisa entender os dois mundos. Por isso enxerga mais.</figcaption></figure>
+<ul class="pts"><li>Quem está no <b>poder</b> tende a <b>não perceber</b> problemas que não o atingem.</li><li>Quem vive à <b>margem</b> precisa entender o próprio mundo <b>e</b> o de quem manda, e enxerga o que outros não veem.</li><li>Isso <b>não</b> quer dizer que a margem sempre tem razão. Quer dizer que sua experiência é <b>fonte valiosa</b> de perguntas.</li><li><b>Objetividade forte:</b> em vez de excluir vozes para parecer neutra, a ciência <b>inclui</b> e examina todos os pontos de vista.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Ao planejar uma praça, ouvir cadeirantes, idosos e mães com carrinho revela problemas (degraus, falta de sombra) que o projetista não via.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que quem está à margem tem sempre razão, nem que a ciência deve ser feita só por ela, excluindo os demais.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Que problema da sua escola a direção talvez não veja, mas os estudantes veem todos os dias?</div>
+</div>
+</section>
+<section id="crary">
+<div class="kicker">Texto 5 · O direito de descansar</div>
+<div class="card">
+<div class="autor"><div class="av">C</div><div><h3>Jonathan Crary</h3><small>nascido em 1951 · crítico estadunidense · obra: <i>24/7: capitalismo tardio e os fins do sono</i></small></div></div>
+<div class="frase">“Dormindo, não produzimos nem consumimos.”</div>
+<figure><svg viewBox="0 0 360 240">
+<circle cx="140" cy="120" r="100" class="fs sp" stroke-width="4"/>
+<path d="M140 120 L140 20 A100 100 0 0 0 53 70 Z" class="fp"/>
+<path d="M98 50 a14 14 0 1 0 14 18 a11 11 0 1 1 -14 -18z" class="fa"/><text x="104" y="92" class="t ts tc tw tb">sono</text>
+<g class="si" stroke-width="3"><line x1="140" y1="120" x2="140" y2="60"/><line x1="140" y1="120" x2="186" y2="138"/></g><circle cx="140" cy="120" r="6" class="fi"/>
+<text x="150" y="190" class="t tb tc tpp">24/7</text>
+<g class="t ts tb tw">
+<rect x="236" y="24" width="112" height="28" rx="14" fill="#e84a5f"/><text x="250" y="43">🔔 notificação</text>
+<rect x="244" y="64" width="104" height="28" rx="14" fill="#e84a5f"/><text x="256" y="83">🛒 compre já</text>
+<rect x="236" y="104" width="112" height="28" rx="14" fill="#e84a5f"/><text x="250" y="123">📈 mercado on</text>
+<rect x="244" y="144" width="104" height="28" rx="14" fill="#e84a5f"/><text x="256" y="163">▶ mais um vídeo</text></g>
+<text x="292" y="200" class="t ts tc">pressão para</text><text x="292" y="214" class="t ts tc">ficar sempre ligado</text>
+</svg><figcaption>Um relógio que nunca para. A fatia do sono é o tempo que não pertence ao mercado.</figcaption></figure>
+<ul class="pts"><li>O mundo <b>nunca desliga</b>: telas, notificações e mercados funcionam <b>24 horas, 7 dias</b>.</li><li>O <b>sono</b> é um dos poucos momentos em que <b>ninguém consegue nos explorar</b>: não produzimos nem consumimos.</li><li>Por isso há <b>pressão</b> para dormir menos e ficar sempre conectado.</li><li>Defender o sono = <b>resistência</b>: um tempo fora do mercado para recuperar o corpo, sonhar e imaginar outro mundo.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Ficar até as 3h da manhã rolando vídeos não é "descanso": você continua consumindo e gerando dados.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que dormir faz ganhar mais dinheiro, que o sono é proibido por lei ou que as telas ajudam a dormir.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que Crary chama o simples ato de dormir de "resistência"? Resistência contra o quê?</div>
+</div>
+</section>
+<section id="jonas">
+<div class="kicker">Texto 6 · Poder grande, responsabilidade maior</div>
+<div class="card">
+<div class="autor"><div class="av">J</div><div><h3>Hans Jonas</h3><small>1903 a 1993 · filósofo alemão · obra: <i>O princípio responsabilidade</i></small></div></div>
+<div class="frase">“Aja de modo que as consequências das suas ações permitam a continuidade de uma vida humana digna no futuro.”</div>
+<figure><svg viewBox="0 0 360 240">
+<rect x="0" y="0" width="360" height="240" rx="14" fill="#e3f1f2"/>
+<g fill="none" class="sp"><circle cx="180" cy="120" r="34" stroke-width="4"/><circle cx="180" cy="120" r="64" stroke-width="3" opacity=".75"/><circle cx="180" cy="120" r="94" stroke-width="2.5" opacity=".55"/><circle cx="180" cy="120" r="124" stroke-width="2" opacity=".35"/></g>
+<circle cx="180" cy="120" r="18" class="fp"/><text x="180" y="124" class="t ts tc tw tb">hoje</text>
+<g class="t ts tb tc"><rect x="148" y="74" width="64" height="16" rx="8" class="fw"/><text x="180" y="86">quem está perto</text>
+<rect x="150" y="44" width="60" height="16" rx="8" class="fw"/><text x="180" y="56">milhões</text>
+<rect x="128" y="14" width="104" height="16" rx="8" class="fa"/><text x="180" y="26">gerações futuras</text></g>
+<rect x="12" y="186" width="336" height="44" rx="10" class="fp"/>
+<text x="180" y="204" class="t ts tc tw tb">Na dúvida: imagine primeiro o PIOR</text><text x="180" y="220" class="t ts tc tw">e aja com cautela (não só com entusiasmo)</text>
+</svg><figcaption>Como uma pedra no lago: a técnica de hoje espalha efeitos até quem ainda nem nasceu.</figcaption></figure>
+<ul class="pts"><li>Antes: técnica <b>limitada</b>, efeitos só em quem estava <b>perto</b>.</li><li>Hoje: a tecnologia é tão poderosa que atinge <b>milhões</b> e as <b>gerações futuras</b>.</li><li>Por isso, a <b>ética precisa crescer junto</b> com o poder da técnica.</li><li>Princípio: agir para garantir uma <b>vida humana digna no futuro</b>. Na dúvida, imaginar o <b>pior</b> e ter <b>cautela</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Antes de liberar um agrotóxico novo, testar bem os efeitos no rio e na saúde, mesmo que atrase a venda.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que toda tecnologia é ruim e deve ser evitada, nem que a ética só julga o passado.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Pense numa tecnologia nova (IA, por exemplo). Qual seria o "pior cenário" que Jonas pediria para imaginar?</div>
+</div>
+</section>
+<section id="linha"><div class="kicker">Contexto</div><h2>Linha do tempo</h2>
+<p>Todos são pensadores dos séculos XX e XXI. Quatro ainda estão vivos e escrevendo sobre o nosso tempo.</p><div class="tl"><div><b>1903 a 1993</b> · Hans Jonas<small>O princípio responsabilidade (1979)</small></div><div><b>nascida em 1935</b> · Sandra Harding<small>objetividade forte</small></div><div><b>nascida em 1944</b> · Donna Haraway<small>saberes situados, "truque de deus"</small></div><div><b>nascido em 1951</b> · Jonathan Crary<small>24/7: o fim do sono</small></div><div><b>nascido em 1959</b> · Byung-Chul Han<small>Infocracia</small></div></div></section>
+<section id="cartoes"><div class="kicker">Prática de recuperação</div><h2>Cartões de memória</h2>
+<p>Leia a pergunta, <b>responda de cabeça</b> (ou em voz alta) e só então toque para conferir. Errou? Volte nele amanhã.</p>
+<details class="fc"><summary>Para Han, qual a diferença entre informação e verdade?</summary><div class="ans"><b>Verdade</b>: tempo, atenção e narrativa. <b>Informação</b>: pedaços soltos, rápida, sem contexto.</div></details><details class="fc"><summary>O que é infocracia?</summary><div class="ans">Poder em que a <b>circulação de informações</b>, e não os bons argumentos, comanda a vida social.</div></details><details class="fc"><summary>Por que a vigilância atual é tão eficaz, para Han?</summary><div class="ans">Porque entregamos dados <b>voluntariamente</b> e nos <b>sentimos livres</b>.</div></details><details class="fc"><summary>O que é o "truque de deus" de Haraway?</summary><div class="ans">A ciência fingir ver <b>tudo de lugar nenhum</b>: neutra, sem corpo e sem história.</div></details><details class="fc"><summary>"Saber situado" significa que tudo é opinião?</summary><div class="ans"><b>Não.</b> Significa reconhecer de onde se fala, assumir responsabilidade e juntar olhares parciais.</div></details><details class="fc"><summary>Por que quem está à margem enxerga mais, segundo Harding?</summary><div class="ans">Porque precisa entender <b>o próprio mundo e o de quem manda</b>.</div></details><details class="fc"><summary>O que é a "objetividade forte"?</summary><div class="ans">Melhorar a ciência <b>incluindo vozes diferentes</b> e examinando todos os pontos de vista.</div></details><details class="fc"><summary>Por que defender o sono é resistência, para Crary?</summary><div class="ans">Porque no sono <b>não produzimos nem consumimos</b>: é um tempo fora do mercado.</div></details><details class="fc"><summary>Por que a ética precisa crescer com a tecnologia, para Jonas?</summary><div class="ans">Porque o poder técnico atual atinge <b>milhões e as gerações futuras</b>.</div></details><details class="fc"><summary>Qual a regra de Jonas em caso de dúvida?</summary><div class="ans"><b>Imaginar primeiro o pior</b> e agir com <b>cautela</b>.</div></details></section>
+
+<section id="prova">
+<div class="kicker">Na hora da prova</div>
+<h2>Método dos 4 passos</h2>
+<p>Na prova, <b>cada texto traz a resposta</b>. Quem estudou entende mais rápido, mas quem lê bem acerta. Use este roteiro em cada questão:</p>
+<ol class="steps">
+<li><b>Leia o comando primeiro.</b> Antes do texto, veja o que a questão pede: "ideia central", "segundo o texto", "na ordem". Assim você lê o texto já sabendo o que procurar.</li>
+<li><b>Ache a frase-prova.</b> Volte ao texto e sublinhe a frase que responde. Se não encontra uma frase que sustente a alternativa, desconfie dela.</li>
+<li><b>Elimine as extremas.</b> Alternativas com <b>sempre, nunca, só, exclusivamente, qualquer, todo</b> costumam exagerar o que o autor disse. Corte também as que <b>invertem</b> a ideia.</li>
+<li><b>Questões de ordem: numere.</b> Quando pedir "nessa ordem", escreva 1, 2, 3 em cima de cada ação da situação e só depois olhe as alternativas.</li>
+</ol>
+<div class="box warn"><b class="lb">Pegadinha clássica</b>Uma alternativa pode usar palavras do texto e mesmo assim dizer o contrário dele. Leia a alternativa inteira, até o fim.</div>
+</section>
+
+<section id="treino"><div class="kicker">Simulado</div><h2>Treino no estilo da prova</h2>
+<p>Questões novas, no mesmo formato da prova. Toque em uma alternativa para ver se acertou.</p>
+<div class="q"><div class="qn">TREINO 01</div><p>Segundo Han, uma pessoa que passa o dia recebendo centenas de notificações tende a:</p><label class="opt no"><input type="radio" name="q1"><span>A) refletir mais sobre cada assunto.</span></label><label class="opt no"><input type="radio" name="q1"><span>B) encontrar a verdade com mais facilidade.</span></label><label class="opt no"><input type="radio" name="q1"><span>C) entender melhor o contexto dos fatos.</span></label><label class="opt no"><input type="radio" name="q1"><span>D) ganhar mais tempo para a atenção.</span></label><label class="opt ok"><input type="radio" name="q1"><span>E) reagir em vez de refletir.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Inundados por informação, <b>perdemos a capacidade de refletir</b> e passamos apenas a reagir.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. Inundados por informação, <b>perdemos a capacidade de refletir</b> e passamos apenas a reagir.</details></div><div class="q"><div class="qn">TREINO 02</div><p>Na infocracia, segundo Han, ganha mais força aquilo que:</p><label class="opt ok"><input type="radio" name="q2"><span>A) prende a nossa atenção.</span></label><label class="opt no"><input type="radio" name="q2"><span>B) é mais verdadeiro.</span></label><label class="opt no"><input type="radio" name="q2"><span>C) tem os melhores argumentos.</span></label><label class="opt no"><input type="radio" name="q2"><span>D) foi checado por várias fontes.</span></label><label class="opt no"><input type="radio" name="q2"><span>E) exige mais tempo de leitura.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Na infocracia, <b>o que prende a atenção</b> vale mais do que o que é verdadeiro.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Na infocracia, <b>o que prende a atenção</b> vale mais do que o que é verdadeiro.</details></div><div class="q"><div class="qn">TREINO 03</div><p>Um aplicativo gratuito pede acesso à localização, contatos e câmera, e o usuário aceita tudo sem ler. Para Han, essa cena mostra que:</p><label class="opt no"><input type="radio" name="q3"><span>A) a vigilância só existe quando há polícia.</span></label><label class="opt ok"><input type="radio" name="q3"><span>B) entregamos dados por vontade própria, sentindo-nos livres.</span></label><label class="opt no"><input type="radio" name="q3"><span>C) os dados não têm nenhum valor.</span></label><label class="opt no"><input type="radio" name="q3"><span>D) o usuário foi obrigado à força.</span></label><label class="opt no"><input type="radio" name="q3"><span>E) a vigilância acabou nos dias de hoje.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Ninguém obrigou: ele aceitou <b>voluntariamente</b>, e é justamente por isso que a vigilância é eficaz.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. Ninguém obrigou: ele aceitou <b>voluntariamente</b>, e é justamente por isso que a vigilância é eficaz.</details></div><div class="q"><div class="qn">TREINO 04</div><p>Um cientista diz: "Minha pesquisa é totalmente neutra, vejo o problema de fora, sem nenhum ponto de vista". Haraway chamaria isso de:</p><label class="opt no"><input type="radio" name="q4"><span>A) objetividade forte.</span></label><label class="opt no"><input type="radio" name="q4"><span>B) saber situado.</span></label><label class="opt ok"><input type="radio" name="q4"><span>C) truque de deus.</span></label><label class="opt no"><input type="radio" name="q4"><span>D) infocracia.</span></label><label class="opt no"><input type="radio" name="q4"><span>E) princípio responsabilidade.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Fingir ver tudo de lugar nenhum, sem corpo e sem história, é o <b>"truque de deus"</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Fingir ver tudo de lugar nenhum, sem corpo e sem história, é o <b>"truque de deus"</b>.</details></div><div class="q"><div class="qn">TREINO 05</div><p>Para Haraway, a verdadeira objetividade nasce quando:</p><label class="opt no"><input type="radio" name="q5"><span>A) fingimos não ter ponto de vista.</span></label><label class="opt no"><input type="radio" name="q5"><span>B) aceitamos que tudo é apenas opinião.</span></label><label class="opt no"><input type="radio" name="q5"><span>C) um único olhar decide pelos outros.</span></label><label class="opt ok"><input type="radio" name="q5"><span>D) reconhecemos de onde falamos e reunimos olhares parciais.</span></label><label class="opt no"><input type="radio" name="q5"><span>E) abandonamos a ciência.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Objetividade = reconhecer de onde se fala, assumir responsabilidade e juntar muitos olhares em conversa.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Objetividade = reconhecer de onde se fala, assumir responsabilidade e juntar muitos olhares em conversa.</details></div><div class="q"><div class="qn">TREINO 06</div><p>Uma pesquisa sobre transporte público ouve trabalhadoras que pegam três ônibus por dia e descobre problemas que os técnicos nunca tinham notado. Isso se aproxima da ideia de:</p><label class="opt ok"><input type="radio" name="q6"><span>A) Harding, sobre a experiência de quem está na margem.</span></label><label class="opt no"><input type="radio" name="q6"><span>B) Crary, sobre o direito ao sono.</span></label><label class="opt no"><input type="radio" name="q6"><span>C) Han, sobre a vigilância voluntária.</span></label><label class="opt no"><input type="radio" name="q6"><span>D) Jonas, sobre as gerações futuras.</span></label><label class="opt no"><input type="radio" name="q6"><span>E) Haraway, sobre o truque de deus.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Harding, quem vive à <b>margem</b> enxerga problemas que passam despercebidos a quem decide.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Para Harding, quem vive à <b>margem</b> enxerga problemas que passam despercebidos a quem decide.</details></div><div class="q"><div class="qn">TREINO 07</div><p>Sobre a "objetividade forte" de Harding, é correto afirmar que:</p><label class="opt no"><input type="radio" name="q7"><span>A) quem está à margem sempre tem razão.</span></label><label class="opt no"><input type="radio" name="q7"><span>B) a ciência deve excluir as vozes diferentes.</span></label><label class="opt no"><input type="radio" name="q7"><span>C) todos devem pensar da mesma forma.</span></label><label class="opt no"><input type="radio" name="q7"><span>D) a ciência deixa de buscar a verdade.</span></label><label class="opt ok"><input type="radio" name="q7"><span>E) a ciência melhora ao incluir e examinar pontos de vista diversos.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>A objetividade forte <b>inclui</b> vozes e examina todas. Atenção: o texto diz que a margem <b>não</b> tem sempre razão.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. A objetividade forte <b>inclui</b> vozes e examina todas. Atenção: o texto diz que a margem <b>não</b> tem sempre razão.</details></div><div class="q"><div class="qn">TREINO 08</div><p>Uma estudante decide desligar o celular às 22h para dormir bem. Para Crary, essa atitude:</p><label class="opt no"><input type="radio" name="q8"><span>A) é inútil, pois o sono não tem valor.</span></label><label class="opt ok"><input type="radio" name="q8"><span>B) é uma forma de resistência, guardando um tempo fora do mercado.</span></label><label class="opt no"><input type="radio" name="q8"><span>C) prejudica a sua capacidade de consumir mais.</span></label><label class="opt no"><input type="radio" name="q8"><span>D) só faz sentido para quem trabalha à noite.</span></label><label class="opt no"><input type="radio" name="q8"><span>E) é proibida pelas regras do mercado.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Defender o sono é <b>resistência</b>: um tempo em que não produzimos nem consumimos.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. Defender o sono é <b>resistência</b>: um tempo em que não produzimos nem consumimos.</details></div><div class="q"><div class="qn">TREINO 09</div><p>Para Hans Jonas, a principal diferença entre a técnica antiga e a atual é que:</p><label class="opt no"><input type="radio" name="q9"><span>A) a antiga era mais perigosa.</span></label><label class="opt no"><input type="radio" name="q9"><span>B) a atual é sempre prejudicial.</span></label><label class="opt no"><input type="radio" name="q9"><span>C) a ética não se aplica à técnica atual.</span></label><label class="opt ok"><input type="radio" name="q9"><span>D) o poder da atual atinge até as gerações futuras.</span></label><label class="opt no"><input type="radio" name="q9"><span>E) a atual dispensa qualquer cuidado.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Hoje as decisões podem afetar <b>milhões</b> e <b>quem ainda nem nasceu</b>. Por isso a ética deve crescer junto.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Hoje as decisões podem afetar <b>milhões</b> e <b>quem ainda nem nasceu</b>. Por isso a ética deve crescer junto.</details></div><div class="q"><div class="qn">TREINO 10</div><p>O que Crary e Han têm em comum?</p><label class="opt no"><input type="radio" name="q10"><span>A) Ambos defendem ficar conectado 24 horas.</span></label><label class="opt no"><input type="radio" name="q10"><span>B) Ambos dizem que a tecnologia é neutra.</span></label><label class="opt ok"><input type="radio" name="q10"><span>C) Ambos valorizam tempos de pausa (silêncio, descanso) contra a pressão digital.</span></label><label class="opt no"><input type="radio" name="q10"><span>D) Ambos afirmam que os dados não têm valor.</span></label><label class="opt no"><input type="radio" name="q10"><span>E) Ambos defendem a velocidade acima da reflexão.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Han propõe recuperar o <b>silêncio e a calma</b>; Crary defende o <b>sono</b>. Os dois resistem ao mundo que nunca desliga.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Han propõe recuperar o <b>silêncio e a calma</b>; Crary defende o <b>sono</b>. Os dois resistem ao mundo que nunca desliga.</details></div></section>
+<section id="checklist"><div class="kicker">Autoavaliação</div><h2>Eu já sei...</h2>
+<div class="card check"><label><input type="checkbox"><span>Explicar por que informação não é verdade (Han).</span></label><label><input type="checkbox"><span>Dizer por que a vigilância voluntária é mais eficaz.</span></label><label><input type="checkbox"><span>Explicar o "truque de deus" e o saber situado (Haraway).</span></label><label><input type="checkbox"><span>Explicar a objetividade forte, sem dizer que a margem sempre tem razão (Harding).</span></label><label><input type="checkbox"><span>Dizer por que o sono é resistência (Crary).</span></label><label><input type="checkbox"><span>Enunciar o princípio responsabilidade e a regra da cautela (Jonas).</span></label></div>
+<p style="font-size:15px;color:var(--mut)">Ficou alguma sem marcar? Volte na seção daquele autor.</p></section>
+<section id="resumo"><div class="res"><div class="kicker" style="color:var(--a)">Leia na véspera</div><h2>Resumo de 1 tela</h2><ul><li><b>Han I:</b> verdade = tempo, atenção, narrativa. Informação = pedaços soltos. Infocracia: vence o que prende a atenção.</li><li><b>Han II:</b> hoje nos vigiamos entregando dados por vontade própria. Saída: silêncio, privacidade, calma.</li><li><b>Haraway:</b> "truque de deus" = ver de lugar nenhum. Todo saber é situado (não é só opinião). Objetividade = juntar olhares.</li><li><b>Harding:</b> a margem vê os dois mundos. Objetividade forte = incluir vozes. A margem NÃO tem sempre razão.</li><li><b>Crary:</b> mundo 24/7. Dormir = não produzir nem consumir = resistência.</li><li><b>Jonas:</b> poder técnico enorme → ética maior. Pensar nas gerações futuras. Na dúvida, imaginar o pior e ter cautela.</li><li><b>Na prova:</b> comando primeiro, frase-prova no texto, cortar "sempre/nunca/só", desconfiar de exageros.</li></ul></div></section>
+<footer>Bons estudos e boa prova! 📚<br>Material de apoio · 3º Ano · Filosofia</footer>
+</div></body></html>

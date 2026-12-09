@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Filosofia · Minhas notas e material de estudo</title>
+<style>
+:root{--p:#1f3a6e;--bg:#f7f5ef;--card:#fffdf8;--ink:#1d2433;--mut:#5f6675;--line:#e3dfd2;--ruim:#b3261e;--bom:#1b7a43}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--p);color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:1.3rem}header p{margin:.3rem 0 0;color:#dbe4f7}
+main{max-width:760px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+h2{margin:0 0 .6rem;font-size:1.15rem;color:var(--p)}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:180px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px}
+button{font:inherit;padding:12px 18px;border:0;border-radius:8px;background:var(--p);color:#fff;font-weight:600}
+.mut{color:var(--mut);font-size:.9rem}
+.item{border-top:1px solid var(--line);padding:12px 0}.item:first-of-type{border-top:0}
+.disc{font-weight:700}.notas{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.nota{background:#f0ede2;border-radius:8px;padding:6px 10px;font-size:.9rem}
+.nota b{font-size:1.1rem}.ruim b{color:var(--ruim)}.bom b{color:var(--bom)}
+.aviso{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fdeceb;color:var(--ruim);font-size:.92rem}
+.ok{margin-top:8px;color:var(--bom);font-size:.92rem}
+.erro{color:var(--ruim)}
+h3{margin:1rem 0 .3rem;font-size:1rem}
+ul{list-style:none;padding:0;margin:0}li{padding:6px 0}
+a{color:var(--p);font-weight:600}
+</style></head><body>
+<header><h1>Filosofia · Prof. Nelson</h1><p>Consulte suas notas e estude para a Prova Final</p></header>
+<main>
+<section>
+<h2>Minhas notas</h2>
+<form id="f"><input id="mat" inputmode="numeric" autocomplete="off" placeholder="Digite sua matrícula (só números)"><button>Consultar</button></form>
+<p class="mut">Só você vê o seu resultado: ele só abre com a sua matrícula. Nada é guardado.</p>
+<div id="res"></div>
+</section>
+
+<section>
+<h2>Material de estudo · Prova Final</h2>
+<p class="mut">Guia completo: temas, glossário, cartões de memória e simulado com correção. Escolha o seu ano. O HTML funciona no celular, o PDF é para imprimir.</p>
+<ul>
+<li>1º ano: <a href="material/material_estudo_prova_final_1ano.html">abrir</a> · <a href="material/material_estudo_prova_final_1ano.pdf">PDF</a></li>
+<li>2º ano: <a href="material/material_estudo_prova_final_2ano.html">abrir</a> · <a href="material/material_estudo_prova_final_2ano.pdf">PDF</a></li>
+<li>3º ano: <a href="material/material_estudo_prova_final_3ano.html">abrir</a> · <a href="material/material_estudo_prova_final_3ano.pdf">PDF</a></li>
+</ul>
+</section>
+
+<section>
+<h2>Material de estudo · 3ª Unidade</h2>
+<ul>
+<li>1º ano · Filosofia medieval: <a href="material/material_estudo_filosofia_1ano_medieval.html">abrir</a></li>
+<li>2º ano · História e estética: <a href="material/material_estudo_filosofia_2ano_historia_estetica.html">abrir</a></li>
+<li>3º ano · Tecnologia e infocracia: <a href="material/material_estudo_filosofia_3ano_tecnologia_infocracia.html">abrir</a></li>
+</ul>
+</section>
+<section>
+<h2>Material de estudo · Sociedade, Pensamento e Geopolítica</h2>
+<p class="mut">Guia do ano todo: resumos das aulas, armadilhas comuns, simulado com correção comentada e exercícios. Use o botão "Só paralela" para ver só a 3ª Unidade.</p>
+<ul><li>Todas as turmas: <a href="material/material_estudo_spg.html">abrir o guia</a></li></ul>
+</section>
+
+</main>
+<script>
+const SAL='estojo-consulta-2026',enc=new TextEncoder(),$=id=>document.getElementById(id);
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=buf=>[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+let dados=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function consultar(mat){
+  dados=dados||await (await fetch('dados.json')).json();
+  const id=hex(await crypto.subtle.digest('SHA-256',enc.encode(SAL+':id:'+mat))).slice(0,24);
+  const reg=dados[id];if(!reg)return null;
+  const [iv,ct]=reg.split('.');
+  const base=await crypto.subtle.importKey('raw',enc.encode(mat),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode(SAL),iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(iv)},key,b64(ct))))}catch(e){return null}
+}
+const fmt=v=>typeof v==='number'?String(v).replace('.',','):v;
+function caixa(rot,v){
+  if(v==null)return `<span class="nota">${rot}: <b>—</b></span>`;
+  const cls=typeof v==='number'?(v<5?'ruim':'bom'):'';
+  return `<span class="nota ${cls}">${rot}: <b>${esc(fmt(v))}</b></span>`;
+}
+function mostrar(a){
+  const prim=a.nome.split(' ')[0];
+  let h=`<h3>Olá, ${esc(prim[0]+prim.slice(1).toLowerCase())}!</h3>`;
+  for(const it of a.itens){
+    const [u1,u2,u3]=it.un;
+    h+=`<div class="item"><div class="disc">${esc(it.disc)} <span class="mut">· turma ${esc(it.turma)}</span></div><div class="notas">${caixa('1ª un.',u1)}${caixa('2ª un.',u2)}${caixa('3ª un.',u3)}</div>`;
+    if(typeof u3==='number')h+=u3<5?`<div class="aviso">Abaixo de 5 na 3ª unidade. Use o material de estudo abaixo e prepare a Prova Final.</div>`:`<div class="ok">Dentro da média na 3ª unidade.</div>`;
+    else if(u3==null)h+=`<div class="mut">3ª unidade ainda sem nota lançada.</div>`;
+    h+='</div>';
+  }
+  $('res').innerHTML=h;
+}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();const mat=$('mat').value.replace(/\D/g,'');
+  if(!mat){$('res').innerHTML='<p class="erro">Digite sua matrícula.</p>';return}
+  $('res').innerHTML='<p class="mut">Procurando…</p>';
+  try{const a=await consultar(mat);
+    if(a)mostrar(a);else $('res').innerHTML='<p class="erro">Matrícula não encontrada. Confira os números ou fale com o professor.</p>';
+  }catch(err){$('res').innerHTML='<p class="erro">Não foi possível consultar agora. Tente de novo.</p>'}
+});
+</script></body></html>

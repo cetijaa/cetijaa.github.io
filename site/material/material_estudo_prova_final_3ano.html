@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova Final de Filosofia · Guia de estudo do 3º Ano</title>
+<style>:root{--p:#1f3a6e;--p2:#3b2a6b;--a:#f2c14e;--soft:#eaf0fb;--bg:#f7f5ef;--card:#fffdf8;--ink:#1d2433;--mut:#5f6675;--line:#e3dfd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+a{color:var(--p)}
+header.hero{background:linear-gradient(150deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero .esc{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.hero h1{font-size:30px;margin:10px 0 6px}
+header.hero p{margin:6px 0 0;opacity:.95}
+header.hero .tag{display:inline-block;background:var(--a);color:var(--p);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:4px}
+header.hero svg.deco{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.18}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px}
+section{margin-top:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+h2{font-size:25px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--soft);border-left:5px solid var(--p)}
+.warn{background:#fff3e6;border-left:5px solid #e07a1f}
+.ask{background:#eef6ff;border-left:5px solid #2f6fd6}
+.ex{background:#effaf1;border-left:5px solid #2e9a4f}
+.box b.lb{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.frase{font-family:Georgia,serif;font-size:20px;line-height:1.4;color:var(--p);margin:6px 0 10px}
+.autor{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.autor .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif;border:3px solid var(--a)}
+.autor h3{font-size:21px}
+.autor small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+ul.pts{padding-left:20px;margin:8px 0}
+ul.pts li{margin:5px 0}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gl{display:grid;gap:8px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px}
+.gl b{color:var(--p)}
+details.fc{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.fc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary:before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--a);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+details.fc[open]{border-color:var(--p)}
+details.fc[open] summary:before{content:"✓";background:var(--p);color:#fff}
+details.fc .ans{padding:0 16px 14px 52px;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .qn{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.q p{margin:4px 0 10px}
+.opt{display:block;margin:7px 0;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.opt input:checked+span{border-color:#d33;background:#fdecec}
+.opt.ok input:checked+span{border-color:#2e9a4f;background:#e7f7ec}
+.opt.ok input:checked+span:after{content:"  ✔ Correta!";font-weight:800;color:#2e9a4f}
+.opt.no input:checked+span:after{content:"  ✘ Ainda não";font-weight:800;color:#d33}
+.q:has(.no input:checked) .opt.ok span{border-style:dashed;border-color:#2e9a4f}
+.q .fb{display:none;margin-top:10px}
+.q:has(input:checked) .fb{display:block}
+.q details.alt{margin-top:8px;font-size:15px;color:var(--mut)}
+.q details.alt summary{cursor:pointer}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--p);flex:0 0 22px;margin-top:3px}
+.tl{position:relative;padding-left:26px;margin:10px 0}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--a);border-radius:3px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--p);border:3px solid var(--bg)}
+.tl b{color:var(--p)}
+.tl small{display:block;color:var(--mut)}
+.res{background:var(--p);color:#fff;border-radius:20px;padding:18px}
+.res h2{color:#fff}
+.res li{margin:6px 0}
+.res b{color:var(--a)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--soft);color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+/* svg classes */
+.fp{fill:var(--p)}.fp2{fill:var(--p2)}.fa{fill:var(--a)}.fs{fill:var(--soft)}.fw{fill:#fff}.fi{fill:var(--ink)}.fm{fill:var(--mut)}.fn{fill:none}
+.sp{stroke:var(--p)}.sa{stroke:var(--a)}.si{stroke:var(--ink)}.sm{stroke:var(--mut)}.sw{stroke:#fff}
+.t{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+.tb{font-weight:700}.tc{text-anchor:middle}.ts{font-size:11px}.tl2{font-size:16px}.tg{font-family:Georgia,serif}
+.tw{fill:#fff}.tpp{fill:var(--p)}
+@media (min-width:640px){header.hero h1{font-size:38px}.gl{grid-template-columns:1fr 1fr}}
+
+/* acréscimos do guia da prova final */
+.ut{background:var(--p);color:#fff;border-radius:18px;padding:16px 18px;margin-top:38px}
+.ut .kicker{color:var(--a)}
+.ut h2{color:#fff;margin-bottom:6px}
+.ut p{margin:4px 0 0}
+.chip-u{display:inline-block;font-size:12px;font-weight:800;color:var(--p);background:var(--soft);border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+table.mapa{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+table.mapa th,table.mapa td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.mapa th{background:var(--soft);color:var(--p)}
+table.mapa td a{font-weight:600}
+.lig{margin:8px 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lig b{color:var(--p)}
+.testlet{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:18px 0 6px}
+.testlet .tt{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.testlet p{margin:6px 0}
+.testlet .fonte{font-size:13px;color:var(--mut);font-style:italic}
+.so-print{display:none}
+.capa-print{display:none}
+@media print{
+ @page{size:A4;margin:13mm 14mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:10.5pt;line-height:1.42}
+ header.hero{display:none}
+ .capa-print{display:block;border-bottom:3px solid var(--p);padding-bottom:6px;margin-bottom:6px}
+ .capa-print .esc{font-size:9pt;color:var(--mut)}
+ .capa-print h1{font-size:22pt;color:var(--p);margin:4px 0 2px}
+ .capa-print p{margin:0}
+ nav.chips{display:none}
+ .wrap{max-width:none;padding:0}
+ section{margin-top:14px}
+ h2{font-size:16pt;margin:2px 0 6px}
+ .autor h3{font-size:13pt}
+ .frase{font-size:12pt}
+ .box{font-size:10pt;padding:7px 10px;margin:7px 0}
+ .card{padding:10px 12px;margin:8px 0;box-shadow:none;border-radius:10px}
+ .ut{break-after:avoid;margin-top:16px;border-radius:10px;padding:10px 14px}
+ .quebra{break-before:page}
+ .q,.box,.testlet,.lig,.gl div,.steps li,tr,.tl div,.autor,ul.pts li{break-inside:avoid}
+ .autor{break-after:avoid}
+ h2,.kicker{break-after:avoid}
+ .so-web{display:none!important}
+ .so-print{display:block}
+ .q{padding:8px 12px;margin:8px 0;border-radius:10px}
+ .q ol.alts{list-style:none;padding:0;margin:4px 0 0}
+ .q ol.alts li{margin:3px 0}
+ .steps li{padding:6px 10px 6px 44px}
+ .steps li:before{top:6px}
+ .gl{grid-template-columns:1fr 1fr}
+ .gl div{font-size:9.5pt;padding:6px 9px}
+ table.mapa,table.cmp{font-size:9.5pt}
+ .res{break-inside:avoid}
+ .check label{padding:4px}
+ footer{margin-top:16px}
+}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div>
+<span class="tag">3º Ano · Guia de estudo</span>
+<h1>Prova Final de Filosofia</h1>
+<p>Do mundo sem plano à infocracia: os dez temas que caem na prova, explicados, com cartões e simulado.</p>
+</div><svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="12" fill="#fff"/></svg></header>
+<div class="wrap">
+<div class="capa-print"><div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div><h1>Prova Final de Filosofia · 3º Ano</h1><p><b>Guia de estudo.</b> Do mundo sem plano à infocracia: os dez temas que caem na prova, explicados, com cartões e simulado.</p></div>
+<nav class="chips"><a href="#plano">Como usar</a><a href="#mapa">Mapa</a><a href="#termos">Termos</a><a href="#u1">Unidade 1</a><a href="#u2">Unidade 2</a><a href="#u3">Unidade 3</a><a href="#bloco-br">Brasileiro</a><a href="#pares">Pares</a><a href="#linha">Linha do tempo</a><a href="#cartoes">Cartões</a><a href="#metodo">Na prova</a><a href="#simulado">Simulado</a><a href="#autoteste">Eu já sei</a><a href="#resumo">Resumo</a></nav>
+<section id="plano"><div class="kicker">Antes de tudo</div>
+<h2>Como usar este guia</h2>
+<p>Estudar um pouco em dias diferentes funciona melhor do que estudar tudo na véspera. E <b>testar a memória</b> (responder antes de conferir) ensina mais do que só reler.</p>
+<ol class="steps"><li><b>Dia 1 (25 min):</b> leia o <a href="#mapa">mapa</a> e a <a href="#u1">Unidade 1</a>. Responda os "Pense nisso".</li><li><b>Dia 2 (25 min):</b> estude a <a href="#u2">Unidade 2</a>. Explique a alguém o que é a "banalidade do mal" sem usar a palavra "banal".</li><li><b>Dia 3 (25 min):</b> estude a <a href="#u3">Unidade 3</a> e o <a href="#bloco-br">bloco brasileiro</a>. Depois faça os <a href="#cartoes">cartões</a>.</li><li><b>Véspera (30 min):</b> faça o <a href="#simulado">simulado</a>, revise os <a href="#pares">pares que confundem</a> e leia o <a href="#resumo">resumo</a>.</li></ol>
+<div class="box tip"><b class="lb">Dica de ouro</b>Cada tema tem uma pergunta "Pense nisso". Responda com suas palavras antes de seguir: explicar o porquê faz a ideia grudar.</div>
+</section><section id="mapa"><div class="kicker">Visão geral</div><h2>O mapa da prova</h2>
+<p>A prova final tem <b>30 questões de múltipla escolha</b> (A a E) sobre o ano todo. As questões vêm em grupos: <b>um texto, três perguntas</b>. São três textos de cada unidade e, no fim, um <b>bloco brasileiro</b> com três questões que ligam um pensador brasileiro ao que vimos no ano.</p>
+<table class="mapa"><tr><th>Unidade 1<br><small>Crítica do platonismo e novos cínicos</small></th><td><a href="#darwin">Darwin: a vida sem plano prévio</a><br><a href="#kierkegaard">Kierkegaard: o indivíduo contra a multidão</a><br><a href="#thoreau">Thoreau e Gandhi: a desobediência civil</a></td></tr><tr><th>Unidade 2<br><small>Física, vida e mente no século XX</small></th><td><a href="#schrodinger">Schrödinger e Einstein: o gato na caixa</a><br><a href="#arendt">Hannah Arendt: Eichmann e a banalidade do mal</a><br><a href="#weil">Simone Weil: a fábrica, a atenção e a força</a></td></tr><tr><th>Unidade 3<br><small>Tecnologia e Infocracia</small></th><td><a href="#han">Byung-Chul Han: psicopolítica e infocracia</a><br><a href="#haraway">Donna Haraway e Sandra Harding: de onde se vê</a><br><a href="#crary-jonas">Jonathan Crary e Hans Jonas: sem pausa, com responsabilidade</a></td></tr><tr><th>Bloco brasileiro</th><td><a href="#nise">Nise da Silveira: cuidado, arte e escuta</a></td></tr></table>
+<div class="box warn"><b class="lb">Folha de respostas</b>As respostas vão na folha de bolinhas. Pinte a bolinha inteira e marque só uma letra por questão: marcas fracas ou duplas podem não ser lidas na correção.</div>
+<div class="box tip"><b class="lb">O texto ajuda você</b>Os textos da prova são novos, escritos a partir dos autores deste guia. Quem estudou os temas entende o texto muito mais rápido.</div>
+</section><section id="termos"><div class="kicker">Palavras-chave</div><h2>Termos para conhecer</h2>
+<div class="gl"><div><b>Seleção natural:</b> processo pelo qual os seres mais adaptados ao ambiente sobrevivem e deixam mais descendentes.</div><div><b>Essência fixa:</b> a ideia de que cada espécie tem uma forma eterna e imutável (leitura influente das Formas de Platão).</div><div><b>Existência:</b> para Kierkegaard, a vida concreta de cada indivíduo, que precisa escolher e responder por si.</div><div><b>Comunicação indireta:</b> escrever de modo a obrigar o leitor a pensar e decidir sozinho (pseudônimos, ironia).</div><div><b>Desobediência civil:</b> recusar publicamente, sem violência, uma lei injusta, aceitando a punição.</div><div><b>Experimento de pensamento:</b> caso imaginado para testar as consequências de uma teoria, sem precisar realizá-lo.</div><div><b>Indeterminismo:</b> ideia da física quântica de que certos eventos só têm probabilidades, não causas exatas.</div><div><b>Banalidade do mal:</b> expressão de Arendt: o mal enorme feito por gente comum que não pensa.</div><div><b>Atenção:</b> para Simone Weil, a capacidade de se voltar inteiramente para algo ou alguém.</div><div><b>Psicopolítica:</b> para Han, um poder que seduz e explora a liberdade em vez de proibir.</div><div><b>Infocracia:</b> poder exercido pela circulação de informações, não pelos bons argumentos.</div><div><b>Saber localizado:</b> conhecimento que reconhece de onde, de que corpo e de que lugar se vê.</div><div><b>Objetividade forte:</b> para Harding, escutar quem está à margem e questionar as próprias crenças de quem investiga.</div><div><b>24/7:</b> funcionamento sem pausa, 24 horas por dia, 7 dias por semana.</div><div><b>Princípio responsabilidade:</b> ética de Hans Jonas: agir de modo que a vida humana possa continuar na Terra.</div></div></section><div class="ut" id="u1"><div class="kicker">Unidade 1</div>
+<h2>Crítica do platonismo e novos cínicos</h2><p>No século XIX, a natureza perde o plano e a verdade deixa de ser coisa da multidão. Novos "cínicos" voltam a viver a filosofia.</p></div>
+<section id="darwin"><div class="kicker">Tema 1 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">C</div><div><h3>Charles Darwin</h3><small>1809 a 1882 · naturalista inglês · <i>A origem das espécies</i> (1859)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Formas que mudam</h3>
+
+<ul class="pts"><li>Darwin explica a enorme variedade de plantas e animais por <b>leis naturais</b>: variação, luta pela vida, herança e, sobretudo, a <b>seleção natural</b>.</li><li>Não é preciso um <b>plano</b> feito de antemão para cada espécie. Também não é puro acaso: há <b>leis</b>.</li><li>Mesmo assim, ele vê <b>grandeza</b> nessa visão: de começos simples surgiram formas belíssimas e variadas. A ciência não apaga a admiração.</li><li>As espécies <b>mudam</b> com o tempo. Isso desafia a ideia de <b>essências fixas</b>, que muitos associaram às Formas eternas de Platão.</li><li>Publicou só depois de uns vinte anos de pesquisa, quando a carta de Wallace (1858) mostrou que outro chegara à mesma ideia.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Bactérias que sobrevivem a um antibiótico se multiplicam, e a população fica resistente. É a seleção natural acontecendo diante de nós.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Darwin não diz que tudo é acaso sem lei, nem que a vida perde a beleza. E o alvo da crítica são as <b>essências imutáveis</b>, não a ciência ou a matemática.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Uma coisa pode ser grandiosa mesmo sem ter sido planejada? Dê um exemplo.</div>
+</div></section>
+<section id="kierkegaard"><div class="kicker">Tema 2 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">S</div><div><h3>Søren Kierkegaard</h3><small>1813 a 1855 · dinamarquês · escreveu com vários pseudônimos · o "moscardo de Copenhague"</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Ninguém pode existir por você</h3>
+
+<ul class="pts"><li>Para Kierkegaard, "a multidão é a inverdade": no meio da massa, <b>ninguém responde</b> por nada. Cada um se esconde atrás de "todo mundo".</li><li>A verdade que importa para a vida precisa ser <b>assumida pessoalmente</b> por cada <b>indivíduo</b>.</li><li>Por isso publicou livros sob <b>pseudônimos</b>, com pontos de vista diferentes: a <b>comunicação indireta</b> não entrega a resposta, força o leitor a <b>decidir por si</b>.</li><li>Inspirou-se em <b>Sócrates</b>, que também não dava respostas prontas e se dizia um "moscardo" que pica a cidade para acordá-la.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Num grupo de mensagens, alguém espalha um boato e todos repassam. Cada um pensa: "não fui eu que inventei". Kierkegaard diria: na multidão, a responsabilidade some.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>"inverdade" não quer dizer que a multidão mente de propósito, nem que votar é proibido. E os pseudônimos não são marketing nem fuga da censura: são método.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Em que situações você usa "todo mundo faz" como desculpa?</div>
+</div></section>
+<section id="thoreau"><div class="kicker">Tema 3 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">H</div><div><h3>Henry David Thoreau e Mohandas Gandhi</h3><small>Thoreau (1817 a 1862), <i>A desobediência civil</i> (1849) · Gandhi (1869 a 1948)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Recusar a lei injusta, à vista de todos</h3>
+
+<ul class="pts"><li>Em 1846, Thoreau se recusou a pagar um imposto porque o governo dos EUA apoiava a <b>escravidão</b> e uma <b>guerra</b> de conquista (México). Por isso dormiu uma noite preso em Concord.</li><li>A recusa é um ato de <b>consciência</b>, não de economia: ele não era contra todo imposto.</li><li>Ir para a <b>prisão</b> faz parte do gesto: todos ficam sabendo da recusa, e a injustiça da lei aparece. A desobediência civil é <b>aberta</b> e <b>não violenta</b>.</li><li>Vida simples em <b>Walden</b>, numa cabana à beira do lago: um "barril" moderno (herança cínica).</li><li><b>Gandhi</b> leu Thoreau. Na <b>Marcha do Sal</b> (1930), milhares produziram sal desafiando o monopólio britânico, sem violência e aceitando a prisão.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Martin Luther King Jr. e o movimento pelos direitos civis nos EUA também seguiram esse caminho: sentar no lugar proibido do ônibus e aceitar ser preso.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>desobediência civil não é crime comum, nem ato secreto, nem violência. E não serve para buscar fama ou lucro.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que aceitar a punição torna a desobediência mais forte, e não mais fraca?</div>
+</div></section>
+<div class="ut" id="u2"><div class="kicker">Unidade 2</div>
+<h2>Física, vida e mente no século XX</h2><p>A física quântica abala o determinismo; o século das guerras mostra o mal feito por gente comum e a força que transforma pessoas em coisas.</p></div>
+<section id="schrodinger"><div class="kicker">Tema 4 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">E</div><div><h3>Erwin Schrödinger e Albert Einstein</h3><small>Schrödinger (1887 a 1961), físico austríaco · Einstein (1879 a 1955)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Um experimento só de pensamento</h3>
+
+<ul class="pts"><li>Em 1935, Schrödinger imaginou um gato numa caixa fechada com um mecanismo ligado a um átomo que pode ou não se desintegrar.</li><li>É um <b>experimento de pensamento</b>: um caso <b>imaginado</b> para testar as consequências de uma teoria. Ninguém precisa (nem deve) fazê-lo de verdade.</li><li>Pela interpretação dominante da quântica, enquanto ninguém olha, o gato estaria "vivo e morto ao mesmo tempo". Schrödinger usou o exemplo para mostrar que isso fica <b>absurdo</b> no mundo do dia a dia: era uma <b>crítica</b>.</li><li>Einstein gostou: ele também duvidava que a física devesse parar no acaso. Frase atribuída a ele: <b>"Deus não joga dados"</b>.</li><li><b>Bohr</b>, que defendia a interpretação, teria respondido que não cabe a nós ditar a Deus como agir.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Perguntar "e se eu viajasse na velocidade da luz?" foi um experimento de pensamento de Einstein ainda jovem.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>o gato não era uma defesa da teoria, mas uma provocação contra ela. E não troque as frases: "Deus não joga dados" é de <b>Einstein</b>; a resposta, de <b>Bohr</b>.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que um exemplo absurdo pode ser um bom argumento?</div>
+</div></section>
+<section id="arendt"><div class="kicker">Tema 5 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">H</div><div><h3>Hannah Arendt</h3><small>1906 a 1975 · filósofa alemã, judia, refugiada nos EUA · <i>Eichmann em Jerusalém</i> (1963)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">O mal de quem não pensa</h3>
+
+<ul class="pts"><li>Em 1961, Arendt acompanhou o julgamento de <b>Eichmann</b>, que organizou o transporte de milhões de judeus para os campos de extermínio.</li><li>Esperava um monstro. Encontrou um funcionário comum, que falava por <b>frases feitas</b> e jargão de escritório.</li><li><b>Banalidade do mal</b>: "banal" não quer dizer pequeno. Quer dizer um mal <b>sem profundidade</b>, que vem da <b>falta de pensar</b>, de quem não se coloca no lugar do outro.</li><li>Pensar, para Arendt, é um <b>diálogo silencioso consigo mesmo</b>, como fazia Sócrates. Quem conversa consigo não quer virar alguém com quem não aguentaria conviver.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um funcionário aplica uma regra cruel e diz "só estou cumprindo ordens". Arendt veria aí a recusa de pensar.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a banalidade do mal não diminui os crimes, nem diz que Eichmann era um demônio, nem que o mal é natural. E o problema não é falta de estudo: é falta de <b>pensamento</b>.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que usar só frases prontas pode ser perigoso?</div>
+</div></section>
+<section id="weil"><div class="kicker">Tema 6 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">S</div><div><h3>Simone Weil</h3><small>1909 a 1943 · filósofa francesa · <i>A condição operária</i> e <i>A Ilíada ou o poema da força</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Viver o que se quer compreender</h3>
+
+<ul class="pts"><li>Professora de filosofia, Weil deixou o magistério em 1934 para trabalhar como <b>operária</b> por cerca de um ano. Queria <b>conhecer por dentro</b> a vida dos trabalhadores.</li><li>No diário de fábrica, nota que o pior não era o esforço físico, mas a <b>cadência</b>: o ritmo cronometrado, sem pausa, que <b>esgota a atenção</b> e impede de pensar.</li><li>Para ela, a <b>atenção</b> é a forma mais rara de generosidade.</li><li>No ensaio sobre a <i>Ilíada</i>, chama de <b>força</b> o que reduz um ser humano à condição de <b>coisa</b>. A guerra faz isso; a fábrica fazia de outro modo.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um atendente de telemarketing com metas por segundo e roteiro fixo vive algo parecido com a cadência que Weil descreveu.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Weil não foi à fábrica por dinheiro nem para chefiar, e a força não aparece só na guerra. Ela não culpa os operários.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Que atividades do seu dia deixam você "sem cabeça para pensar"? Por quê?</div>
+</div></section>
+<div class="ut" id="u3"><div class="kicker">Unidade 3</div>
+<h2>Tecnologia e Infocracia</h2><p>Telas, dados e redes mudam como sabemos, como descansamos e como somos governados. Quem enxerga? De onde? A que custo?</p></div>
+<section id="han"><div class="kicker">Tema 7 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">B</div><div><h3>Byung-Chul Han</h3><small>nascido em 1959 · filósofo sul-coreano que vive na Alemanha · <i>Psicopolítica</i> e <i>Infocracia</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">O poder que seduz</h3>
+
+<ul class="pts"><li>O poder de hoje não precisa proibir: ele <b>seduz</b>. Nos sentimos livres enquanto entregamos dados e atenção. É a <b>psicopolítica</b>.</li><li>Han compara a curtida a um <b>"amém"</b> e o celular a um objeto de devoção: obedecemos <b>sem perceber</b>, com prazer.</li><li><b>Infocracia</b>: governa quem controla a circulação de informações, não quem tem os melhores argumentos.</li><li>A informação é <b>aditiva</b>: uma se soma à outra, sem fim. A <b>verdade</b> precisa de <b>narrativa</b>, de ligar os fatos e dar sentido, o que pede tempo.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Rolar o feed por uma hora e não lembrar de nada é receber muita informação e nenhuma narrativa.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a comparação com o "amém" é metáfora, não religião de verdade; e Han não diz que toda informação é falsa. Mais dados não significam mais compreensão.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Qual a diferença entre saber muitas notícias sobre um assunto e entender esse assunto?</div>
+</div></section>
+<section id="haraway"><div class="kicker">Tema 8 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">D</div><div><h3>Donna Haraway e Sandra Harding</h3><small>Haraway (nascida em 1944), bióloga e filósofa · Harding (nascida em 1935), filósofa da ciência</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Nenhum olhar vem de lugar nenhum</h3>
+
+<ul class="pts"><li>Haraway critica o <b>"truque de deus"</b>: a pretensão de um olhar que veria tudo <b>de lugar nenhum</b>, sem corpo e sem ponto de vista.</li><li>Todo saber é <b>localizado</b> e <b>parcial</b>. Mas atenção: isso <b>não</b> quer dizer que tudo vira opinião. Saber de onde se vê torna o conhecimento <b>mais honesto e responsável</b>.</li><li>Harding propõe a <b>objetividade forte</b>: a ciência ganha objetividade quando <b>escuta quem está à margem</b> e põe em questão as <b>crenças</b> de quem investiga.</li><li>Isso não descarta instrumentos e dados técnicos: soma a eles outros pontos de vista.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um estudo sobre transporte feito só por quem anda de carro deixa de ver o que quem espera ônibus às 5h da manhã sabe. Ouvir essas pessoas deixa o estudo mais objetivo.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>saber localizado não é relativismo ("cada um tem sua verdade"). E objetividade forte não é dar razão total à margem nem fazer votação: é ampliar e examinar os pontos de vista.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que um mapa feito por satélite pode não mostrar tudo o que importa sobre um bairro?</div>
+</div></section>
+<section id="crary-jonas"><div class="kicker">Tema 9 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">J</div><div><h3>Jonathan Crary e Hans Jonas</h3><small>Crary (nascido em 1951), <i>24/7</i> (2013) · Jonas (1903 a 1993), <i>O princípio responsabilidade</i> (1979)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">O sono, a técnica e o futuro</h3>
+
+<ul class="pts"><li>Crary: o capitalismo atual quer funcionar <b>24/7</b>, sem pausa. O ser humano vira um aparelho em <b>"modo de espera"</b>: sempre disponível, nunca descansando de verdade.</li><li>O <b>sono</b> é um dos últimos tempos que não se deixam explorar; por isso está sob ataque.</li><li>Jonas: a técnica moderna tem efeitos que vão <b>longe no espaço e no tempo</b> (clima, energia nuclear, genética). A ética antiga pensava só no próximo e no agora.</li><li>Por isso ele propõe um novo imperativo: nossas ações não podem pôr em risco a <b>continuidade da vida humana</b> na Terra. Pensar nas <b>gerações futuras</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Dormir com o celular no travesseiro, acordando a cada notificação, é viver em "modo de espera".</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Crary não critica o sono nem elogia as máquinas; Jonas não condena toda técnica, mas pede <b>cautela</b> com o que não podemos desfazer.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Que decisão de hoje (sua ou da sua cidade) terá efeitos daqui a 50 anos?</div>
+</div></section><div class="ut" id="bloco-br"><div class="kicker">Bloco brasileiro</div>
+<h2>Nise da Silveira</h2><p>Psiquiatra alagoana (1905 a 1999). No hospital do Engenho de Dentro, no Rio, recusou tratamentos violentos e criou ateliês de pintura e modelagem para os internos.</p></div>
+<section id="nise"><div class="kicker">Tema 10 · Bloco brasileiro</div>
+<div class="card">
+<div class="autor"><div class="av">N</div><div><h3>Nise da Silveira</h3><small>1905 a 1999 · Maceió e Rio de Janeiro · fundou o Museu de Imagens do Inconsciente (1952)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Pincéis no lugar do choque</h3>
+
+<ul class="pts"><li>Nos anos 1940, recusou aplicar <b>eletrochoque</b> e <b>lobotomia</b>, tratamentos agressivos comuns na época.</li><li>Criou ateliês de <b>pintura e modelagem</b>. As obras mostravam o mundo interior de pessoas que muitas vezes não conseguiam falar.</li><li>Estudava as imagens com seriedade, para <b>compreender cada paciente</b>, e não só para "corrigi-lo".</li><li>Trouxe <b>animais</b> (cães e gatos) para o hospital como companheiros que ajudavam a criar vínculos.</li><li>O acervo virou o <b>Museu de Imagens do Inconsciente</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>O filme <i>Nise: o coração da loucura</i> (2016), com Glória Pires, conta essa história.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>os ateliês não eram decoração nem passatempo: eram forma de <b>conhecimento</b> e de cuidado. E Nise não abandonou a ciência: mudou o modo de fazê-la.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>O que muda quando um paciente é tratado como pessoa a escutar, e não como caso a consertar?</div>
+</div></section>
+<section><div class="kicker">Pontes com o ano</div><h2>Como ligar ao que estudamos</h2>
+<p>As questões do bloco brasileiro costumam pedir uma <b>ligação</b> com autores do ano. Treine estas:</p><div class="lig"><b>Nise e Hans Jonas:</b> cautela diante de técnicas agressivas e irreversíveis sobre pessoas vulneráveis.</div><div class="lig"><b>Nise e Sandra Harding:</b> ouvir quem está à margem (os internos) como <b>fonte de conhecimento</b>: objetividade forte.</div><div class="lig"><b>Nise e Simone Weil:</b> recusar a <b>força</b> que transforma uma pessoa em coisa; e praticar a <b>atenção</b> como generosidade.</div><div class="lig"><b>Nise e Arendt:</b> pensar no lugar do outro, em vez de aplicar a rotina "porque sempre foi assim".</div></section><section id="pares"><div class="kicker">Não troque os autores</div><h2>Pares que mais confundem</h2>
+<p>Muitas alternativas erradas trocam o que um autor disse pelo que outro disse. Compare:</p>
+<div class="card"><h3 style="font-size:19px;margin-bottom:8px">A física quântica</h3>
+<table class="cmp"><tr><th></th><th>Einstein</th><th>Bohr</th></tr><tr><th>Frase</th><td>"Deus não joga dados"</td><td>não cabe a nós ditar a Deus como agir</td></tr><tr><th>Posição</th><td>o acaso não é a última palavra</td><td>aceita o indeterminismo</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Tecnologia hoje</h3>
+<table class="cmp"><tr><th></th><th>Han</th><th>Crary</th></tr><tr><th>Ideia-chave</th><td>psicopolítica, infocracia</td><td>24/7, modo de espera</td></tr><tr><th>O que se perde</th><td>a narrativa, a verdade</td><td>o descanso, o sono</td></tr><tr><th>Como o poder age</th><td>seduz, faz sentir-se livre</td><td>exige disponibilidade sem pausa</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">De onde se vê</h3>
+<table class="cmp"><tr><th></th><th>Haraway</th><th>Harding</th></tr><tr><th>Ideia-chave</th><td>saberes localizados; truque de deus</td><td>objetividade forte</td></tr><tr><th>Proposta</th><td>assumir o lugar de onde se vê</td><td>incluir a margem e examinar pressupostos</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Contra a multidão e a máquina</h3>
+<table class="cmp"><tr><th></th><th>Kierkegaard</th><th>Arendt</th></tr><tr><th>Problema</th><td>a multidão dissolve a responsabilidade</td><td>a falta de pensamento produz o mal</td></tr><tr><th>Herança de Sócrates</th><td>comunicação indireta</td><td>pensar = diálogo consigo</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Pensar a força</h3>
+<table class="cmp"><tr><th></th><th>Thoreau</th><th>Simone Weil</th></tr><tr><th>Ideia-chave</th><td>desobediência civil</td><td>força, atenção</td></tr><tr><th>Gesto</th><td>recusar o imposto e ir à prisão</td><td>trabalhar na fábrica</td></tr></table></div></section><section id="linha"><div class="kicker">Contexto</div><h2>Linha do tempo do ano</h2>
+<div class="tl"><div><b>1846 / 1849</b> · Thoreau<small>noite na prisão; A desobediência civil</small></div><div><b>1846 a 1855</b> · Kierkegaard<small>o indivíduo; pseudônimos</small></div><div><b>1859</b> · Darwin<small>A origem das espécies</small></div><div><b>1930</b> · Gandhi<small>Marcha do Sal</small></div><div><b>1934 a 1935</b> · Simone Weil<small>um ano na fábrica</small></div><div><b>1935</b> · Schrödinger<small>o gato na caixa</small></div><div><b>anos 1940</b> · Nise da Silveira<small>ateliês do Engenho de Dentro</small></div><div><b>1961 / 1963</b> · Arendt<small>julgamento de Eichmann</small></div><div><b>1979</b> · Hans Jonas<small>O princípio responsabilidade</small></div><div><b>1988 / 1991</b> · Haraway e Harding<small>saberes localizados; objetividade forte</small></div><div><b>2013</b> · Crary<small>24/7</small></div><div><b>2014 / 2021</b> · Byung-Chul Han<small>Psicopolítica; Infocracia</small></div></div></section><section id="cartoes"><div class="kicker">Prática de recuperação</div><h2>Cartões de memória</h2>
+<p>Leia a pergunta, <b>responda de cabeça</b> e só então toque para conferir. Errou? Volte nele amanhã.</p><details class="fc"><summary>Como Darwin explica a variedade da vida?</summary><div class="ans">Por <b>leis naturais</b>, sobretudo a <b>seleção natural</b>.</div></details><details class="fc"><summary>Que ideia tradicional Darwin desafia?</summary><div class="ans">A de <b>essências fixas</b> das espécies.</div></details><details class="fc"><summary>Por que "a multidão é a inverdade"?</summary><div class="ans">Porque nela a <b>responsabilidade</b> some; ninguém responde por si.</div></details><details class="fc"><summary>Para que serviam os pseudônimos de Kierkegaard?</summary><div class="ans">Para a <b>comunicação indireta</b>: forçar o leitor a decidir por si, como Sócrates.</div></details><details class="fc"><summary>Por que Thoreau não pagou o imposto?</summary><div class="ans">Por <b>consciência</b>: o governo apoiava a escravidão e a guerra.</div></details><details class="fc"><summary>Por que aceitar a prisão?</summary><div class="ans">Assim a recusa fica <b>visível a todos</b> e expõe a lei injusta.</div></details><details class="fc"><summary>O que Gandhi herdou de Thoreau?</summary><div class="ans">A desobediência civil <b>pública e não violenta</b> (Marcha do Sal).</div></details><details class="fc"><summary>O que é um experimento de pensamento?</summary><div class="ans">Um caso <b>imaginado</b> para testar uma teoria.</div></details><details class="fc"><summary>O gato de Schrödinger era defesa ou crítica?</summary><div class="ans"><b>Crítica</b>: mostrava o absurdo da interpretação no cotidiano.</div></details><details class="fc"><summary>"Deus não joga dados" é de quem?</summary><div class="ans"><b>Einstein</b>. A resposta é atribuída a Bohr.</div></details><details class="fc"><summary>O que é a banalidade do mal?</summary><div class="ans">Um mal raso, de quem <b>deixou de pensar</b>.</div></details><details class="fc"><summary>O que é pensar para Arendt?</summary><div class="ans">Um <b>diálogo silencioso consigo mesmo</b>, como Sócrates.</div></details><details class="fc"><summary>O que era o mais duro na fábrica para Weil?</summary><div class="ans">A <b>cadência</b>: ritmo sem pausa que esgota a atenção.</div></details><details class="fc"><summary>Como Weil define a força?</summary><div class="ans">Aquilo que reduz alguém à condição de <b>coisa</b>.</div></details><details class="fc"><summary>O que é psicopolítica?</summary><div class="ans">Poder que <b>seduz</b> e nos faz sentir livres.</div></details><details class="fc"><summary>Informação x verdade em Han?</summary><div class="ans">Informação <b>se soma</b>; verdade precisa de <b>narrativa</b>.</div></details><details class="fc"><summary>O que é o "truque de deus"?</summary><div class="ans">Fingir ver tudo <b>de lugar nenhum</b>.</div></details><details class="fc"><summary>Saber localizado = tudo é opinião?</summary><div class="ans"><b>Não.</b> É saber honesto sobre de onde se vê.</div></details><details class="fc"><summary>O que é objetividade forte?</summary><div class="ans"><b>Escutar quem está à margem</b> e questionar as crenças de quem investiga.</div></details><details class="fc"><summary>O que é o "modo de espera" de Crary?</summary><div class="ans">Estar sempre <b>disponível</b>, sem descanso real.</div></details><details class="fc"><summary>Por que Jonas pede uma ética nova?</summary><div class="ans">A técnica tem efeitos <b>longe no espaço e no tempo</b>.</div></details><details class="fc"><summary>O que Nise recusou e o que criou?</summary><div class="ans">Recusou <b>eletrochoque e lobotomia</b>; criou <b>ateliês de arte</b>.</div></details></section><section id="metodo"><div class="kicker">Na hora da prova</div><h2>Como ler um texto com três questões</h2>
+<ol class="steps">
+<li><b>Leia as três perguntas antes do texto.</b> Assim você lê o texto já sabendo o que procurar.</li>
+<li><b>Ache a frase-prova.</b> Para cada pergunta, sublinhe no texto a frase que responde. Alternativa sem frase que a sustente é suspeita.</li>
+<li><b>Corte as que exageram ou invertem.</b> Palavras como <b>sempre, nunca, só, todo, qualquer</b> costumam exagerar o autor. Desconfie também da alternativa que diz o contrário do texto com as palavras do texto.</li>
+<li><b>Situação nova? Traduza.</b> Quando a pergunta traz um caso de hoje (uma aluna, uma cidade, um grêmio), pergunte: <i>qual conceito do autor esse caso mostra?</i> Só depois olhe as alternativas.</li>
+</ol>
+<div class="box warn"><b class="lb">Pegadinha clássica</b>A alternativa errada muitas vezes é verdadeira sobre <b>outro</b> autor do ano. Por isso vale estudar os <a href="#pares">pares que confundem</a>.</div>
+<div class="box tip"><b class="lb">Tempo</b>São 30 questões. Se travar numa, marque no caderno de prova e siga. Volte no fim.</div>
+</section><section id="simulado" class="quebra"><div class="kicker">Simulado</div><h2>Treino no estilo da prova</h2>
+<p>Textos novos, diferentes dos da prova, no mesmo formato: um texto e algumas perguntas. Toque numa alternativa para ver se acertou e por quê.</p>
+<div class="testlet"><div class="tt">TEXTO I · Unidade 1</div>
+<p>Na <i>Gaia Ciência</i>, Nietzsche conta a história de um louco que acende uma lanterna em plena manhã, corre ao mercado e grita: "Procuro Deus!". Os que ali estavam, que não acreditavam em Deus, riem dele. O louco então declara: "Deus morreu, e nós o matamos".</p><p>Ele pergunta como faremos agora, sem o antigo fundamento, para saber o que é alto e o que é baixo. E conclui que chegou cedo demais: o acontecimento ainda está a caminho, e as pessoas ainda não perceberam o que ele significa.</p><div class="fonte">Texto elaborado para este guia a partir de Nietzsche, A Gaia Ciência (1882), § 125.</div></div><div class="q"><div class="qn">QUESTÃO 01</div><p>A lanterna acesa em plena manhã lembra um gesto de qual filósofo estudado ao longo do Ensino Médio?</p><label class="opt no"><input type="radio" name="q1"><span>A) Tomás de Aquino, que respondia às objeções.</span></label><label class="opt ok"><input type="radio" name="q1"><span>B) Diógenes de Sinope, que procurava "um homem" com uma lamparina de dia.</span></label><label class="opt no"><input type="radio" name="q1"><span>C) Descartes, que comparava os animais a relógios.</span></label><label class="opt no"><input type="radio" name="q1"><span>D) Leibniz, que procurava duas folhas iguais.</span></label><label class="opt no"><input type="radio" name="q1"><span>E) Darwin, que observava uma margem de rio.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>A lamparina em pleno dia é o gesto cínico de <b>Diógenes</b>. Nietzsche o retoma para provocar.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. A lamparina em pleno dia é o gesto cínico de <b>Diógenes</b>. Nietzsche o retoma para provocar.</details></div><div class="q"><div class="qn">QUESTÃO 02</div><p>Segundo o texto, a "morte de Deus" é um problema principalmente porque:</p><label class="opt no"><input type="radio" name="q2"><span>A) prova que a ciência está errada.</span></label><label class="opt no"><input type="radio" name="q2"><span>B) obriga todos a frequentar o mercado.</span></label><label class="opt ok"><input type="radio" name="q2"><span>C) retira o fundamento que dava sentido e medida aos valores.</span></label><label class="opt no"><input type="radio" name="q2"><span>D) transforma os loucos em sábios.</span></label><label class="opt no"><input type="radio" name="q2"><span>E) impede o uso de lanternas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O louco pergunta como saber o que é "alto" e "baixo": cai o <b>fundamento dos valores</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. O louco pergunta como saber o que é "alto" e "baixo": cai o <b>fundamento dos valores</b>.</details></div><div class="q"><div class="qn">QUESTÃO 03</div><p>Os que riem do louco também não acreditam em Deus. Ele diz que chegou cedo demais porque eles:</p><label class="opt ok"><input type="radio" name="q3"><span>A) ainda não compreenderam as consequências daquilo que aceitaram.</span></label><label class="opt no"><input type="radio" name="q3"><span>B) estavam ocupados demais com o comércio para ouvir.</span></label><label class="opt no"><input type="radio" name="q3"><span>C) acreditavam firmemente em Deus.</span></label><label class="opt no"><input type="radio" name="q3"><span>D) preferiam a ciência de Darwin.</span></label><label class="opt no"><input type="radio" name="q3"><span>E) tinham medo de lanternas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Eles já não creem, mas <b>não perceberam o que isso significa</b>. É como na multidão de Kierkegaard: ninguém se pergunta por si.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Eles já não creem, mas <b>não perceberam o que isso significa</b>. É como na multidão de Kierkegaard: ninguém se pergunta por si.</details></div><div class="testlet"><div class="tt">TEXTO II · Unidade 2</div>
+<p>Em 1950, Alan Turing trocou a pergunta "as máquinas podem pensar?", que achava confusa, por um jogo. Um juiz conversa por escrito com duas "pessoas" escondidas: uma é humana, a outra é uma máquina. Se o juiz não conseguir distinguir qual é qual, diremos que a máquina passou no "jogo da imitação".</p><p>Turing previu que, em algumas décadas, as máquinas jogariam tão bem que falar em máquinas que pensam deixaria de causar estranheza.</p><div class="fonte">Texto elaborado para este guia a partir de Alan Turing, Computing Machinery and Intelligence (1950).</div></div><div class="q"><div class="qn">QUESTÃO 04</div><p>O jogo da imitação pode ser visto como:</p><label class="opt no"><input type="radio" name="q4"><span>A) uma experiência de química sobre a matéria.</span></label><label class="opt no"><input type="radio" name="q4"><span>B) uma prova de que as máquinas sentem dor.</span></label><label class="opt ok"><input type="radio" name="q4"><span>C) um teste que usa a conversa para avaliar a inteligência.</span></label><label class="opt no"><input type="radio" name="q4"><span>D) uma regra para proibir computadores.</span></label><label class="opt no"><input type="radio" name="q4"><span>E) um método para medir a velocidade da luz.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Turing troca uma pergunta vaga por um <b>teste</b> baseado na <b>conversa</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Turing troca uma pergunta vaga por um <b>teste</b> baseado na <b>conversa</b>.</details></div><div class="q"><div class="qn">QUESTÃO 05</div><p>O critério de Turing se aproxima de um dos testes de Descartes (2º ano) porque ambos:</p><label class="opt no"><input type="radio" name="q5"><span>A) usam a força física como medida.</span></label><label class="opt no"><input type="radio" name="q5"><span>B) comparam os seres humanos a relógios.</span></label><label class="opt no"><input type="radio" name="q5"><span>C) dependem de o juiz ver o corpo de quem responde.</span></label><label class="opt no"><input type="radio" name="q5"><span>D) afirmam que só os animais pensam.</span></label><label class="opt ok"><input type="radio" name="q5"><span>E) dão importância ao uso da linguagem com sentido.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Descartes dizia que a máquina não saberia <b>responder com sentido</b> ao que se diz. Turing transforma isso num jogo.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. Descartes dizia que a máquina não saberia <b>responder com sentido</b> ao que se diz. Turing transforma isso num jogo.</details></div><div class="q"><div class="qn">QUESTÃO 06</div><p>Pensando em Arendt, alguém poderia objetar a Turing que:</p><label class="opt ok"><input type="radio" name="q6"><span>A) imitar respostas não é o mesmo que pensar, isto é, dialogar consigo mesmo.</span></label><label class="opt no"><input type="radio" name="q6"><span>B) as máquinas nunca conseguirão escrever.</span></label><label class="opt no"><input type="radio" name="q6"><span>C) o juiz deve sempre ser um físico.</span></label><label class="opt no"><input type="radio" name="q6"><span>D) a conversa por escrito é proibida.</span></label><label class="opt no"><input type="radio" name="q6"><span>E) os seres humanos não sabem conversar.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Arendt, pensar é <b>diálogo consigo</b>. Eichmann também repetia frases feitas: falar não garante pensar.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Para Arendt, pensar é <b>diálogo consigo</b>. Eichmann também repetia frases feitas: falar não garante pensar.</details></div><div class="testlet"><div class="tt">TEXTO III · Unidade 3</div>
+<p>Hans Jonas propõe uma "heurística do medo": quando uma técnica nova tem efeitos enormes e incertos, devemos dar mais peso ao prognóstico ruim do que ao bom. Não por pessimismo, mas porque certos erros não têm volta.</p><p>Imaginar o pior possível nos ajuda a descobrir o que queremos proteger. Muitas vezes só sabemos o valor de algo quando pensamos em perdê-lo.</p><div class="fonte">Texto elaborado para este guia a partir de Hans Jonas, O princípio responsabilidade (1979).</div></div><div class="q"><div class="qn">QUESTÃO 07</div><p>Segundo o texto, o prognóstico ruim deve ter mais peso porque:</p><label class="opt no"><input type="radio" name="q7"><span>A) o futuro sempre será pior que o presente.</span></label><label class="opt no"><input type="radio" name="q7"><span>B) a técnica é sempre má.</span></label><label class="opt ok"><input type="radio" name="q7"><span>C) alguns erros são irreversíveis e não podem ser corrigidos depois.</span></label><label class="opt no"><input type="radio" name="q7"><span>D) os cientistas costumam mentir.</span></label><label class="opt no"><input type="radio" name="q7"><span>E) o medo é o mais nobre dos sentimentos.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O texto diz: "não por pessimismo", e sim porque <b>certos erros não têm volta</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. O texto diz: "não por pessimismo", e sim porque <b>certos erros não têm volta</b>.</details></div><div class="q"><div class="qn">QUESTÃO 08</div><p>Uma empresa quer liberar no ambiente um mosquito geneticamente modificado. Seguindo Jonas, a atitude mais coerente seria:</p><label class="opt no"><input type="radio" name="q8"><span>A) liberar logo, já que a ciência sempre acerta.</span></label><label class="opt no"><input type="radio" name="q8"><span>B) proibir toda pesquisa genética para sempre.</span></label><label class="opt no"><input type="radio" name="q8"><span>C) decidir por sorteio.</span></label><label class="opt ok"><input type="radio" name="q8"><span>D) estudar com cuidado os piores efeitos possíveis antes de liberar.</span></label><label class="opt no"><input type="radio" name="q8"><span>E) ouvir apenas a opinião dos acionistas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Jonas não proíbe a técnica; pede <b>cautela</b> e atenção aos piores cenários antes de agir.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Jonas não proíbe a técnica; pede <b>cautela</b> e atenção aos piores cenários antes de agir.</details></div><div class="q"><div class="qn">QUESTÃO 09</div><p>A frase "só sabemos o valor de algo quando pensamos em perdê-lo" combina com a crítica de Crary porque:</p><label class="opt ok"><input type="radio" name="q9"><span>A) o sono e o descanso só parecem valiosos quando ameaçados pelo funcionamento 24/7.</span></label><label class="opt no"><input type="radio" name="q9"><span>B) o sono é uma perda de tempo.</span></label><label class="opt no"><input type="radio" name="q9"><span>C) as máquinas devem descansar mais.</span></label><label class="opt no"><input type="radio" name="q9"><span>D) a informação é aditiva.</span></label><label class="opt no"><input type="radio" name="q9"><span>E) todo saber é localizado.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Crary mostra o <b>sono</b> ameaçado pelo 24/7; é pensando em perdê-lo que vemos seu valor.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Crary mostra o <b>sono</b> ameaçado pelo 24/7; é pensando em perdê-lo que vemos seu valor.</details></div><div class="testlet"><div class="tt">TEXTO IV · Bloco brasileiro</div>
+<p>Nise da Silveira percebeu que alguns internos se ligavam a cães e gatos que circulavam pelo hospital. Chamou esses animais de "coterapeutas": diante deles, pacientes muito fechados voltavam a cuidar, a tocar, a criar laços. Para Nise, o afeto era um catalisador da cura.</p><div class="fonte">Texto elaborado para este guia a partir de relatos sobre a obra de Nise da Silveira.</div></div><div class="q"><div class="qn">QUESTÃO 10</div><p>Segundo o texto, os animais ajudavam no tratamento porque:</p><label class="opt no"><input type="radio" name="q10"><span>A) substituíam os médicos.</span></label><label class="opt ok"><input type="radio" name="q10"><span>B) permitiam que os pacientes criassem vínculos de afeto.</span></label><label class="opt no"><input type="radio" name="q10"><span>C) serviam de experimento científico.</span></label><label class="opt no"><input type="radio" name="q10"><span>D) mantinham o hospital limpo.</span></label><label class="opt no"><input type="radio" name="q10"><span>E) afastavam os pacientes das outras pessoas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Os animais abriam espaço para o <b>afeto</b> e o <b>vínculo</b>, que Nise via como parte da cura.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. Os animais abriam espaço para o <b>afeto</b> e o <b>vínculo</b>, que Nise via como parte da cura.</details></div><div class="q"><div class="qn">QUESTÃO 11</div><p>Esse cuidado de Nise, que olha para cada interno como alguém capaz de vínculo, se aproxima mais de qual ideia de Simone Weil?</p><label class="opt no"><input type="radio" name="q11"><span>A) A cadência da fábrica.</span></label><label class="opt no"><input type="radio" name="q11"><span>B) A força como guerra.</span></label><label class="opt no"><input type="radio" name="q11"><span>C) O espaço absoluto.</span></label><label class="opt ok"><input type="radio" name="q11"><span>D) A atenção como forma de generosidade.</span></label><label class="opt no"><input type="radio" name="q11"><span>E) A morte de Deus.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Weil, a <b>atenção</b> ao outro é generosidade. Nise via cada interno como pessoa, não como coisa.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Para Weil, a <b>atenção</b> ao outro é generosidade. Nise via cada interno como pessoa, não como coisa.</details></div></section><section id="autoteste"><div class="kicker">Autoavaliação</div><h2>Eu já sei...</h2>
+<p>Marque só o que você consegue explicar <b>sem olhar</b>. O que ficar em branco é o que estudar de novo.</p>
+<div class="check"><label><input type="checkbox"><span>Explicar a seleção natural e por que ela desafia as essências fixas.</span></label><label><input type="checkbox"><span>Explicar "a multidão é a inverdade" e a comunicação indireta.</span></label><label><input type="checkbox"><span>Explicar por que Thoreau foi preso e o que Gandhi herdou dele.</span></label><label><input type="checkbox"><span>Dizer o que é um experimento de pensamento e para que servia o gato.</span></label><label><input type="checkbox"><span>Diferenciar as frases de Einstein e de Bohr.</span></label><label><input type="checkbox"><span>Explicar a banalidade do mal e o pensar como diálogo consigo.</span></label><label><input type="checkbox"><span>Explicar a cadência da fábrica e a definição de força de Weil.</span></label><label><input type="checkbox"><span>Explicar o "amém digital" e a diferença entre informação e verdade.</span></label><label><input type="checkbox"><span>Explicar o truque de deus, os saberes localizados e a objetividade forte.</span></label><label><input type="checkbox"><span>Explicar o modo de espera de Crary e o imperativo de Jonas.</span></label><label><input type="checkbox"><span>Ligar Nise da Silveira a Jonas, Harding e Weil.</span></label></div></section><section id="resumo"><div class="res"><div class="kicker" style="color:var(--a)">Véspera</div>
+<h2>Resumo de 1 tela</h2><ul><li><b>Darwin:</b> leis naturais e seleção; grandeza sem plano; espécies que mudam.</li><li><b>Kierkegaard:</b> multidão = responsabilidade diluída; pseudônimos como Sócrates.</li><li><b>Thoreau e Gandhi:</b> recusa pública, não violenta, aceitando a prisão; Marcha do Sal.</li><li><b>Schrödinger:</b> experimento de pensamento; o gato critica a teoria; Einstein x Bohr.</li><li><b>Arendt:</b> banalidade do mal = ausência de pensamento; pensar é conversar consigo.</li><li><b>Weil:</b> cadência esgota a atenção; força faz da pessoa coisa.</li><li><b>Han:</b> poder que seduz; curtida como amém; informação soma, verdade narra.</li><li><b>Haraway e Harding:</b> nada se vê de lugar nenhum, mas isso não é relativismo; ouvir a margem.</li><li><b>Crary e Jonas:</b> 24/7 e modo de espera; agir pensando nas gerações futuras.</li><li><b>Nise:</b> recusou o choque; arte e escuta; liga-se a Jonas, Harding e Weil.</li></ul></div></section>
+<footer>Guia de estudo da Prova Final · Filosofia · 3º Ano · 2026</footer>
+</div></body></html>

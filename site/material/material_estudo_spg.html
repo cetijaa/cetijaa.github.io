@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Recuperação</title>
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#fffdf8; --ink:#1f2328; --muted:#5b6168; --line:#ddd6c8;
+  --accent:#0f5c5a; --accent-soft:#e2efee; --warn:#9a3b1c; --warn-soft:#f8e7df;
+  --tag-par:#7a4f00; --tag-par-bg:#fbeccb; --tag-fin:#283d7a; --tag-fin-bg:#e3e8f8;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181b; --surface:#1d2125; --ink:#e7e3da; --muted:#a3a9b0; --line:#343a40;
+    --accent:#6cc4bf; --accent-soft:#1f3534; --warn:#f0a080; --warn-soft:#3a251d;
+    --tag-par:#f2c46b; --tag-par-bg:#3a2e14; --tag-fin:#a9b9f2; --tag-fin-bg:#232a45;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181b; --surface:#1d2125; --ink:#e7e3da; --muted:#a3a9b0; --line:#343a40;
+  --accent:#6cc4bf; --accent-soft:#1f3534; --warn:#f0a080; --warn-soft:#3a251d;
+  --tag-par:#f2c46b; --tag-par-bg:#3a2e14; --tag-fin:#a9b9f2; --tag-fin-bg:#232a45;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:16px;margin-bottom:20px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.45rem;margin:40px 0 8px;color:var(--accent);scroll-margin-top:70px}
+h3{font-size:1.12rem;margin:26px 0 6px}
+p{margin:8px 0}
+.sub{color:var(--muted);margin:0}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:system-ui,sans-serif;font-size:.9rem}
+nav.bar a{color:var(--accent);text-decoration:none;padding:3px 8px;border-radius:6px}
+nav.bar a:hover{background:var(--accent-soft)}
+.filtro{margin-left:auto;display:flex;gap:6px}
+.filtro button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:4px 10px;border-radius:999px;cursor:pointer}
+.filtro button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:12px 0}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.02em;
+  padding:2px 8px;border-radius:999px;margin-right:4px;vertical-align:middle}
+.t-par{color:var(--tag-par);background:var(--tag-par-bg)}
+.t-fin{color:var(--tag-fin);background:var(--tag-fin-bg)}
+.aula-h{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.aula-h h3{margin:0;flex:1 1 auto}
+.armadilha{border-left:4px solid var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.armadilha strong{color:var(--warn)}
+.chave{border-left:4px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.93rem;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.resp{color:var(--muted)}
+.passo{counter-reset:p;padding-left:0}
+.passo li{list-style:none;position:relative;padding-left:30px;margin:8px 0}
+.passo li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:var(--bg);font:600 .8rem/22px system-ui,sans-serif;text-align:center}
+.btn{font:600 .9rem system-ui,sans-serif;border:1px solid var(--accent);background:var(--accent);color:var(--bg);padding:6px 14px;border-radius:8px;cursor:pointer;margin:6px 0}
+.placar{font-family:system-ui,sans-serif;font-size:.92rem;color:var(--muted)}
+.texto-base{text-indent:1.2em;text-align:justify}
+.sim-q{border-top:1px dashed var(--line);margin-top:14px;padding-top:10px}
+.enun{margin:6px 0 8px}
+.alts{display:flex;flex-direction:column;gap:6px}
+.alt{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;line-height:1.45}
+.alt:hover:not(:disabled){border-color:var(--accent)}
+.alt:disabled{cursor:default;opacity:.75}
+.alt.certa{border:2px solid #2e7d4f;background:rgba(46,125,79,.12);opacity:1}
+.alt.errada{border:2px solid var(--warn);background:var(--warn-soft);opacity:1}
+.coment{margin-top:8px;padding:8px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+.ok{color:#2e7d4f}.no{color:var(--warn)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ok{color:#7fd19f}}
+.link-btn{font:inherit;background:none;border:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
+.assoc-row{display:grid;grid-template-columns:1fr;gap:4px;margin:10px 0;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.assoc-row select,.exp textarea{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px;width:100%;max-width:340px}
+.exp textarea{max-width:none;margin:6px 0;resize:vertical}
+.assoc-fb{font-family:system-ui,sans-serif;font-size:.88rem}
+.hidden{display:none!important}
+footer{margin-top:50px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px}
+@media print{nav.bar{display:none} details{break-inside:avoid} body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Guia de estudo: recuperação</h1>
+  <p class="sub">Sociedade, Pensamento e Geopolítica · Recuperação paralela (3ª Unidade) e Recuperação final (ano inteiro)</p>
+</header>
+
+<nav class="bar" aria-label="Seções">
+  <a href="#como">Como estudar</a>
+  <a href="#u1">1ª Unidade</a>
+  <a href="#u2">2ª Unidade</a>
+  <a href="#u3">3ª Unidade</a>
+  <a href="#brasil">Textos brasileiros</a>
+  <a href="#pontes">Pontes entre unidades</a>
+  <a href="#armadilhas">Armadilhas e autoteste</a>
+  <a href="#simulado">Simulado</a>
+  <a href="#exercicios">Exercícios</a>
+  <div class="filtro" role="group" aria-label="Filtrar por prova">
+    <button type="button" data-f="todas" aria-pressed="true">Tudo (final)</button>
+    <button type="button" data-f="par" aria-pressed="false">Só paralela</button>
+  </div>
+</nav>
+
+<section id="como">
+<h2>Como estudar com este guia</h2>
+<div class="card">
+<p><span class="tag t-par">Paralela</span> marca o que cai na recuperação paralela: <strong>toda a 3ª Unidade</strong>.</p>
+<p><span class="tag t-fin">Final</span> marca o que cai na recuperação final: <strong>o ano inteiro</strong>, com questões que misturam unidades.</p>
+<p>As provas são só de múltipla escolha, mas <strong>não cobram definições decoradas</strong>. Cada questão traz um caso novo (um país inventado, um vídeo, uma tabela de números, um texto literário ou uma lei) e pede que você reconheça qual conceito explica <em>exatamente</em> aquela situação. As alternativas erradas trazem, quase sempre, um conceito verdadeiro aplicado ao caso errado.</p>
+</div>
+<ol class="passo">
+  <li>Leia o resumo de cada aula e explique cada conceito em voz alta, com suas palavras, <strong>sem olhar</strong>.</li>
+  <li>Leia as caixas <strong>Armadilha</strong>: elas mostram as confusões que mais derrubam alunos.</li>
+  <li>Faça os <strong>autotestes</strong> antes de abrir a resposta. Se errar, volte ao resumo da aula.</li>
+  <li>Faça o <a href="#simulado">simulado</a> (20 questões no formato da prova, com correção comentada) e os <a href="#exercicios">exercícios</a>: encontre o erro, associe o caso ao conceito e explique com suas palavras.</li>
+  <li>Para a final, estude a seção <a href="#pontes">Pontes entre unidades</a>: é ali que a prova fica mais difícil.</li>
+  <li>Na prova, leia o texto inteiro antes das questões e, em cada alternativa, pergunte: "este conceito explica <em>este</em> caso, ou só é verdadeiro em geral?"</li>
+</ol>
+</section>
+
+<!-- ======================= U1 ======================= -->
+<section id="u1" data-prova="fin">
+<h2>1ª Unidade: pensamento, sociedade e Estado</h2>
+
+<div class="card">
+<div class="aula-h"><h3>A busca pela sabedoria e Do mito ao logos</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Filosofia</strong> = <em>philo</em> + <em>sophia</em>: amor e <strong>busca</strong> da sabedoria, não a posse dela.</li>
+<li><strong>Mito</strong>: narrativa transmitida pela tradição e pelos poetas, aceita pela autoridade, sem exigência de prova (o trovão é a voz de Zeus).</li>
+<li><strong>Logos</strong>: explicação racional, por princípios naturais, aberta à discussão e à crítica (Tales: tudo é feito de água).</li>
+</ul>
+<div class="chave">O mérito dos primeiros filósofos está no <strong>tipo de pergunta e de resposta</strong>, não no acerto. Uma resposta errada que pode ser criticada faz o pensamento avançar.</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>O poder da philia (Aristóteles)</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li>"O ser humano é um animal social (político)"; fora da pólis, só uma besta ou um deus.</li>
+<li><strong>Philia comum</strong>: afeto íntimo. <strong>Philia política</strong> (amizade cívica): vínculo social estrutural entre quem reconhece um <strong>destino comum</strong> e concorda sobre o justo e o injusto. Pilares: empatia, destino comum, senso de justiça.</li>
+<li>Três tipos de amizade (Ética a Nicômaco): por interesse, por prazer e pelo bem.</li>
+<li>Matriz: isolamento (sobrevivência) · sociedade sem philia (o outro é obstáculo ou ferramenta) · pólis com philia (o outro é coautor do destino comum).</li>
+</ul>
+<div class="armadilha"><strong>Armadilha:</strong> três vieses que parecem philia e não são: o <em>viés do afeto</em> (achar que precisa ser amigo íntimo), o <em>viés mercantil</em> (cooperar só pelo lucro) e o <em>viés do isolamento</em> (achar que evitar contato é respeito).</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Sócrates: o despertar e o dossiê</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li>"Conhece-te a ti mesmo" (Delfos). Sócrates não escreveu nada; sabemos dele por seus alunos.</li>
+<li>Pré-socráticos estudavam a natureza; Sócrates volta-se para o ser humano. Os sofistas <strong>vendiam</strong> a arte da persuasão; Sócrates nunca cobrou.</li>
+<li><strong>"Só sei que nada sei"</strong>: reconhecer os limites como <strong>ponto de partida</strong>. Caminho: falso saber → choque da dúvida → sabedoria real. A dúvida é <strong>motor, não freio</strong>.</li>
+<li><strong>Maiêutica</strong>: "parto" de ideias por perguntas sucessivas; o conhecimento nasce do próprio interlocutor.</li>
+<li><strong>Ironia</strong> socrática, <strong>moscardo</strong> de Atenas e <strong>parrhesía</strong>: coragem de dizer a verdade correndo risco.</li>
+<li>Acusações (399 a.C.): <strong>impiedade</strong> (não crer nos deuses da cidade, introduzir novas divindades) e <strong>corrupção da juventude</strong>. Motivo real: os jovens passaram a interrogar pais e autoridades.</li>
+<li>Conflito de fundo: <strong>autonomia intelectual × normas de controle social</strong>. Obra: "Cálice" (Chico Buarque e Gil, 1973), o "cale-se" da censura.</li>
+</ul>
+<div class="armadilha"><strong>Armadilha:</strong> "só sei que nada sei" <em>não</em> é ceticismo nem desistência. E o julgamento de Sócrates <em>não</em> é "religião contra ateísmo". Sócrates era pacifista, respeitava as leis e recusou fugir.</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>O diagrama do arquiteto social (Locke)</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Estado de natureza</strong>: igualdade racional. <strong>Direitos naturais</strong>: vida, liberdade e propriedade (os frutos do trabalho e o domínio do próprio corpo). São inatos, anteriores ao Estado e inalienáveis.</li>
+<li>O Estado <strong>reconhece e protege</strong> direitos, não os concede. Erros opostos: absolutismo (direitos como concessão do rei) e positivismo jurídico (só existe direito escrito).</li>
+<li>O problema do estado de natureza é a <strong>parcialidade</strong>: cada um é juiz da própria causa. No <strong>contrato</strong>, o indivíduo abre mão de fazer justiça com as próprias mãos em favor de um <strong>juiz imparcial</strong> e de leis conhecidas.</li>
+<li>Fim do governo: preservar a propriedade (vida + liberdade + bens). Não é redistribuir renda nem fiscalizar a virtude. Garante <strong>igualdade de direitos, não de resultados</strong>.</li>
+<li><strong>Direito de resistência</strong>: o governo que ataca direitos naturais quebra o contrato e perde a legitimidade. "Onde não há lei, não há liberdade."</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Maquinário social (Marx)</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Infraestrutura</strong> (economia, modo de produção, tecnologia, trabalho) molda a <strong>superestrutura</strong> (Estado, leis, religião, cultura, arte).</li>
+<li><strong>Classe</strong> = relação com os <strong>meios de produção</strong>. Renda, escolaridade e prestígio são efeitos, não a definição. Burguesia: dona dos meios, vive do lucro. Proletariado: vende força de trabalho e tempo, vive do salário.</li>
+<li><strong>Alienação</strong>: o trabalhador não se reconhece no que produz; o trabalho vira força estranha. "Quanto mais riqueza produz, mais pobre fica" (Manuscritos). Obras: "Construção" (Chico, 1971), Tempos Modernos, Ilha das Flores.</li>
+<li><strong>Uberização</strong>: o meio de produção decisivo é a plataforma/algoritmo; o trabalhador arca com os custos e é gerido por métricas invisíveis.</li>
+</ul>
+<div class="armadilha"><strong>Armadilha:</strong> ser dono de um instrumento de trabalho (uma máquina de costura em casa, por exemplo) não torna alguém burguês. Pergunte: quem controla o meio de produção <em>decisivo</em>?</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>O diagrama do Estado</h3><span class="tag t-fin">Final</span></div>
+<div class="tbl"><table>
+<tr><th>Conceito</th><th>O que é</th><th>Exemplo</th></tr>
+<tr><td>Nação</td><td>Dimensão sociológico-cultural: identidade, laços históricos, língua</td><td>Curdos e ciganos: nações sem Estado</td></tr>
+<tr><td>Povo</td><td>Dimensão jurídico-demográfica: os cidadãos de um Estado</td><td>Todos os cidadãos brasileiros</td></tr>
+<tr><td>Território</td><td>Espaço físico, aéreo e marítimo sob jurisdição</td><td>Fronteiras do país</td></tr>
+<tr><td>Soberania interna</td><td>Superioridade sobre indivíduos e instituições; monopólio da força legítima</td><td>Polícia e justiça do próprio Estado</td></tr>
+<tr><td>Soberania externa</td><td>Independência jurídica e diplomática; depende de reconhecimento</td><td>Assento e reconhecimento na ONU</td></tr>
+</table></div>
+<ul>
+<li><strong>Weber</strong>: Estado = monopólio do uso <strong>legítimo</strong> da força física num território. <strong>Bodin</strong>: soberania é poder absoluto e perpétuo. <strong>Hobbes</strong>: o Leviatã, corpo político com espada e báculo.</li>
+<li>Aceitar exigências de outros países em troca de empréstimos é <strong>vulnerabilidade geopolítica</strong>, mas não anula <em>formalmente</em> a soberania, se é o próprio Estado que vota e promulga.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Ética política</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Ética</strong> (a bússola): universal, reflexiva, voltada ao bem comum. <strong>Moral</strong> (o mapa): costume local, prático, histórico. "A ética questiona a moral."</li>
+<li>Tensão: <strong>interesse privado</strong> (nepotismo, corrupção) × <strong>ética pública</strong> (transparência, impessoalidade).</li>
+<li><strong>Rawls</strong>: o <strong>véu da ignorância</strong>, que consiste em escolher as regras sem saber que lugar ocuparemos na sociedade.</li>
+<li><strong>Maquiavel</strong>: a política tem critérios próprios de eficácia. <strong>Aristóteles</strong>: a política subordinada à ética. <strong>Arendt</strong>: banalidade do mal, o mal como ausência de pensamento. Também foram vistos o TPI e Betinho.</li>
+</ul>
+<div class="armadilha"><strong>Armadilha:</strong> "economizou dinheiro público" não torna o nepotismo ético. O critério é a <strong>impessoalidade</strong>, não só o resultado financeiro.</div>
+</div>
+</section>
+
+<!-- ======================= U2 ======================= -->
+<section id="u2" data-prova="fin">
+<h2>2ª Unidade: razão, fé e verdade</h2>
+
+<div class="card">
+<div class="aula-h"><h3>Dominando a leitura crítica</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Doxa</strong>: opinião, "achismo", emoção sem evidência. <strong>Logos</strong>: razão com premissas e evidências.</li>
+<li><strong>Pós-verdade</strong>: os apelos emocionais pesam mais que os fatos. Antídoto: leitura crítica e checagem.</li>
+<li><strong>Ad hominem</strong>: atacar a pessoa em vez do argumento. <strong>Apelo à autoridade</strong>: citar um famoso que não é especialista no assunto.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Fé e razão</h3><span class="tag t-fin">Final</span></div>
+<div class="tbl"><table>
+<tr><th></th><th>Agostinho (patrística, séc. IV–V)</th><th>Tomás de Aquino (escolástica, séc. XIII)</th></tr>
+<tr><td>Base</td><td>Platão</td><td>Aristóteles</td></tr>
+<tr><td>Caminho</td><td>Interioridade, iluminação divina, "mestre interior"</td><td>Observação do mundo sensível, cinco vias (a via do movimento)</td></tr>
+<tr><td>Fórmula</td><td>"Creio para compreender"</td><td>"A graça não destrói a natureza, mas a aperfeiçoa"</td></tr>
+<tr><td>Razão</td><td>Subordinada à fé</td><td>Autonomia relativa: fé e razão como duas asas</td></tr>
+</table></div>
+<div class="armadilha"><strong>Armadilha:</strong> "Idade das Trevas" é um mito. Nenhum dos dois é iluminista, e nenhum recusa a razão.</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>O despertar da razão (Iluminismo)</h3><span class="tag t-fin">Final</span></div>
+<div class="tbl"><table>
+<tr><th></th><th>Verdade religiosa</th><th>Verdade iluminista</th></tr>
+<tr><td>Fonte</td><td>Fé, revelação</td><td>Razão, evidência</td></tr>
+<tr><td>Natureza</td><td>Dogmática</td><td>Provisória, refutável</td></tr>
+<tr><td>Como se chega</td><td>Escrituras, hierarquia</td><td>Método e livre debate</td></tr>
+<tr><td>Discordância</td><td>Heresia</td><td>Motor do conhecimento</td></tr>
+</table></div>
+<ul><li><strong>Estado laico</strong> = neutralidade religiosa, liberdade de crença privada e leis baseadas em debate racional público. Não é ateísmo de Estado, nem religião da maioria, nem teocracia.</li>
+<li>Emoção como critério de verdade é traço do <strong>Romantismo</strong>, não do Iluminismo.</li></ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Ouse saber (Kant)</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Menoridade</strong>: incapacidade de usar o próprio entendimento sem a direção de outro. É <strong>autoimposta</strong>: a causa é preguiça e covardia, não falta de inteligência.</li>
+<li>"É tão cômodo ser menor!" Os tutores são o livro, o diretor espiritual e o médico. Hoje, o algoritmo e a câmara de eco.</li>
+<li>Menoridade não é idade biológica nem falta de diploma. Sair dela é um dever que exige esforço: <em>Sapere aude</em>.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>The battle for truth: racionalismo × empirismo</h3><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Racionalismo</strong> (Descartes): ideias inatas, dedução, gênio maligno, cogito. Lembra a IA simbólica, com regras prontas.</li>
+<li><strong>Empirismo</strong> (Locke, Hume): tábula rasa, sentidos, indução ("todos os cisnes que vi eram brancos..."). Lembra o aprendizado de máquina, que aprende com dados.</li>
+<li>Obra: A Escola de Atenas (Rafael). Platão aponta para cima, Aristóteles para baixo.</li>
+</ul>
+</div>
+</section>
+
+<!-- ======================= U3 ======================= -->
+<section id="u3">
+<h2>3ª Unidade: geopolítica sistêmica</h2>
+
+<div class="card">
+<div class="aula-h"><h3>Do território às redes</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Westfália (1648)</strong>: soberania e não interferência; o território como limite físico inviolável.</li>
+<li>Geopolítica clássica: <strong>Ratzel</strong> (espaço vital: o Estado é um organismo que precisa crescer); <strong>Mahan</strong> (poder marítimo: rotas, estreitos, marinha de águas profundas); <strong>Mackinder</strong> (heartland: quem domina o centro da Eurásia domina o mundo). Exemplo: as ilhas artificiais no Mar do Sul da China.</li>
+<li><strong>Nye</strong>: <em>hard power</em> (coerção: força militar <strong>e sanções econômicas</strong>), <em>soft power</em> (atração: cultura, ideais, diplomacia), <em>smart power</em> (combinação dos dois na mesma estratégia).</li>
+<li>Gilberto Gil, "Parabolicamará" (1992): a antena encolhe as distâncias e alarga o mundo acessível.</li>
+<li>Síntese: dos muros físicos aos filtros permeáveis. O Estado não morre; troca o controle do espaço pela gestão de fluxos.</li>
+</ul>
+<div class="armadilha"><strong>Armadilha:</strong> "não usa armas" não significa soft power. Bloqueio comercial e sanção são <strong>hard power</strong> econômico.</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Geopolítica sistêmica</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Teoria Geral dos Sistemas</strong> (Bertalanffy, década de 1940): o todo é maior e mais complexo que a soma das partes.</li>
+<li><strong>Nós</strong> (megacidades, portos, data centers) e <strong>fluxos</strong> (capitais, mercadorias, dados, pessoas). Poder é a capacidade de atrair, processar ou interromper fluxos vitais (o exemplo do SWIFT).</li>
+<li><strong>Interdependência complexa</strong> (Keohane e Nye, anos 1970): a força militar fica cara e ineficaz; sanções e tarifas substituem a guerra direta. EUA e China são rivais e parceiros ao mesmo tempo.</li>
+<li><strong>Feedback positivo</strong>: amplifica a perturbação até o colapso em cascata (Lehman Brothers, 2008). <strong>Feedback negativo</strong>: estabiliza e devolve ao equilíbrio.</li>
+<li><strong>Emergência</strong> (propriedades novas da interação, como a internet) · <strong>resiliência</strong> (sofrer o choque e manter a função vital) · <strong>fragilidade</strong> (gargalos onde a falha de um nó derruba tudo).</li>
+<li>Paradoxo: a hipereficiência reduz custos, mas gera fragilidade ao eliminar redundâncias. Obra: "Convergência", de Pollock.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Risco sistêmico e crises globais</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Risco sistêmico</strong> (Ian Goldin): a <em>probabilidade</em> de colapso da rede inteira pela falha de um componente vital. <strong>Efeito cascata</strong>: a <em>reação em cadeia</em> que essa falha gera.</li>
+<li><strong>Just in time</strong> (Taiichi Ohno, Toyota): produzir o volume exato no momento exato e zerar os estoques. Aumenta o lucro na calmaria e sacrifica a resiliência.</li>
+<li><strong>Pontos de estrangulamento</strong>: Suez, Ormuz, Malaca. O Ever Given (2021) passou 6 dias encalhado num canal por onde passa mais de 10% do comércio.</li>
+<li><strong>Crise do petróleo (1973)</strong> e <strong>interdependência armada</strong>: controlar um recurso crítico para forçar concessões políticas.</li>
+<li><strong>Cisne negro</strong> (Taleb): evento catastrófico altamente improvável. Obra: A Grande Onda de Kanagawa (Hokusai).</li>
+<li>Conclusão da aula: a <strong>redundância deixou de ser desperdício e virou seguro nacional</strong> (diversificação, <em>nearshoring</em>). "Na hiperglobalização não existem crises puramente locais."</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>A matemática da sobrevivência (teoria dos jogos)</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Racionalidade estratégica</strong> (von Neumann e Morgenstern, 1944): o resultado de uma ação depende das escolhas dos outros. Racional significa maximizar interesses, <strong>não</strong> ser moral.</li>
+<li><strong>Soma zero</strong>: o ganho de um é a perda igual do outro. <strong>Soma variável</strong>: todos podem ganhar ou todos podem perder.</li>
+<li><strong>Dilema do Prisioneiro</strong>: trair rende mais para cada um, faça o outro o que fizer, e os dois acabam no pior resultado coletivo.</li>
+<li><strong>Dilema de segurança</strong> (Herz e Jervis): a defesa de um é percebida como ameaça e o vizinho também se arma. "A defesa de um é o terror do outro."</li>
+<li><strong>Caça ao cervo</strong> (Rousseau): cooperar é o melhor para cada um; o problema é a <strong>falta de confiança</strong>, não a vantagem de trair.</li>
+<li><strong>Tragédia dos comuns</strong> (Hardin): esgotamento de um recurso compartilhado por ações racionais que, somadas, destroem a base de todos.</li>
+<li>Obra: A Balsa da Medusa (Géricault). A escassez transforma parceiros da caça ao cervo em adversários do Prisioneiro.</li>
+</ul>
+<div class="chave"><strong>Como ler uma tabela de ganhos:</strong> fixe a escolha do outro e compare o que <em>você</em> ganha em cada opção. Depois troque a escolha do outro e compare de novo. Se uma opção é melhor nos dois casos, ela é dominante (é o que acontece no Prisioneiro).</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Equilíbrio de Nash e dissuasão estratégica</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Equilíbrio de Nash</strong>: nenhum jogador ganha mudando <strong>sozinho</strong> de estratégia, se os outros mantêm as suas. Pode ser um resultado ruim para todos.</li>
+<li><strong>Dissuasão</strong>: convencer o adversário a não atacar ameaçando-o com retaliação inaceitável. Exige <strong>credibilidade</strong>: o adversário precisa <em>saber</em> da ameaça e <em>acreditar</em> nela (Schelling).</li>
+<li><strong>Destruição Mútua Assegurada (MAD)</strong>: a garantia de retaliação letal inevitável. Baseia-se no terror, não na confiança.</li>
+<li><strong>Jogo do covarde</strong>: os dois lados vão para a colisão esperando que o outro desvie. Crise dos Mísseis, 1962.</li>
+<li><strong>TNP</strong>: muda as regras do jogo, da estabilidade pelo medo para a cooperação institucionalizada. Assinar um acordo é exercício de soberania, não renúncia a ela.</li>
+<li>Sequência: corrida armamentista → dissuasão → destruição mútua → não proliferação. Obra: Doutor Fantástico (Kubrick, 1964).</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Geoeconomia e disputas comerciais</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Geoeconomia</strong> (Luttwak, 1990): instrumentos econômicos usados para objetivos geopolíticos, ou "a lógica do conflito na gramática do comércio". Funde segurança nacional e comércio.</li>
+<li><strong>Tarifas</strong> (impostos sobre importação) · <strong>barreiras não tarifárias</strong> (cotas, exigências sanitárias ou burocráticas) · <strong>OMC</strong> (árbitro que tenta conter barreiras; enfraquecida, abre espaço a retaliações unilaterais).</li>
+<li><strong>Sanções</strong> e poder da <strong>centralidade</strong>: o que importa é a posição na rede de pagamentos, não só o tamanho da economia.</li>
+<li><strong>Interdependência armada</strong> (Farrell e Newman): quem controla os nós ganha o efeito <strong>panóptico</strong> (monitorar) e o efeito <strong>gargalo</strong> (cortar o acesso).</li>
+<li><strong>Guerra cambial</strong>: desvalorizar a própria moeda barateia as exportações, encarece as importações e "exporta desemprego".</li>
+</ul>
+<div class="armadilha"><strong>Armadilha:</strong> não troque panóptico (ver) por gargalo (cortar). E guerra cambial é <strong>desvalorizar</strong> a moeda, não fortalecê-la.</div>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>Tecnopolítica e soberania digital</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Tecnopolítica</strong> (Gabrielle Hecht e Langdon Winner): a tecnologia não é neutra; ela tem arquitetura política (o caso do 5G).</li>
+<li><strong>Soberania digital</strong>: a capacidade de regular e proteger o próprio ambiente informacional. Exige território <strong>e</strong> domínio sobre cabos, dados e chips.</li>
+<li>Cabos submarinos levam cerca de 99% do tráfego transoceânico. Nuvem: dados em servidores de outras jurisdições.</li>
+<li><strong>Semicondutores</strong>: fábricas concentradas em Taiwan (TSMC) e máquinas de litografia da Holanda. A hiperconcentração cria gargalos. Controles de exportação são sanções geoeconômicas.</li>
+<li><strong>Efeito Bruxelas</strong>: ditar padrões pelo mercado interno (o RGPD inspirou a LGPD). As leis de dados afirmam a soberania e regulam a coleta de dados, sem proibi-la.</li>
+<li>Para Estados não centrais: capacitação seletiva em nichos vitais somada a alianças. Autossuficiência total é impossível. Obra: Electronic Superhighway (Nam June Paik).</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="aula-h"><h3>A arquitetura da negociação sistêmica</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<ul>
+<li><strong>Posições</strong> (o quê): demandas declaradas e rígidas. <strong>Interesses</strong> (o porquê): necessidades de fundo, como segurança, recursos e rotas (Fisher e Ury). O impasse está nas posições; a solução, nos interesses.</li>
+<li><strong>MAANA</strong> (Melhor Alternativa a um Acordo Negociado): o poder na mesa vem das alternativas reais <em>fora</em> dela, não da força militar.</li>
+<li><strong>Coalizões</strong>: atores com pouca alavancagem agregam poder; retaliar o bloco inteiro fica inviável.</li>
+<li><strong>Arquitetura do tratado</strong>: preâmbulo (fronteiras do sistema) → cláusulas operativas (cotas, prazos: reguladores de fluxo) → mecanismos de execução (sanções, auditorias, gatilhos: o feedback que torna a traição mais cara que a cooperação).</li>
+<li>Obra: O Congresso de Viena (Isabey, 1815). Síntese: sistemas (visão) + jogos (cálculo) + negociação (ação).</li>
+</ul>
+</div>
+</section>
+
+<!-- ======================= BRASIL ======================= -->
+<section id="brasil">
+<h2>Textos brasileiros</h2>
+<div class="card">
+<div class="aula-h"><h3>Como as provas usam textos brasileiros</h3><span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span></div>
+<p>As duas provas terminam com um bloco de textos brasileiros sobre a escravidão e o pós-abolição. <strong>Não é preciso ter lido as obras</strong>: o texto da prova traz o trecho necessário. O que se cobra é ler esse trecho com os conceitos do ano (Marx, Locke, Kant, teoria dos jogos, negociação, arquitetura de acordos).</p>
+<ul>
+<li><strong>Lei Áurea</strong> (13/05/1888): dois artigos ("é declarada extinta a escravidão"; "revogam-se as disposições em contrário"). Não previu terra, escola, indenização nem fiscalização.</li>
+<li><strong>"Bons Dias!"</strong> (Machado de Assis, 19/05/1888): crônica em que um senhor "liberta" Pancrácio e continua a maltratá-lo.</li>
+<li><strong>Sermão XIV do Rosário</strong> (Antônio Vieira, séc. XVII): pregado a escravizados num engenho baiano; denuncia os senhores, mas pede paciência em troca do céu.</li>
+<li><strong>Cândido, cap. XIX</strong> (Voltaire, 1759): um escravizado no Suriname diz que é "a esse preço" que se come açúcar na Europa.</li>
+<li><strong>O Abolicionismo</strong> (Joaquim Nabuco, 1883): a escravidão marcaria o Brasil muito depois de abolida.</li>
+</ul>
+<div class="chave"><strong>Como treinar:</strong> para cada texto, pergunte: quem tem poder nessa relação, e por quê? O que mudou na lei e o que continuou igual na vida real? Que conceito do ano explica essa diferença?</div>
+</div>
+</section>
+
+<!-- ======================= PONTES ======================= -->
+<section id="pontes" data-prova="fin">
+<h2>Pontes entre unidades <span class="tag t-fin">Final</span></h2>
+<p>A prova final cruza conteúdos de unidades diferentes. Estas são as ligações mais importantes:</p>
+<div class="tbl"><table>
+<tr><th>Ligação</th><th>Como se conecta</th></tr>
+<tr><td>Weber (1ª) ↔ Westfália e Taiwan (3ª)</td><td>Monopólio da força = soberania interna; o reconhecimento internacional é a soberania externa. É possível ter uma sem a outra.</td></tr>
+<tr><td>Soberania e empréstimos (1ª) ↔ TNP (3ª)</td><td>Aceitar condições ou assinar tratados é exercício de soberania, não renúncia, ainda que revele vulnerabilidade.</td></tr>
+<tr><td>Hobbes e o Leviatã (1ª) ↔ dilema de segurança (3ª)</td><td>Entre Estados não há poder acima de todos (sistema anárquico): cada um cuida da própria segurança, e a desconfiança gera corrida armamentista.</td></tr>
+<tr><td>Locke e o juiz imparcial (1ª) ↔ tratados (3ª)</td><td>Sem mecanismo de execução, cada Estado é juiz da própria causa, e esse é o problema do estado de natureza.</td></tr>
+<tr><td>Rawls (1ª) ↔ exercícios do véu (3ª)</td><td>Sem saber a própria posição, escolhemos regras que protejam também o mais vulnerável, e por isso preferimos redundância a lucro máximo frágil.</td></tr>
+<tr><td>Marx, superestrutura (1ª) ↔ Sermão do Rosário</td><td>A religião pode legitimar a base econômica: consola sem emancipar.</td></tr>
+<tr><td>Marx, alienação (1ª) ↔ Cândido e o açúcar</td><td>A mercadoria esconde o trabalho e a violência que a produziram.</td></tr>
+<tr><td>Locke, igualdade de direitos (1ª) ↔ Lei Áurea e Nabuco</td><td>A igualdade jurídica não apaga a herança histórica: liberdade no papel × liberdade real.</td></tr>
+<tr><td>Kant, tutores (2ª) ↔ algoritmos (2ª/3ª) ↔ Vieira</td><td>O tutor pensa por nós. Cuidado: Kant fala de menoridade <em>autoimposta</em>, e a escravidão é tutela imposta pela força.</td></tr>
+<tr><td>Mito → logos (1ª) ↔ Iluminismo (2ª) ↔ doxa × logos (2ª)</td><td>Passar da autoridade e da emoção para a razão crítica, com evidências e debate.</td></tr>
+<tr><td>Sócrates (1ª) ↔ Kant (2ª)</td><td>Pensar por si mesmo incomoda o poder; a dúvida é motor e exige coragem.</td></tr>
+</table></div>
+</section>
+
+<!-- ======================= ARMADILHAS / AUTOTESTE ======================= -->
+<section id="armadilhas">
+<h2>Pares que mais confundem</h2>
+<div class="tbl"><table>
+<tr><th>Par</th><th>Diferença em uma linha</th><th>Prova</th></tr>
+<tr><td>Risco sistêmico × efeito cascata</td><td>Probabilidade de colapso × reação em cadeia que acontece</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr><td>Feedback positivo × negativo</td><td>Amplifica até o colapso × estabiliza e devolve ao equilíbrio</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr><td>Prisioneiro × caça ao cervo</td><td>Trair compensa individualmente × cooperar compensa, mas falta confiança</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr><td>Dilema de segurança × tragédia dos comuns</td><td>Medo militar gera escalada × uso livre esgota um recurso compartilhado</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr><td>Panóptico × gargalo</td><td>Ver os fluxos × cortar os fluxos</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr><td>Posição × interesse</td><td>O que se exige × por que se exige</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr><td>MAANA × posição</td><td>Alternativa real fora da mesa × exigência feita na mesa</td><td><span class="tag t-par">P</span><span class="tag t-fin">F</span></td></tr>
+<tr data-prova="fin"><td>Nação × povo × Estado</td><td>Cultura × cidadãos (direito) × território + soberania + governo</td><td><span class="tag t-fin">F</span></td></tr>
+<tr data-prova="fin"><td>Ética × moral</td><td>Reflexão universal × costume local</td><td><span class="tag t-fin">F</span></td></tr>
+<tr data-prova="fin"><td>Agostinho × Tomás</td><td>Creio para compreender × a graça aperfeiçoa a natureza</td><td><span class="tag t-fin">F</span></td></tr>
+<tr data-prova="fin"><td>Racionalismo × empirismo</td><td>Ideias inatas e dedução × sentidos e indução</td><td><span class="tag t-fin">F</span></td></tr>
+</table></div>
+
+<h2>Autoteste</h2>
+<p>Responda mentalmente antes de abrir. São casos novos, diferentes dos da prova.</p>
+
+<details><summary>1. Um país conhecido por seus filmes e sua culinária passa a ser admirado no mundo inteiro. Que tipo de poder é esse?</summary>
+<p class="resp">Soft power (atração). Se ele ameaçasse cortar exportações, seria hard power econômico.</p></details>
+
+<details><summary>2. Um apagão numa usina deixa três estados sem energia, e hospitais e fábricas param em seguida. Qual é o risco sistêmico e qual é o efeito cascata?</summary>
+<p class="resp">O risco sistêmico é a probabilidade de a rede colapsar pela falha de uma única usina vital; o efeito cascata é a sequência de paradas que se seguiu.</p></details>
+
+<details><summary>3. Ganhos: cooperar/cooperar 4 e 4; trair/cooperar 6 e 1; trair/trair 2 e 2. Existe estratégia dominante?</summary>
+<p class="resp">Sim, trair: se o outro coopera, 6 é mais que 4; se o outro trai, 2 é mais que 1. É a estrutura do Dilema do Prisioneiro.</p></details>
+
+<details><summary>4. Dois vizinhos ganhariam muito construindo juntos uma represa, mas cada um teme que o outro abandone a obra no meio. Qual jogo é esse?</summary>
+<p class="resp">Caça ao cervo: cooperar é o melhor para ambos; o obstáculo é a falta de confiança.</p></details>
+
+<details><summary>5. A internet surgiu da ligação de redes que, sozinhas, não faziam nada parecido. E um porto que, depois de um incêndio, desvia cargas para outro terminal e continua operando? Quais conceitos são esses?</summary>
+<p class="resp">O primeiro é emergência (propriedade nova que nasce da interação das partes); o segundo é resiliência (sofrer o choque, redirecionar fluxos e manter a função vital).</p></details>
+
+<details><summary>6. Um sindicato exige "aumento de 20%", mas o que os trabalhadores precisam é pagar o transporte que subiu. Qual é a posição e qual é o interesse?</summary>
+<p class="resp">A posição é o aumento de 20%; o interesse é cobrir o custo do transporte. Um vale-transporte poderia resolver sem dar os 20%.</p></details>
+
+<details><summary>7. Um país compra todo o trigo de um único fornecedor, que ameaça dobrar o preço. O país não tem outro fornecedor nem estoque. Quem tem poder na negociação, e por quê?</summary>
+<p class="resp">O fornecedor. O país não tem MAANA (alternativa real fora da mesa); ter estoque ou outro fornecedor seria o que lhe daria poder de barganha.</p></details>
+
+<details data-prova="fin"><summary>8. Um imigrante tem cidadania brasileira e fala outra língua em casa. Ele faz parte do povo brasileiro? E da nação?</summary>
+<p class="resp">Do povo, sim, porque é um conceito jurídico (cidadania). A nação é cultural, e ele pode pertencer culturalmente a outra.</p></details>
+
+<details data-prova="fin"><summary>9. Para Marx, a religião e as leis pertencem à infraestrutura ou à superestrutura? E qual das duas molda a outra?</summary>
+<p class="resp">À superestrutura, que é moldada pela infraestrutura (economia, modo de produção, trabalho), e não o contrário.</p></details>
+
+<details data-prova="fin"><summary>10. Para Locke, o Estado pode proibir uma profissão porque "não é virtuosa"?</summary>
+<p class="resp">Não. O fim do governo é proteger vida, liberdade e propriedade, e não fiscalizar a virtude.</p></details>
+
+<details data-prova="fin"><summary>11. "Esse médico não sabe nada, ele é torcedor do time rival." Que falácia é essa?</summary>
+<p class="resp">Ad hominem: ataca a pessoa, não o argumento.</p></details>
+
+<details data-prova="fin"><summary>12. Estado laico significa proibir a religião em público?</summary>
+<p class="resp">Não. Significa neutralidade do Estado, liberdade de crença e leis justificadas por debate racional público, sem religião oficial e sem ateísmo de Estado.</p></details>
+
+<details data-prova="fin"><summary>13. Por que o "só sei que nada sei" não é ceticismo?</summary>
+<p class="resp">Porque é o ponto de partida da investigação: a dúvida é motor, não freio.</p></details>
+</section>
+
+<!-- ======================= SIMULADO ======================= -->
+<section id="simulado">
+<h2>Simulado no formato da prova</h2>
+<div class="card">
+<p>Mesmo formato das provas: um texto para duas ou três questões, cinco alternativas parecidas e uma única correta. Clique numa alternativa para ver se acertou e <strong>leia o comentário inteiro</strong>, inclusive quando acertar: ele explica por que cada alternativa errada está errada, que é exatamente o que a prova cobra.</p>
+<p class="placar" aria-live="polite">Respondidas: <span id="sim-feitas">0</span> · Acertos na primeira tentativa: <span id="sim-acertos">0</span></p>
+<button type="button" class="btn" id="sim-reiniciar">Recomeçar o simulado</button>
+</div>
+<div id="sim"></div>
+</section>
+
+<!-- ======================= OUTROS EXERCÍCIOS ======================= -->
+<section id="exercicios">
+<h2>Outros exercícios</h2>
+
+<h3>1. Encontre o erro</h3>
+<p>Cada frase tem <strong>um</strong> erro de conceito, do tipo que aparece nas alternativas erradas da prova. Descubra qual é antes de abrir a correção.</p>
+<div id="erros"></div>
+
+<h3>2. Associe o caso ao conceito</h3>
+<p>Escolha o conceito que explica <em>exatamente</em> cada caso. Alguns conceitos sobram, e é de propósito.</p>
+<div id="assoc"></div>
+<button type="button" class="btn" id="assoc-corrigir">Corrigir associações</button>
+<p id="assoc-res" class="placar" aria-live="polite"></p>
+
+<h3>3. Explique com suas palavras</h3>
+<p>Responda por escrito, em duas ou três linhas, e só depois compare com o modelo. Se a sua resposta não tiver a <strong>ideia-chave</strong> do modelo, volte ao resumo da aula.</p>
+<div id="explique"></div>
+</section>
+
+<script>
+(function(){
+/* ------------------------------------------------------------ SIMULADO */
+var TEXTOS = {
+A:{prova:"par", titulo:"Texto A: A ilha das baterias",
+ corpo:["Lúmen é um país do tamanho de Sergipe. Não tem exército relevante, mas ali funciona a refinaria que processa 70% do cobalto usado nas baterias de carros elétricos do mundo. Quando um grande país importador criticou o governo de Lúmen numa reunião internacional, Lúmen anunciou que \"reavaliaria seus contratos de exportação\" com ele.",
+ "Fabricantes de carros elétricos da Europa, da Ásia e do Brasil compram o cobalto refinado só quando vão usá-lo, sem guardar estoque. Analistas calculam que um terremoto em Lúmen pararia linhas de montagem em vários continentes em poucas semanas."]},
+B:{prova:"par", titulo:"Texto B: O aquífero",
+ corpo:["Dois países, Alto e Baixo, retiram água do mesmo aquífero subterrâneo. Cada um decide sozinho, sem saber a decisão do outro, se vai POUPAR ou BOMBEAR MUITO. Os números são os ganhos (o primeiro é de Alto, o segundo é de Baixo):",
+ "Os dois poupam: 4 e 4. Alto bombeia e Baixo poupa: 6 e 1. Alto poupa e Baixo bombeia: 1 e 6. Os dois bombeiam: 2 e 2 (e o aquífero começa a secar)."]},
+C:{prova:"par", titulo:"Texto C: O hospital da divisa",
+ corpo:["As cidades de Norte e Sul vão receber um hospital regional. A prefeita de Norte declara: \"O hospital tem de ser construído dentro do nosso município, ou não assinamos nada\". Numa conversa reservada, o secretário de saúde de Norte explica: \"Hoje, nossas ambulâncias levam uma hora até o hospital mais próximo. Precisamos de atendimento em no máximo vinte minutos\".",
+ "Dias depois, o governo do estado oferece a Norte, por conta própria, uma unidade de pronto-atendimento com duas ambulâncias, caso o acordo com Sul não saia."]},
+D:{prova:"par", titulo:"Texto D: A ameaça repetida",
+ corpo:["O governo de um país anunciou três vezes, em dois anos, que responderia \"com todos os meios\" a qualquer ataque hacker contra seus sistemas. Os três ataques aconteceram, foram atribuídos ao mesmo vizinho, e nenhuma resposta veio. Um quarto ataque está sendo preparado."]},
+E:{prova:"fin", titulo:"Texto E: A assembleia do prédio",
+ corpo:["Num prédio de doze andares, os moradores precisam decidir as regras de uso do único elevador, que vive quebrando. Os do térreo querem cobrar a manutenção só de quem mora nos andares altos. O síndico propõe uma regra: \"Vamos votar como se ninguém soubesse ainda em que andar vai morar no ano que vem\".",
+ "Na mesma reunião, o síndico anuncia que contratou o próprio cunhado para consertar o elevador, \"porque ele cobra mais barato e aqui sempre foi assim, a gente confia em quem é da família\"."]},
+F:{prova:"fin", titulo:"Texto F: \"Não leia, eu resumo pra você\"",
+ corpo:["Um influenciador com três milhões de seguidores tem um quadro chamado \"Não leia, eu resumo pra você\": em um minuto, diz o que pensar de cada livro, notícia ou eleição. Num vídeo, afirma: \"Esse economista é contra a reforma, mas ele foi reprovado em matemática na escola, então esqueçam o que ele diz\". Em outro: \"Meu dentista, que é muito inteligente, garantiu que a inflação vai acabar no mês que vem\"."]},
+G:{prova:"fin", titulo:"Texto G: A bicicleta e a lei",
+ corpo:["Rafa entrega comida de bicicleta, a própria bicicleta, por meio de um aplicativo. Ele não escolhe as entregas, não sabe como o valor de cada corrida é calculado e pode ser desligado sem explicação. Certo dia, a prefeitura recolhe todas as bicicletas de entregadores, sem nenhuma lei que autorize, alegando que \"atrapalham o trânsito\"."]},
+H:{prova:"fin", titulo:"Texto H: O eclipse",
+ corpo:["Para muitos povos antigos, o eclipse do Sol acontecia porque um monstro engolia o astro, e os sacerdotes ensinavam as orações certas para que ele o devolvesse. Na Grécia, Tales de Mileto teria previsto um eclipse em 585 a.C. a partir da observação dos ciclos do céu. Séculos depois, em Atenas, um homem passava os dias perguntando aos que se diziam sábios o que era a coragem, a justiça e a virtude."]},
+I:{prova:"fin", titulo:"Texto I (bloco brasileiro): A lei de 1871",
+ corpo:["A Lei do Ventre Livre, de 1871, declarou livres os filhos de mulheres escravizadas nascidos a partir daquela data. Mas a criança ficava sob a autoridade do senhor da mãe até os oito anos. Depois disso, o senhor escolhia entre receber uma indenização do Estado ou usar o trabalho do jovem até os 21 anos. Quase todos os senhores escolheram o trabalho."]}
+};
+
+var QS = [
+{t:"A", e:"Ao ameaçar \"reavaliar contratos\" com quem o criticou, Lúmen usa uma forma de poder que se classifica como:",
+ a:["soft power, porque não envolve armas e convence pela atração que a refinaria exerce sobre os compradores estrangeiros.",
+    "interdependência armada, porque Lúmen controla um nó crítico da cadeia e transforma o acesso a ele em instrumento de coerção.",
+    "smart power, porque toda ameaça econômica já é, por definição, uma combinação equilibrada de força e de atração cultural.",
+    "feedback negativo, porque a ameaça devolve a relação entre os dois países ao equilíbrio que existia antes da crítica.",
+    "tragédia dos comuns, porque o cobalto é um recurso compartilhado que se esgota quando cada país age só por interesse."],
+ c:1, x:"Lúmen controla um nó (a refinaria) e ameaça cortar o fluxo para obter vantagem política: é interdependência armada (Farrell e Newman), o efeito gargalo, uma forma de hard power econômico. \"Sem armas\" não significa soft power. Smart power exigiria combinar coerção e atração na mesma estratégia. Feedback negativo é estabilização do sistema. E não há esgotamento de recurso comum."},
+{t:"A", e:"A previsão dos analistas sobre o terremoto descreve:",
+ a:["a resiliência do sistema, pois as fábricas redirecionariam a compra para outros fornecedores e manteriam sem interrupção a produção.",
+    "a emergência, pois o terremoto criaria propriedades novas e benéficas que não existiam nas partes isoladas da cadeia produtiva.",
+    "o risco sistêmico agravado pelo just in time, pois a falha de um nó concentrado, sem estoques, se propaga em cascata pela rede.",
+    "um jogo de soma zero, pois tudo o que os fabricantes perdessem com a parada seria ganho por Lúmen na mesma medida exata.",
+    "o excesso de redundância, pois a cadeia tem fornecedores e estoques demais, o que a torna lenta e cara demais para operar."],
+ c:2, x:"Concentração num nó e ausência de estoques (\"compram só quando vão usar\" = just in time) fazem a falha local se propagar: risco sistêmico e efeito cascata. Resiliência seria manter a função vital, o que o texto nega. Emergência não é colapso. Todos perdem, então não é soma zero. E o problema é a falta de redundância, não o excesso."},
+{t:"A", e:"Segundo a conclusão da aula de risco sistêmico, a resposta mais sensata dos países importadores seria:",
+ a:["produzir sozinhos todo o cobalto refinado de que precisam, alcançando a autossuficiência completa em toda a cadeia de baterias.",
+    "aprofundar o just in time, comprando em lotes ainda menores, para que o prejuízo de uma eventual parada fique bem menor.",
+    "ocupar militarmente o território de Lúmen, aplicando o espaço vital de Ratzel para garantir o controle direto da refinaria.",
+    "aceitar custos maiores para diversificar fornecedores e manter estoques, tratando a redundância como seguro, não como desperdício.",
+    "abandonar os carros elétricos e voltar aos motores antigos, eliminando de vez a dependência de qualquer país fornecedor."],
+ c:3, x:"A aula conclui que a redundância deixou de ser desperdício e virou seguro nacional: aceitar prêmios mais altos para diversificar e regionalizar (nearshoring). Autossuficiência total é ilusão; mais just in time aumenta a fragilidade; conquista territorial é a lógica de Ratzel, cara e ineficaz numa rede interdependente; retroceder tecnologicamente condena à irrelevância."},
+
+{t:"B", e:"Analise a tabela do ponto de vista de Alto. Qual é a estrutura desse jogo?",
+ a:["Caça ao cervo, porque poupar é o melhor para cada um, desde que confie no outro, e trair nunca traz vantagem individual.",
+    "Jogo do covarde, porque os dois avançam para a colisão esperando que o outro desvie primeiro para evitar a destruição.",
+    "Soma zero, porque toda a água que um país bombeia é perdida pelo outro, e a soma dos ganhos é sempre a mesma.",
+    "Dilema do Prisioneiro, porque bombear rende mais a cada um faça o outro o que fizer, e os dois acabam pior do que poupando.",
+    "Soma variável positiva, porque os dois sempre ganham alguma coisa e nenhum dos resultados possíveis prejudica ninguém."],
+ c:3, x:"Para Alto: se Baixo poupa, bombear dá 6 contra 4; se Baixo bombeia, bombear dá 2 contra 1. Bombear domina, e os dois terminam com 2, pior que 4. É o Dilema do Prisioneiro aplicado a um recurso comum (tragédia dos comuns). Na caça ao cervo, trair não compensa se o outro coopera (aqui compensa: 6 > 4). As somas variam (8, 7, 4), então não é soma zero."},
+{t:"B", e:"O resultado \"os dois bombeiam (2 e 2)\" é um Equilíbrio de Nash?",
+ a:["Sim, porque quem mudar sozinho para poupar cai de 2 para 1, embora os dois ganhassem mais se ambos poupassem.",
+    "Não, porque os dois ganhariam 4 poupando, e um resultado pior que outro possível nunca pode ser um Equilíbrio de Nash.",
+    "Não, porque qualquer país que mude sozinho para poupar passa a ganhar mais, já que poupar preserva o aquífero.",
+    "Sim, mas só se houver um tratado internacional que obrigue os dois a continuar bombeando e puna quem mudar.",
+    "Não há como saber, porque o Equilíbrio de Nash só pode ser calculado em jogos militares, e não em disputas por água."],
+ c:0, x:"Equilíbrio de Nash: ninguém ganha mudando sozinho, dado que o outro mantém sua escolha. Se Baixo bombeia, Alto que passa a poupar cai de 2 para 1. Então (bombear, bombear) é equilíbrio, mesmo sendo pior que (poupar, poupar). Um equilíbrio pode ser ruim para todos. Não depende de tratado, e vale para qualquer interação estratégica."},
+{t:"B", e:"Alto e Baixo querem assinar um tratado para salvar o aquífero. Qual cláusula muda a estrutura do jogo?",
+ a:["Um preâmbulo solene em que os dois países declaram o compromisso histórico de preservar a água para as futuras gerações.",
+    "Uma cota de retirada para cada país, sem medidores no aquífero e sem nenhuma consequência prevista para quem ultrapassá-la.",
+    "Medidores nos poços e multa automática de 5 pontos para quem bombear muito, tornando poupar a melhor escolha individual.",
+    "Uma cláusula que proíbe os dois países de discutir o assunto publicamente, para evitar tensão diplomática na região.",
+    "A promessa de que o país mais forte decidirá sozinho, a cada ano, quanto cada um pode retirar do aquífero compartilhado."],
+ c:2, x:"Com a multa, bombear passa a valer 6−5=1 ou 2−5=−3, e poupar (4 ou 1) vira a escolha dominante: o mecanismo de execução (fiscalização + sanção automática) torna a deserção mais cara que a cooperação. Preâmbulo e cota sem fiscalização não mudam o cálculo; silenciar o debate não altera os ganhos; e dar a decisão ao mais forte faz dele juiz da própria causa."},
+
+{t:"C", e:"Pelo método de Fisher e Ury, a posição e o interesse de Norte são, respectivamente:",
+ a:["atendimento em até vinte minutos e a construção do hospital dentro do território do município.",
+    "a construção do hospital dentro do município e o atendimento de urgência em no máximo vinte minutos.",
+    "a recusa em assinar o acordo e a vontade de obter mais verbas do governo estadual para a cidade.",
+    "a soberania territorial sobre a divisa e o desejo de enfraquecer politicamente a prefeitura de Sul.",
+    "o atendimento em até vinte minutos nos dois casos, pois posição e interesse são a mesma coisa."],
+ c:1, x:"Posição é o que se exige em público (o hospital dentro de Norte); interesse é a necessidade de fundo revelada nos bastidores (atendimento rápido). A primeira alternativa inverte. As demais trocam o interesse por motivações que o texto não sustenta ou confundem os dois conceitos. Um hospital na divisa, com acesso rápido para Norte, atenderia o interesse sem ceder à posição."},
+{t:"C", e:"A oferta do governo estadual muda a negociação entre Norte e Sul porque:",
+ a:["obriga Sul a aceitar o hospital dentro de Norte, já que o governo estadual tem autoridade jurídica sobre os dois municípios.",
+    "elimina a necessidade de negociar, pois Norte passa a ser autossuficiente em saúde e não dependerá mais de ninguém.",
+    "transforma a posição de Norte em interesse, já que o pronto-atendimento era a verdadeira demanda declarada pela prefeita.",
+    "faz de Norte e do governo estadual uma coalizão militar, capaz de impor a Sul qualquer exigência sobre a divisa.",
+    "dá a Norte uma alternativa real fora da mesa (MAANA), o que aumenta seu poder de barganha diante de Sul."],
+ c:4, x:"MAANA é a melhor alternativa a um acordo negociado: com o pronto-atendimento garantido, Norte pode recusar um acordo ruim, e isso fortalece sua posição na mesa. A oferta não obriga Sul a nada, não gera autossuficiência total, não transforma posição em interesse e não tem nada de militar."},
+
+{t:"D", e:"Segundo Schelling, por que a quarta ameaça do governo dificilmente vai dissuadir o vizinho?",
+ a:["Porque a dissuasão depende do tamanho do arsenal, e um ataque hacker não pode ser respondido com armas convencionais.",
+    "Porque a ameaça é pública, e a dissuasão só funciona quando o adversário não sabe exatamente o que pode acontecer.",
+    "Porque a dissuasão depende do que o adversário acredita, e três ameaças não cumpridas destruíram a credibilidade.",
+    "Porque a dissuasão exige confiança plena entre os dois governos, e eles nunca tiveram boas relações diplomáticas.",
+    "Porque a resposta \"com todos os meios\" é desproporcional, e o direito internacional proíbe ameaças desse tipo."],
+ c:2, x:"Para Schelling, a dissuasão depende do que o adversário acredita que você está disposto a fazer: a ameaça precisa ser crível. Três ameaças sem resposta ensinaram ao vizinho que ela não será cumprida. A dissuasão precisa ser conhecida (não secreta), não depende só do arsenal e se apoia no medo, não na confiança."},
+{t:"D", e:"Para recuperar a credibilidade sem iniciar uma guerra, a medida mais coerente com a aula seria:",
+ a:["fazer um anúncio ainda mais forte, prometendo destruir o vizinho por completo, já que ameaças maiores assustam mais.",
+    "manter segredo absoluto sobre a capacidade de resposta, porque a surpresa é o elemento central da dissuasão.",
+    "cumprir uma resposta proporcional e anunciada, mostrando que há disposição real de reagir a novos ataques.",
+    "desistir de qualquer resposta e esperar que o vizinho perceba sozinho que atacar é irracional para os dois lados.",
+    "propor ao vizinho um tratado de confiança plena, sem fiscalização, em que cada um promete não atacar o outro."],
+ c:2, x:"Credibilidade se constrói mostrando disposição real de agir: uma resposta proporcional e conhecida muda o cálculo do adversário, como tropas posicionadas sinalizam compromisso. Ameaças maiores e não cumpridas pioram o problema; o segredo anula a dissuasão; a inação confirma a fraqueza; e um tratado sem mecanismos de execução não protege ninguém."},
+
+{t:"E", e:"A proposta do síndico (\"votar como se ninguém soubesse em que andar vai morar\") aplica:",
+ a:["o véu da ignorância de Rawls, que leva a regras aceitáveis para quem estiver em qualquer posição, inclusive a mais desfavorável.",
+    "a maiêutica socrática, que faz cada morador descobrir sozinho, por meio de perguntas, qual andar deveria escolher para morar.",
+    "o estado de natureza de Locke, no qual cada morador é juiz da própria causa e decide sozinho quanto deve pagar pelo elevador.",
+    "o equilíbrio de Nash, no qual cada morador escolhe a regra que maximiza seu ganho individual sabendo onde mora agora.",
+    "a moral do costume local, que deve prevalecer sobre a ética, já que cada prédio tem as próprias tradições de convivência."],
+ c:0, x:"Escolher regras sem saber a própria posição é o véu da ignorância (Rawls): sem saber se morará no térreo ou no 12º andar, ninguém aceitaria uma regra que o prejudique demais. A maiêutica é método de perguntas; o estado de natureza é justamente a parcialidade que o véu evita; Nash supõe que cada um conhece e defende a própria posição."},
+{t:"E", e:"A contratação do cunhado, defendida como \"mais barata\" e \"costume da família\", deve ser analisada assim:",
+ a:["é ética, porque o preço menor beneficia todos os moradores, e o resultado financeiro é o único critério para julgar uma escolha pública.",
+    "é ética, porque segue a moral do grupo, e a ética nada mais é do que o conjunto de costumes aceitos pela comunidade.",
+    "não envolve ética, porque se trata de um prédio particular, e a ética pública só vale para cargos do governo.",
+    "fere a impessoalidade: o costume é moral, e a ética questiona esse costume ao separar o interesse privado da gestão comum.",
+    "é condenável apenas se o cunhado cobrar mais caro que os outros, porque só o prejuízo financeiro configura nepotismo."],
+ c:3, x:"Moral é costume (\"aqui sempre foi assim\"); ética é a reflexão que questiona o costume em nome do bem comum. Quem administra o que é de todos deve agir com impessoalidade; o preço menor não basta (utilitarismo financeiro). A gestão do condomínio é coisa comum, então o critério vale ali também."},
+
+{t:"F", e:"As duas frases do influenciador sobre o economista e o dentista são, na ordem, exemplos de:",
+ a:["apelo à autoridade e ataque à pessoa, porque cita a escola do economista e depois desqualifica a profissão do dentista.",
+    "ataque à pessoa e apelo à autoridade, porque desqualifica o economista em vez do argumento e cita alguém que não é especialista.",
+    "ataque à pessoa nos dois casos, porque fala da vida pessoal tanto do economista quanto do dentista para chegar a uma conclusão.",
+    "logos e doxa, porque a primeira frase apresenta uma evidência objetiva e a segunda apenas uma opinião sem fundamento.",
+    "pós-verdade e Iluminismo, porque a primeira apela à emoção e a segunda recorre à razão de um profissional inteligente."],
+ c:1, x:"\"Foi reprovado em matemática\" ataca a pessoa, não o argumento sobre a reforma (ad hominem). \"Meu dentista garantiu\" apoia-se em alguém que não é especialista em economia (apelo à autoridade). A primeira alternativa inverte a ordem. Nenhuma das frases é logos: as duas fogem da evidência."},
+{t:"F", e:"Para Kant, quem segue o quadro \"Não leia, eu resumo pra você\" em vez de pensar por si:",
+ a:["está na maioridade, porque escolheu livremente seguir o influenciador, e toda escolha livre já é um uso autônomo da razão.",
+    "está na menoridade por falta de inteligência, e só quem tem capacidade intelectual acima da média consegue sair dela.",
+    "não pode ser responsabilizado, porque a menoridade é sempre imposta de fora, por tutores que impedem as pessoas de pensar.",
+    "está na menoridade apenas se for menor de 18 anos, pois para Kant o uso autônomo da razão depende da idade biológica.",
+    "escolhe a comodidade da menoridade: entrega a outro o uso do próprio entendimento por preguiça ou covardia, não por incapacidade."],
+ c:4, x:"Kant: menoridade é a incapacidade de usar o próprio entendimento sem a direção de outro, e é autoimposta (preguiça e covardia), não falta de intelecto nem questão de idade. \"É tão cômodo ser menor\": o influenciador é o tutor que pensa por nós. Seguir um tutor não é uso autônomo da razão."},
+
+{t:"G", e:"Rafa é dono da bicicleta com que trabalha. Segundo Marx, sua posição de classe é definida:",
+ a:["pela posse da bicicleta, que é um meio de produção e faz de Rafa um pequeno burguês dono do próprio negócio.",
+    "pela renda que obtém por mês, que o coloca na classe média ou na classe baixa conforme o número de entregas.",
+    "pela relação com o meio de produção decisivo, a plataforma, que ele não controla: Rafa vende força de trabalho e tempo.",
+    "pela escolaridade e pelo prestígio social da profissão, que são os critérios que Marx usava para separar as classes.",
+    "por nada, porque o trabalho por aplicativo é uma forma nova de trabalho, à qual o conceito de classe não se aplica."],
+ c:2, x:"Classe é a relação com os meios de produção; renda, escolaridade e prestígio são efeitos. A bicicleta é um instrumento, mas o meio de produção decisivo, que organiza o trabalho e fica com parte do valor, é a plataforma. Rafa não controla o que faz nem como é pago: vende força de trabalho, como na uberização vista em aula."},
+{t:"G", e:"Do ponto de vista de Locke, o recolhimento das bicicletas pela prefeitura, sem lei que o autorize:",
+ a:["é legítimo, porque o Estado concede os direitos de propriedade e pode retirá-los sempre que julgar útil à cidade.",
+    "viola a propriedade, que é anterior ao Estado, e um governo que ataca direitos naturais perde a legitimidade.",
+    "é legítimo, porque o fim do governo é fiscalizar a virtude dos cidadãos e corrigir os comportamentos inadequados.",
+    "é indiferente para Locke, porque a propriedade inclui apenas terras e imóveis, e não objetos de trabalho como bicicletas.",
+    "é legítimo, porque no contrato social o indivíduo entrega ao Estado todos os seus direitos, inclusive a propriedade."],
+ c:1, x:"Para Locke, vida, liberdade e propriedade (inclusive os frutos e instrumentos do trabalho) são direitos naturais, anteriores ao Estado, que deve protegê-los por leis conhecidas. Tomar bens sem lei ataca o fim para o qual o governo existe e justifica o direito de resistência. No contrato, cede-se apenas o direito de fazer justiça com as próprias mãos."},
+
+{t:"H", e:"A explicação dos sacerdotes e a previsão de Tales representam, respectivamente:",
+ a:["o logos e o mito, porque a oração é uma forma racional de agir sobre o mundo e a previsão astronômica é uma crença tradicional.",
+    "o mito e o logos, porque a primeira explica pela ação de seres sobrenaturais e a segunda busca regularidades naturais observáveis.",
+    "a doxa e a maiêutica, porque os sacerdotes opinam sem prova e Tales chega à verdade fazendo perguntas aos seus interlocutores.",
+    "a fé e a razão no sentido de Tomás de Aquino, porque a graça dos sacerdotes aperfeiçoa a natureza observada por Tales.",
+    "o mito nos dois casos, porque prever um eclipse também é uma narrativa transmitida pela tradição, sem nenhuma diferença."],
+ c:1, x:"Mito explica pela vontade de seres sobrenaturais, transmitida pela tradição; logos busca causas e regularidades naturais, abertas à observação e à crítica. A primeira alternativa inverte. Maiêutica é o método de Sócrates (o homem que pergunta em Atenas), não de Tales; e Tomás de Aquino é medieval."},
+{t:"H", e:"O homem que, em Atenas, interroga os que se dizem sábios pratica um método cuja finalidade é:",
+ a:["humilhar publicamente os adversários políticos, vencendo debates com discursos bonitos, como faziam os sofistas pagos.",
+    "provar que nenhum conhecimento é possível e que, por isso, o melhor é desistir de procurar a verdade sobre qualquer assunto.",
+    "transmitir aos jovens um conjunto de respostas prontas sobre a justiça, que deveriam ser decoradas e repetidas sem discussão.",
+    "fazer o interlocutor perceber o próprio falso saber e, pelas perguntas, dar à luz um conhecimento que nasce dele mesmo.",
+    "substituir os deuses da cidade por novas divindades, como afirmavam os acusadores no julgamento de 399 a.C."],
+ c:3, x:"É Sócrates: a ironia expõe o falso saber e a maiêutica \"faz nascer\" o conhecimento do próprio interlocutor. Ele não vendia persuasão (sofistas), não era cético (a dúvida é ponto de partida), não dava respostas prontas, e a acusação de impiedade não descreve a finalidade do método."},
+
+{t:"I", e:"Comparando a Lei do Ventre Livre com a teoria de Locke, a contradição da lei está em que:",
+ a:["ela reconhece a liberdade como direito natural e inato, por isso não precisou criar nenhuma regra sobre o trabalho das crianças.",
+    "ela trata a liberdade como concessão do Estado com prazo e condição, quando para Locke a liberdade é um direito anterior ao Estado.",
+    "ela segue Locke à risca, pois para ele a propriedade inclui o trabalho de outras pessoas, e o senhor tinha direito a esse trabalho.",
+    "ela é uma aplicação do positivismo jurídico defendido por Locke, para quem só existem os direitos que estão escritos em lei.",
+    "ela redistribuiu a propriedade dos senhores entre os libertos, como Locke recomendava para corrigir as desigualdades sociais."],
+ c:1, x:"Para Locke, a liberdade (e o domínio do próprio corpo) é direito natural, inato e inalienável: o Estado reconhece, não concede. A lei declara a criança livre, mas condiciona essa liberdade ao trabalho para o senhor até os 21 anos, isto é, uma liberdade de fachada concedida com prazo. Locke critica o positivismo jurídico e não defende a redistribuição."},
+{t:"I", e:"Quase todos os senhores preferiram o trabalho do jovem à indenização. À luz da racionalidade estratégica e de Marx, essa escolha mostra que:",
+ a:["os senhores agiram por compaixão, já que preferiram manter os jovens perto das mães em vez de entregá-los ao Estado.",
+    "a lei mudou a superestrutura, mas preservou o que importava à base econômica: o acesso ao trabalho não pago por mais anos.",
+    "a escolha foi irracional, porque a indenização do Estado era sempre mais vantajosa do que qualquer trabalho de um jovem.",
+    "a lei acabou de imediato com a exploração, porque nenhuma criança nascida depois de 1871 trabalhou para os senhores.",
+    "a decisão dos senhores foi um caso de soft power, porque eles atraíram as famílias escravizadas pela cultura e pelo exemplo."],
+ c:1, x:"Racionalidade estratégica é maximizar interesses, não agir moralmente: os senhores calcularam que o trabalho valia mais que a indenização. Para Marx, a lei (superestrutura) mudou na forma, mas preservou a base econômica (trabalho não pago). O texto mostra justamente que a exploração continuou; e não há atração cultural, só cálculo e dominação."}
+];
+
+
+/* equilibra as letras corretas (4 de cada) */
+[[1,0],[10,0],[16,4],[20,4]].forEach(function(m){
+  var q = QS[m[0]-1], cor = q.a.splice(q.c,1)[0]; q.a.splice(m[1],0,cor); q.c = m[1];
+});
+var LETRAS = "ABCDE";
+var raiz = document.getElementById("sim");
+var feitas = 0, acertos = 0;
+function placar(){ document.getElementById("sim-feitas").textContent = feitas; document.getElementById("sim-acertos").textContent = acertos; }
+
+function render(){
+  raiz.innerHTML = ""; feitas = 0; acertos = 0; placar();
+  var atual = null, n = 0, card = null;
+  QS.forEach(function(q){
+    if (q.t !== atual){
+      atual = q.t;
+      var T = TEXTOS[q.t];
+      card = document.createElement("div");
+      card.className = "card sim-bloco";
+      card.setAttribute("data-prova", T.prova);
+      var tag = T.prova === "par" ? '<span class="tag t-par">Paralela</span><span class="tag t-fin">Final</span>' : '<span class="tag t-fin">Final</span>';
+      card.innerHTML = '<div class="aula-h"><h3>' + T.titulo + '</h3>' + tag + '</div>' +
+        T.corpo.map(function(p){ return '<p class="texto-base">' + p + '</p>'; }).join("");
+      raiz.appendChild(card);
+    }
+    n++;
+    var box = document.createElement("div");
+    box.className = "sim-q";
+    var html = '<p class="enun"><strong>Questão ' + n + '.</strong> ' + q.e + '</p><div class="alts" role="group">';
+    q.a.forEach(function(alt, i){
+      html += '<button type="button" class="alt" data-i="' + i + '"><b>' + LETRAS[i] + ')</b> ' + alt + '</button>';
+    });
+    html += '</div><div class="coment" hidden></div>';
+    box.innerHTML = html;
+    var tentou = false, resolvida = false;
+    box.querySelectorAll(".alt").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (resolvida) return;
+        var i = +b.dataset.i;
+        var com = box.querySelector(".coment");
+        if (!tentou){ feitas++; if (i === q.c) acertos++; tentou = true; placar(); }
+        if (i === q.c){
+          b.classList.add("certa"); resolvida = true;
+          box.querySelectorAll(".alt").forEach(function(o){ o.disabled = true; });
+          com.innerHTML = '<p><strong class="ok">Correta: ' + LETRAS[q.c] + '.</strong> ' + q.x + '</p>';
+        } else {
+          b.classList.add("errada"); b.disabled = true;
+          com.innerHTML = '<p><strong class="no">Ainda não.</strong> Releia o texto e o enunciado: qual conceito explica <em>exatamente</em> este caso? Tente de novo, ou <button type="button" class="link-btn">veja a resposta comentada</button>.</p>';
+          com.querySelector(".link-btn").addEventListener("click", function(){
+            resolvida = true;
+            box.querySelectorAll(".alt").forEach(function(o){ o.disabled = true; if (+o.dataset.i === q.c) o.classList.add("certa"); });
+            com.innerHTML = '<p><strong class="ok">Correta: ' + LETRAS[q.c] + '.</strong> ' + q.x + '</p>';
+          });
+        }
+        com.hidden = false;
+      });
+    });
+    card.appendChild(box);
+  });
+}
+render();
+document.getElementById("sim-reiniciar").addEventListener("click", function(){
+  render();
+  var f = document.querySelector('.filtro button[aria-pressed="true"]');
+  if (f && f.dataset.f === "par") document.querySelectorAll('#sim [data-prova="fin"]').forEach(function(el){ el.classList.add("hidden"); });
+});
+
+/* ------------------------------------------------------------ ENCONTRE O ERRO */
+var ERROS = [
+ {p:"par", f:"Sanções econômicas são soft power, porque não usam armas.", r:"Sanções são <strong>hard power</strong> econômico: coerção, não atração. Soft power é convencer pela cultura, pelos valores e pela diplomacia."},
+ {p:"par", f:"O just in time aumenta os estoques de segurança e, por isso, reduz o risco sistêmico.", r:"O just in time <strong>zera</strong> os estoques para cortar custos e, com isso, <strong>aumenta</strong> a fragilidade e o risco de efeito cascata."},
+ {p:"par", f:"Na caça ao cervo, a cooperação falha porque trair dá ao caçador a maior recompensa individual.", r:"Isso descreve o Dilema do Prisioneiro. Na caça ao cervo, cooperar é o melhor para cada um; a cooperação falha por <strong>falta de confiança</strong>."},
+ {p:"par", f:"Um Equilíbrio de Nash é sempre o melhor resultado possível para todos os jogadores.", r:"Equilíbrio de Nash é só o ponto em que <strong>ninguém ganha mudando sozinho</strong>. Pode ser péssimo para todos, como os dois traírem no Prisioneiro."},
+ {p:"par", f:"Uma arma secreta, que o inimigo desconhece, é a forma mais eficiente de dissuasão.", r:"Dissuasão depende do que o adversário <strong>sabe e acredita</strong> (Schelling). Uma ameaça desconhecida não muda o cálculo dele."},
+ {p:"par", f:"O efeito panóptico é a capacidade de cortar o acesso de um rival ao comércio global.", r:"Cortar o acesso é o efeito <strong>gargalo</strong>. O panóptico é a capacidade de <strong>monitorar</strong> dados e transações."},
+ {p:"par", f:"Ao assinar um tratado de não proliferação, o Estado renuncia à sua soberania.", r:"Assinar acordos é um <strong>exercício</strong> voluntário de soberania, não uma renúncia a ela."},
+ {p:"par", f:"Na negociação, a MAANA é a exigência que cada lado declara publicamente na mesa.", r:"A exigência declarada é a <strong>posição</strong>. A MAANA é a melhor alternativa <strong>fora</strong> da mesa, caso o acordo não saia."},
+ {p:"par", f:"Na guerra cambial, o país fortalece a própria moeda para baratear suas exportações.", r:"O país <strong>desvaloriza</strong> a moeda: isso barateia as exportações e encarece as importações."},
+ {p:"fin", f:"Para Marx, a classe social é definida pela renda e pela escolaridade.", r:"Classe é a <strong>relação com os meios de produção</strong>. Renda e escolaridade são efeitos dessa posição."},
+ {p:"fin", f:"Para Locke, o Estado concede aos cidadãos os direitos à vida, à liberdade e à propriedade.", r:"Esses direitos são <strong>naturais e anteriores</strong> ao Estado, que apenas os reconhece e protege."},
+ {p:"fin", f:"Os curdos são um exemplo de Estado sem nação.", r:"São uma <strong>nação sem Estado</strong>: têm identidade, língua e história comuns, mas não têm soberania sobre um território próprio."},
+ {p:"fin", f:"Para Kant, a menoridade é causada pela falta de inteligência das pessoas.", r:"A menoridade é <strong>autoimposta</strong>: sua causa é a preguiça e a covardia de usar o próprio entendimento, não a falta de intelecto."},
+ {p:"fin", f:"Agostinho defendia que a razão tem autonomia e que a graça aperfeiçoa a natureza.", r:"Essa é a posição de <strong>Tomás de Aquino</strong>. Agostinho dizia \"creio para compreender\" e subordinava a razão à fé."},
+ {p:"fin", f:"O \"só sei que nada sei\" de Sócrates é uma forma de ceticismo que leva a desistir da verdade.", r:"É o <strong>ponto de partida</strong> da investigação: reconhecer o falso saber para buscar a verdade. A dúvida é motor, não freio."},
+ {p:"fin", f:"O Estado laico é aquele que proíbe a religião e adota o ateísmo oficial.", r:"O Estado laico é <strong>neutro</strong>: garante a liberdade de crença e decide as leis por debate racional público, sem religião oficial e sem ateísmo de Estado."}
+];
+var eRaiz = document.getElementById("erros");
+ERROS.forEach(function(e, k){
+  var d = document.createElement("details");
+  d.setAttribute("data-prova", e.p);
+  d.innerHTML = '<summary>' + (k+1) + '. "' + e.f + '"</summary><p class="resp">' + e.r + '</p>';
+  eRaiz.appendChild(d);
+});
+
+/* ------------------------------------------------------------ ASSOCIE */
+var CONCEITOS = ["Dilema de segurança","Tragédia dos comuns","Caça ao cervo","Jogo do covarde","Efeito Bruxelas","Smart power","Feedback positivo","Ponto de estrangulamento","Philia política","Alienação","Apelo à autoridade","Véu da ignorância"];
+var CASOS = [
+ {p:"par", c:"Um país compra mísseis só para se defender; o vizinho, assustado, dobra o próprio orçamento militar.", r:"Dilema de segurança"},
+ {p:"par", c:"Cada fazendeiro tira um pouco mais de água do rio comum \"porque os outros também tiram\", até o rio secar.", r:"Tragédia dos comuns"},
+ {p:"par", c:"Dois países perderiam muito numa guerra, mas cada um se recusa a recuar primeiro para não parecer fraco.", r:"Jogo do covarde"},
+ {p:"par", c:"Uma regra europeia sobre carregadores de celular faz fabricantes mudarem o produto vendido no mundo inteiro.", r:"Efeito Bruxelas"},
+ {p:"par", c:"Um boato sobre um banco provoca saques, os saques derrubam o banco, e a queda gera boatos sobre outros bancos.", r:"Feedback positivo"},
+ {p:"par", c:"Um país manda tropas para proteger uma região e, ao mesmo tempo, financia escolas e bolsas para os jovens dali.", r:"Smart power"},
+ {p:"par", c:"Um único estreito, sem rota alternativa próxima, concentra boa parte do petróleo exportado de uma região.", r:"Ponto de estrangulamento"},
+ {p:"fin", c:"Moradores que mal se conhecem se organizam para reformar a escola do bairro, \"porque o futuro de todos depende dela\".", r:"Philia política"},
+ {p:"fin", c:"Uma costureira faz mil camisas por dia, nunca usa nenhuma e não sabe para onde elas vão nem quanto custam.", r:"Alienação"},
+ {p:"fin", c:"\"Esse jogador de futebol famoso disse que a vacina faz mal, então deve fazer.\"", r:"Apelo à autoridade"},
+ {p:"fin", c:"Para criar as regras de um campeonato, os times decidem antes do sorteio, sem saber em que grupo vão cair.", r:"Véu da ignorância"}
+];
+var aRaiz = document.getElementById("assoc");
+CASOS.forEach(function(c, k){
+  var row = document.createElement("div");
+  row.className = "assoc-row";
+  row.setAttribute("data-prova", c.p);
+  var opts = '<option value="">escolha…</option>' + CONCEITOS.map(function(x){ return '<option>' + x + '</option>'; }).join("");
+  row.innerHTML = '<label for="as' + k + '">' + (k+1) + '. ' + c.c + '</label><select id="as' + k + '">' + opts + '</select><span class="assoc-fb"></span>';
+  aRaiz.appendChild(row);
+});
+document.getElementById("assoc-corrigir").addEventListener("click", function(){
+  var tot = 0, ok = 0;
+  CASOS.forEach(function(c, k){
+    var row = aRaiz.children[k];
+    if (row.classList.contains("hidden")) return;
+    tot++;
+    var v = row.querySelector("select").value, fb = row.querySelector(".assoc-fb");
+    if (v === c.r){ ok++; fb.innerHTML = '<span class="ok">✓ certo</span>'; }
+    else { fb.innerHTML = '<span class="no">✗ resposta: ' + c.r + '</span>'; }
+  });
+  document.getElementById("assoc-res").textContent = "Você acertou " + ok + " de " + tot + ".";
+});
+
+/* ------------------------------------------------------------ EXPLIQUE */
+var EXP = [
+ {p:"par", q:"Por que a hipereficiência torna uma rede frágil?", m:"Porque, para cortar custos, elimina estoques, rotas e fornecedores de reserva (a redundância). Sem margem, a falha de um único nó se espalha em cascata. <em>Ideia-chave: eficiência sem redundância = fragilidade.</em>"},
+ {p:"par", q:"Qual é a diferença entre o Dilema do Prisioneiro e a caça ao cervo?", m:"No Prisioneiro, trair é sempre melhor para cada um, e por isso os dois traem. Na caça ao cervo, cooperar é o melhor para cada um, mas só funciona se houver confiança de que o outro também vai cooperar. <em>Ideia-chave: vantagem da traição × falta de confiança.</em>"},
+ {p:"par", q:"Por que um tratado sem mecanismos de execução tende a fracassar?", m:"Porque, sem fiscalização e sem sanção rápida, descumprir continua mais vantajoso que cumprir: o tratado não muda o cálculo dos jogadores e não cria um novo equilíbrio. <em>Ideia-chave: a execução torna a deserção mais cara que a cooperação.</em>"},
+ {p:"par", q:"Como um país pequeno pode ter muito poder na geopolítica sistêmica?", m:"Sendo um nó por onde passam fluxos vitais (portos, cabos, pagamentos, chips): quem pode atrair, processar ou interromper fluxos tem poder sobre toda a rede, mesmo sem território grande nem exército. <em>Ideia-chave: poder = controle de nós e fluxos.</em>"},
+ {p:"fin", q:"Por que, para Marx, mudar uma lei pode não mudar a vida das pessoas?", m:"Porque a lei pertence à superestrutura, que é moldada pela infraestrutura econômica. Se a base (quem controla terra, trabalho e meios de produção) continua igual, as relações de dominação tendem a se manter. <em>Ideia-chave: a base econômica molda a lei, não o contrário.</em>"},
+ {p:"fin", q:"Qual é a diferença entre ética e moral? Dê um exemplo.", m:"Moral é o conjunto de costumes de um grupo (\"aqui sempre se fez assim\"); ética é a reflexão que questiona esses costumes em nome do bem comum. Exemplo: o costume de favorecer parentes num cargo público é moral local, e a ética o condena por ferir a impessoalidade. <em>Ideia-chave: a ética questiona a moral.</em>"},
+ {p:"fin", q:"Por que Sócrates incomodava os poderosos de Atenas?", m:"Porque seu método de perguntas mostrava que muitos que se diziam sábios não sabiam o que afirmavam, e ensinava os jovens a questionar as autoridades. O conflito era entre autonomia intelectual e controle social. <em>Ideia-chave: pensar por si mesmo ameaça quem governa pela tradição.</em>"},
+ {p:"fin", q:"O que distingue a soberania interna da soberania externa?", m:"A interna é a superioridade do Estado sobre pessoas e instituições do próprio território (monopólio da força legítima). A externa é a independência diante de outros Estados, que depende de reconhecimento. Um território pode ter a primeira sem a segunda, como Taiwan. <em>Ideia-chave: mandar dentro × ser reconhecido fora.</em>"}
+];
+var xRaiz = document.getElementById("explique");
+EXP.forEach(function(e, k){
+  var d = document.createElement("div");
+  d.className = "card exp";
+  d.setAttribute("data-prova", e.p);
+  d.innerHTML = '<label for="ex' + k + '"><strong>' + (k+1) + '.</strong> ' + e.q + '</label>' +
+    '<textarea id="ex' + k + '" rows="3" placeholder="Escreva sua resposta aqui antes de ver o modelo"></textarea>' +
+    '<details><summary>Ver resposta-modelo</summary><p class="resp">' + e.m + '</p></details>';
+  xRaiz.appendChild(d);
+});
+})();
+</script>
+
+<footer>Material de apoio para as recuperações · Sociedade, Pensamento e Geopolítica · Prof. Nelson Sant'Ana</footer>
+</div>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.filtro button');
+  function aplicar(f){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+    document.querySelectorAll('[data-prova="fin"]').forEach(function(el){
+      el.classList.toggle('hidden', f === 'par');
+    });
+    document.querySelectorAll('nav.bar a[href="#u1"], nav.bar a[href="#u2"], nav.bar a[href="#pontes"]').forEach(function(a){
+      a.classList.toggle('hidden', f === 'par');
+    });
+    try { localStorage.setItem('guia-filtro', f); } catch(e){}
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ aplicar(b.dataset.f); }); });
+  var salvo = 'todas';
+  try { salvo = localStorage.getItem('guia-filtro') || 'todas'; } catch(e){}
+  aplicar(salvo);
+})();
+</script>
+</body>
+</html>

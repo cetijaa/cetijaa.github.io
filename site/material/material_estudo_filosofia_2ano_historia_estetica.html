@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>História e Estética · Material de estudo 2º ano</title>
+<style>:root{--p:#8a3b2b;--p2:#1f5f63;--a:#f3c969;--soft:#fbeee6;--bg:#faf6f1;--card:#fffdfa;--ink:#2a2220;--mut:#6c625e;--line:#eadfd5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+a{color:var(--p)}
+header.hero{background:linear-gradient(150deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero .esc{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.hero h1{font-size:30px;margin:10px 0 6px}
+header.hero p{margin:6px 0 0;opacity:.95}
+header.hero .tag{display:inline-block;background:var(--a);color:var(--p);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:4px}
+header.hero svg.deco{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.18}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px}
+section{margin-top:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+h2{font-size:25px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--soft);border-left:5px solid var(--p)}
+.warn{background:#fff3e6;border-left:5px solid #e07a1f}
+.ask{background:#eef6ff;border-left:5px solid #2f6fd6}
+.ex{background:#effaf1;border-left:5px solid #2e9a4f}
+.box b.lb{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.frase{font-family:Georgia,serif;font-size:20px;line-height:1.4;color:var(--p);margin:6px 0 10px}
+.autor{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.autor .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif;border:3px solid var(--a)}
+.autor h3{font-size:21px}
+.autor small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+ul.pts{padding-left:20px;margin:8px 0}
+ul.pts li{margin:5px 0}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gl{display:grid;gap:8px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px}
+.gl b{color:var(--p)}
+details.fc{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.fc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary:before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--a);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+details.fc[open]{border-color:var(--p)}
+details.fc[open] summary:before{content:"✓";background:var(--p);color:#fff}
+details.fc .ans{padding:0 16px 14px 52px;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .qn{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.q p{margin:4px 0 10px}
+.opt{display:block;margin:7px 0;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.opt input:checked+span{border-color:#d33;background:#fdecec}
+.opt.ok input:checked+span{border-color:#2e9a4f;background:#e7f7ec}
+.opt.ok input:checked+span:after{content:"  ✔ Correta!";font-weight:800;color:#2e9a4f}
+.opt.no input:checked+span:after{content:"  ✘ Ainda não";font-weight:800;color:#d33}
+.q:has(.no input:checked) .opt.ok span{border-style:dashed;border-color:#2e9a4f}
+.q .fb{display:none;margin-top:10px}
+.q:has(input:checked) .fb{display:block}
+.q details.alt{margin-top:8px;font-size:15px;color:var(--mut)}
+.q details.alt summary{cursor:pointer}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--p);flex:0 0 22px;margin-top:3px}
+.tl{position:relative;padding-left:26px;margin:10px 0}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--a);border-radius:3px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--p);border:3px solid var(--bg)}
+.tl b{color:var(--p)}
+.tl small{display:block;color:var(--mut)}
+.res{background:var(--p);color:#fff;border-radius:20px;padding:18px}
+.res h2{color:#fff}
+.res li{margin:6px 0}
+.res b{color:var(--a)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--soft);color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+/* svg classes */
+.fp{fill:var(--p)}.fp2{fill:var(--p2)}.fa{fill:var(--a)}.fs{fill:var(--soft)}.fw{fill:#fff}.fi{fill:var(--ink)}.fm{fill:var(--mut)}.fn{fill:none}
+.sp{stroke:var(--p)}.sa{stroke:var(--a)}.si{stroke:var(--ink)}.sm{stroke:var(--mut)}.sw{stroke:#fff}
+.t{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+.tb{font-weight:700}.tc{text-anchor:middle}.ts{font-size:11px}.tl2{font-size:16px}.tg{font-family:Georgia,serif}
+.tw{fill:#fff}.tpp{fill:var(--p)}
+@media (min-width:640px){header.hero h1{font-size:38px}.gl{grid-template-columns:1fr 1fr}}
+@media print{nav.chips{display:none}.card,.q,figure{break-inside:avoid}details.fc .ans{display:block}}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div>
+<span class="tag">2º Ano · Material de estudo</span>
+<h1>História e Estética</h1>
+<p>Como lidar com o passado, lembrar os esquecidos, recomeçar, admirar o belo e brincar.</p>
+</div><svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="5"/><path d="M50 10v40l26 16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></header>
+<div class="wrap">
+<nav class="chips"><a href="#plano">Como usar</a><a href="#mapa">Mapa</a><a href="#termos">Termos</a><a href="#nietzsche">Nietzsche</a><a href="#benjamin">Benjamin</a><a href="#marx">Marx</a><a href="#arendt">Arendt</a><a href="#kant">Kant</a><a href="#schiller">Schiller</a><a href="#linha">Linha do tempo</a><a href="#cartoes">Cartões</a><a href="#prova">Na prova</a><a href="#treino">Treino</a><a href="#resumo">Resumo</a></nav>
+
+<section id="plano">
+<div class="kicker">Antes de tudo</div>
+<h2>Como usar este material</h2>
+<p>Estudar um pouco em dias diferentes funciona melhor do que estudar tudo de uma vez na véspera (isso se chama <b>repetição espaçada</b>). E testar a memória ensina mais do que só reler (isso é <b>prática de recuperação</b>).</p>
+<ol class="steps">
+<li><b>Dia 1 (20 min):</b> veja o <a href="#mapa">mapa</a> e estude os 3 primeiros textos. Olhe com calma cada desenho.</li>
+<li><b>Dia 2 (20 min):</b> estude os 3 últimos textos. Depois, <b>explique um autor em voz alta</b> para alguém de casa, sem olhar.</li>
+<li><b>Dia 3 (15 min):</b> faça os <a href="#cartoes">cartões de memória</a>. Tente responder antes de abrir. Anote os que errou.</li>
+<li><b>Véspera (15 min):</b> faça o <a href="#treino">treino</a>, revise os cartões que errou e leia o <a href="#resumo">resumo de 1 tela</a>.</li>
+</ol>
+<div class="box tip"><b class="lb">Dica de ouro</b>Em cada autor há uma pergunta "Pense nisso". Responda com suas palavras antes de seguir. Explicar o porquê faz a ideia grudar na memória.</div>
+</section>
+
+<section id="mapa"><div class="kicker">Visão geral</div><h2>O mapa da prova</h2>
+<p>A prova tem duas partes. Na primeira, quatro filósofos perguntam: <b>o que fazer com o passado?</b> Na segunda, dois filósofos perguntam: <b>o que é o belo e para que serve a arte?</b></p>
+<figure><svg viewBox="0 0 360 330">
+<rect x="6" y="6" width="348" height="196" rx="18" class="fs"/>
+<text x="180" y="32" class="t tb tc tpp tg tl2">HISTÓRIA: o que fazer com o passado?</text>
+<g class="t tc">
+<rect x="18" y="46" width="158" height="68" rx="12" class="fw sp" stroke-width="2"/><text x="97" y="68" class="tb tpp">Nietzsche</text><text x="97" y="86" class="ts">usar o passado para viver</text><text x="97" y="101" class="ts">(3 tipos de história)</text>
+<rect x="184" y="46" width="158" height="68" rx="12" class="fw sp" stroke-width="2"/><text x="263" y="68" class="tb tpp">Benjamin</text><text x="263" y="86" class="ts">lembrar os esquecidos</text><text x="263" y="101" class="ts">(a contrapelo)</text>
+<rect x="18" y="122" width="158" height="68" rx="12" class="fw sp" stroke-width="2"/><text x="97" y="144" class="tb tpp">Marx</text><text x="97" y="162" class="ts">fazemos a história,</text><text x="97" y="177" class="ts">mas em condições herdadas</text>
+<rect x="184" y="122" width="158" height="68" rx="12" class="fw sp" stroke-width="2"/><text x="263" y="144" class="tb tpp">Arendt</text><text x="263" y="162" class="ts">agir é começar algo novo</text><text x="263" y="177" class="ts">(perdão e promessa)</text>
+</g>
+<rect x="6" y="214" width="348" height="110" rx="18" class="fa"/>
+<text x="180" y="240" class="t tb tc tpp tg tl2">ESTÉTICA: o belo e a arte</text>
+<g class="t tc">
+<rect x="18" y="250" width="158" height="62" rx="12" class="fw"/><text x="97" y="272" class="tb tpp">Kant</text><text x="97" y="290" class="ts">o belo é desinteressado</text><text x="97" y="304" class="ts">e pretende ser universal</text>
+<rect x="184" y="250" width="158" height="62" rx="12" class="fw"/><text x="263" y="272" class="tb tpp">Schiller</text><text x="263" y="290" class="ts">arte e jogo unem</text><text x="263" y="304" class="ts">sentir e pensar</text>
+</g></svg><figcaption>Volte a este mapa sempre que se perder.</figcaption></figure></section>
+<section id="termos"><div class="kicker">Palavras-chave</div><h2>Termos para conhecer antes</h2>
+<div class="gl"><div><b>Monumental:</b> ligado a grandes feitos que servem de exemplo.</div><div><b>Antiquária:</b> que preserva o antigo por respeito às origens.</div><div><b>Crítica:</b> que examina e julga.</div><div><b>A contrapelo:</b> contra o sentido natural, como escovar o pelo ao contrário.</div><div><b>Circunstâncias herdadas:</b> condições que recebemos do passado e não escolhemos.</div><div><b>Imprevisível:</b> que não se pode saber de antemão.</div><div><b>Juízo:</b> avaliação que formamos sobre algo ("isto é belo").</div><div><b>Universal:</b> que vale para todos.</div><div><b>Estética:</b> parte da Filosofia que estuda o belo e a arte.</div><div><b>Sensibilidade:</b> capacidade de sentir desejos e emoções.</div></div></section>
+
+<section id="nietzsche">
+<div class="kicker">Texto 1 · Três maneiras de usar o passado</div>
+<div class="card">
+<div class="autor"><div class="av">N</div><div><h3>Friedrich Nietzsche</h3><small>1844 a 1900 · filósofo alemão · obra: <i>Sobre a utilidade e a desvantagem da história para a vida</i></small></div></div>
+<div class="frase">“Conhecer o passado só vale a pena se isso nos ajudar a viver melhor.”</div>
+<figure><svg viewBox="0 0 360 250">
+<g class="t tc">
+<rect x="4" y="4" width="114" height="242" rx="14" class="fs"/><rect x="123" y="4" width="114" height="242" rx="14" class="fs"/><rect x="242" y="4" width="114" height="242" rx="14" class="fs"/>
+<rect x="38" y="90" width="46" height="12" class="fp"/><rect x="46" y="70" width="30" height="20" class="fp"/><circle cx="61" cy="50" r="12" class="fa"/><path d="M61 30 l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" class="fp"/>
+<text x="61" y="126" class="tb tpp">MONUMENTAL</text><text x="61" y="146" class="ts">grandes feitos</text><text x="61" y="160" class="ts">nos inspiram</text>
+<text x="61" y="196" class="ts tb" fill="#c0392b">perigo:</text><text x="61" y="211" class="ts">admiração</text><text x="61" y="225" class="ts">exagerada</text>
+<rect x="175" y="50" width="10" height="40" fill="#7a5530"/><circle cx="180" cy="42" r="22" fill="#4caf6a"/><path d="M180 90 q-18 12-28 14 M180 90 q2 14-2 20 M180 90 q16 10 26 12" stroke="#7a5530" stroke-width="4" fill="none"/>
+<text x="180" y="126" class="tb tpp">ANTIQUÁRIA</text><text x="180" y="146" class="ts">guarda origens:</text><text x="180" y="160" class="ts">raízes, pertencer</text>
+<text x="180" y="196" class="ts tb" fill="#c0392b">perigo:</text><text x="180" y="211" class="ts">apego que</text><text x="180" y="225" class="ts">impede mudar</text>
+<line x1="299" y1="30" x2="299" y2="95" class="si" stroke-width="3"/><line x1="268" y1="45" x2="330" y2="45" class="si" stroke-width="3"/>
+<path d="M268 45 l-10 22 h20z M330 45 l-10 22 h20z" class="fa"/><rect x="284" y="92" width="30" height="6" class="fi"/>
+<text x="299" y="126" class="tb tpp">CRÍTICA</text><text x="299" y="146" class="ts">julga e deixa</text><text x="299" y="160" class="ts">o injusto para trás</text>
+<text x="299" y="196" class="ts tb" fill="#c0392b">perigo:</text><text x="299" y="211" class="ts">cortar todas</text><text x="299" y="225" class="ts">as raízes</text>
+</g></svg><figcaption>Cada uso do passado ajuda, mas tem seu perigo. A saída é o equilíbrio.</figcaption></figure>
+<ul class="pts"><li><b>Monumental:</b> olhar grandes feitos e grandes pessoas para <b>nos inspirar</b>.</li><li><b>Antiquária:</b> guardar com carinho origens e tradições, o que dá <b>raízes</b>.</li><li><b>Crítica:</b> <b>julgar</b> o passado e abandonar o que é injusto ou já não serve.</li><li>É preciso <b>equilíbrio</b> e até <b>saber esquecer um pouco</b> para poder agir.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Monumental: se inspirar na história de uma atleta da cidade. Antiquária: manter a receita da avó. Crítica: acabar com um trote humilhante que "sempre existiu".</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que devemos esquecer todo o passado, nem que só um dos três usos é o correto.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Uma festa tradicional da sua cidade: o que você conservaria (antiquária) e o que mudaria (crítica)?</div>
+</div>
+</section>
+<section id="benjamin">
+<div class="kicker">Texto 2 · Escovar a história a contrapelo</div>
+<div class="card">
+<div class="autor"><div class="av">B</div><div><h3>Walter Benjamin</h3><small>1892 a 1940 · filósofo alemão · obra: <i>Sobre o conceito de história</i></small></div></div>
+<div class="frase">“Lembrar os esquecidos é um dever: uma forma de justiça com o passado.”</div>
+<figure><svg viewBox="0 0 360 240">
+<rect x="0" y="0" width="360" height="240" rx="14" class="fs"/>
+<g fill="#9b8b7a"><rect x="12" y="190" width="40" height="30"/><rect x="40" y="170" width="30" height="50"/><path d="M20 190 l12-26 14 26z"/><rect x="70" y="200" width="44" height="20"/><circle cx="96" cy="194" r="9"/></g>
+<text x="62" y="236" class="t ts tc tb">RUÍNAS (passado)</text>
+<g transform="translate(180 108)"><path d="M0 -6 C-40 -50 -80 -40 -92 -10 C-70 -18 -40 -10 -8 6z" class="fw sp" stroke-width="2.5"/><path d="M0 -6 C40 -50 80 -40 92 -10 C70 -18 40 -10 8 6z" class="fw sp" stroke-width="2.5"/>
+<path d="M-12 0 h24 l10 56 h-44z" class="fp"/><circle cx="0" cy="-16" r="14" class="fa"/><circle cx="-6" cy="-18" r="2.5" class="fi"/></g>
+<text x="180" y="186" class="t tb tc tpp">o anjo da história</text><text x="180" y="201" class="t ts tc">olha para trás</text>
+<g class="sm" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 40 q30 6 60 0"/><path d="M10 70 q36 8 64 0"/><path d="M10 110 q30 6 56 0"/><path d="M10 140 q26 6 50 0"/></g>
+<text x="14" y="24" class="t ts tb">tempestade "progresso" →</text>
+<path d="M262 130 h80" class="si" stroke-width="3"/><path d="M350 130 l-10-6v12z" class="fi"/>
+<text x="305" y="118" class="t ts tc tb">empurrado</text><text x="305" y="150" class="t ts tc">para o futuro,</text><text x="305" y="164" class="t ts tc">de costas</text>
+</svg><figcaption>O anjo quer parar e cuidar dos mortos, mas a tempestade do "progresso" o empurra.</figcaption></figure>
+<ul class="pts"><li>A história costuma ser contada pelos <b>vencedores</b>: monumentos, desfiles, nomes de ruas.</li><li>Esses monumentos <b>escondem</b> o trabalho e o sofrimento de muitos.</li><li><b>Escovar a contrapelo</b> = olhar o passado ouvindo também os <b>esquecidos e derrotados</b>.</li><li>Lembrar deles é <b>dever e justiça</b>, e ajuda a tornar o futuro menos injusto.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Estudar não só o "fundador" da cidade, mas também quem trabalhou no garimpo da Chapada e nunca teve o nome em uma placa.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que o passado deve ser apagado ou que só documentos oficiais importam.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Qual rua da sua cidade tem nome de alguém famoso? Quem trabalhou ali e nunca foi lembrado?</div>
+</div>
+</section>
+<section id="marx">
+<div class="kicker">Texto 3 · Fazemos a história, mas não como queremos</div>
+<div class="card">
+<div class="autor"><div class="av">M</div><div><h3>Karl Marx</h3><small>1818 a 1883 · filósofo alemão · obra: <i>O 18 de Brumário de Luís Bonaparte</i></small></div></div>
+<div class="frase">“Os seres humanos fazem a sua própria história, mas não a fazem como querem.”</div>
+<figure><svg viewBox="0 0 360 230">
+<rect x="20" y="196" width="320" height="20" class="fi"/><text x="180" y="211" class="t ts tc tw tb">CONDIÇÕES HERDADAS DO PASSADO</text>
+<rect x="60" y="100" width="150" height="96" class="fs sp" stroke-width="3"/><path d="M50 104 l85-70 85 70z" class="fp"/>
+<rect x="120" y="146" width="30" height="50" class="fp2"/><rect x="76" y="120" width="30" height="26" class="fw sp" stroke-width="2"/><rect x="164" y="120" width="30" height="26" class="fw sp" stroke-width="2"/>
+<text x="135" y="88" class="t ts tc tw tb">casa já</text><text x="135" y="100" class="t ts tc tw tb">construída</text>
+<rect x="210" y="150" width="40" height="46" class="fa" opacity=".9"/><text x="230" y="176" class="t ts tc tb tpp">nova</text>
+<line x1="270" y1="196" x2="300" y2="80" class="si" stroke-width="3"/><line x1="290" y1="196" x2="320" y2="80" class="si" stroke-width="3"/>
+<g class="si" stroke-width="2"><line x1="274" y1="180" x2="294" y2="180"/><line x1="280" y1="156" x2="300" y2="156"/><line x1="286" y1="132" x2="306" y2="132"/></g>
+<circle cx="296" cy="100" r="9" class="fp"/><path d="M296 110 v28 M296 118 l-22 14" class="sp" stroke-width="4"/><rect x="262" y="128" width="10" height="16" class="fa"/>
+<text x="300" y="60" class="t tb tc tpp">NÓS AGIMOS</text><text x="300" y="74" class="t ts tc">reformar, ampliar</text>
+</svg><figcaption>Podemos reformar, ampliar e pintar a casa, mas não começamos do zero.</figcaption></figure>
+<ul class="pts"><li>Nós <b>fazemos</b> a história: agimos e transformamos.</li><li>Mas em <b>circunstâncias que não escolhemos</b>: elas vêm prontas do passado.</li><li>Imagem da <b>casa já construída</b>: dá para reformar, não para começar do zero.</li><li>Transformar o mundo exige <b>conhecer as condições</b> e <b>agir junto</b> com outras pessoas.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Uma turma não escolheu o prédio velho da escola (herança), mas pode se organizar no grêmio para pedir reforma (ação coletiva).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que as pessoas não fazem nada (tudo já está decidido), nem que podemos ignorar o passado.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que, para Marx, transformar o mundo é algo que se faz junto com outras pessoas, e não sozinho?</div>
+</div>
+</section>
+<section id="arendt">
+<div class="kicker">Texto 4 · Recomeçar, perdoar e prometer</div>
+<div class="card">
+<div class="autor"><div class="av">A</div><div><h3>Hannah Arendt</h3><small>1906 a 1975 · filósofa alemã · obra: <i>A condição humana</i></small></div></div>
+<div class="frase">“Todo ser humano que nasce é um começo.”</div>
+<figure><svg viewBox="0 0 360 230">
+<rect x="0" y="0" width="120" height="230" rx="14" class="fs"/><rect x="240" y="0" width="120" height="230" rx="14" fill="#e3f1f2"/>
+<line x1="10" y1="118" x2="350" y2="118" class="si" stroke-width="3"/><path d="M350 118 l-10-6v12z" class="fi"/>
+<circle cx="180" cy="118" r="30" class="fa"/><path d="M180 100 v36 M162 118 h36" class="sp" stroke-width="5" stroke-linecap="round"/>
+<text x="180" y="168" class="t tb tc tpp">AGIR = COMEÇAR</text><text x="180" y="184" class="t ts tc">algo novo, que</text><text x="180" y="198" class="t ts tc">ninguém previu</text>
+<text x="60" y="26" class="t tb tc tpp">PASSADO</text><text x="60" y="44" class="t ts tc">não pode ser</text><text x="60" y="58" class="t ts tc">desfeito</text>
+<path d="M40 86 h40 v22 h-40z" fill="#9b8b7a"/><path d="M48 86 v-6 a12 12 0 0 1 24 0 v6" fill="none" stroke="#9b8b7a" stroke-width="4"/>
+<rect x="14" y="144" width="92" height="30" rx="15" class="fp"/><text x="60" y="164" class="t tb tc tw">PERDÃO</text><text x="60" y="194" class="t ts tc">liberta do peso</text><text x="60" y="208" class="t ts tc">e permite recomeçar</text>
+<text x="300" y="26" class="t tb tc" fill="#1f5f63">FUTURO</text><text x="300" y="44" class="t ts tc">imprevisível</text>
+<g fill="#7fb8bd"><path d="M250 70 q10-6 20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+<ellipse cx="300" cy="80" rx="22" ry="8" fill="#d9b25c"/><path d="M300 72 v-14 l10 6z" fill="#4caf6a"/>
+<rect x="254" y="144" width="92" height="30" rx="15" class="fp2"/><text x="300" y="164" class="t tb tc tw">PROMESSA</text><text x="300" y="194" class="t ts tc">ilhas de segurança</text><text x="300" y="208" class="t ts tc">na incerteza</text>
+</svg><figcaption>Perdão cuida do passado. Promessa cuida do futuro.</figcaption></figure>
+<ul class="pts"><li>Cada <b>nascimento</b> traz a possibilidade de algo novo. Por isso a história <b>nunca está decidida</b> de antemão.</li><li>Problema 1: o que foi feito <b>não pode ser desfeito</b> → solução: <b>perdão</b>, que liberta e permite recomeçar.</li><li>Problema 2: o futuro é <b>imprevisível</b> → solução: <b>promessa</b>, que cria "ilhas de segurança".</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Dois amigos brigam, se perdoam (passado) e prometem fazer o trabalho juntos (futuro).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que o perdão desfaz o passado ou que a promessa permite prever o futuro. Atenção para alternativas que <b>trocam</b> as funções!</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que uma promessa é chamada de "ilha"? O que seria o "mar" em volta dela?</div>
+</div>
+</section>
+<section id="kant">
+<div class="kicker">Texto 5 · O belo e o olhar desinteressado</div>
+<div class="card">
+<div class="autor"><div class="av">K</div><div><h3>Immanuel Kant</h3><small>1724 a 1804 · filósofo alemão · obra: <i>Crítica da faculdade do juízo</i></small></div></div>
+<div class="frase">“Dizer "esta paisagem é bonita" não é o mesmo que dizer apenas "eu gosto".”</div>
+<figure><svg viewBox="0 0 360 240">
+<rect x="4" y="4" width="170" height="232" rx="14" class="fs"/><rect x="186" y="4" width="170" height="232" rx="14" fill="#fff4dc"/>
+<text x="89" y="28" class="t tb tc tpp">AGRADÁVEL</text><text x="271" y="28" class="t tb tc tpp">BELO</text>
+<circle cx="89" cy="78" r="30" fill="#e98bb0"/><circle cx="89" cy="70" r="10" fill="#c0392b"/><path d="M62 92 h54 l-8 22 h-38z" fill="#d9a066"/>
+<rect x="196" y="40" width="150" height="80" rx="8" fill="#f7b267"/><circle cx="271" cy="110" r="26" fill="#f25c54"/><rect x="196" y="104" width="150" height="16" fill="#4f6d7a"/>
+<g class="t tc"><text x="89" y="140" class="ts">"Eu quero comer!"</text>
+<text x="89" y="166" class="ts">✗ interessado:</text><text x="89" y="180" class="ts">quero usar, possuir</text>
+<text x="89" y="204" class="ts">✗ pessoal:</text><text x="89" y="218" class="ts">"eu gosto"</text>
+<text x="271" y="140" class="ts">"Que lindo!"</text>
+<text x="271" y="166" class="ts tb">✔ desinteressado:</text><text x="271" y="180" class="ts">só apreciar</text>
+<text x="271" y="204" class="ts tb">✔ pretende ser universal:</text><text x="271" y="218" class="ts">espero que todos sintam</text></g>
+</svg><figcaption>O doce satisfaz a fome. O pôr do sol só encanta.</figcaption></figure>
+<ul class="pts"><li>O juízo sobre o belo é <b>desinteressado</b>: não queremos possuir, usar ou lucrar, apenas <b>apreciar</b>.</li><li>Ele <b>pretende ser universal</b>: esperamos que outros também sintam o mesmo.</li><li>Mas <b>não dá para provar</b> com regras ou cálculos.</li><li>Gostar de um doce com fome é o <b>agradável</b>, não o belo.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Ver o Rio Paraguaçu ao entardecer e dizer "que lindo!" sem querer vender a foto (desinteressado) e esperando que os amigos concordem (universal).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que o belo satisfaz uma necessidade (isso é o agradável) nem que podemos provar a beleza com fórmulas.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Uma foto que você acha linda e um lanche que você adora: qual é "belo" e qual é "agradável" para Kant? Por quê?</div>
+</div>
+</section>
+<section id="schiller">
+<div class="kicker">Texto 6 · Só brinca quem é inteiramente humano</div>
+<div class="card">
+<div class="autor"><div class="av">S</div><div><h3>Friedrich Schiller</h3><small>1759 a 1805 · poeta e filósofo alemão · obra: <i>A educação estética do homem</i></small></div></div>
+<div class="frase">“O ser humano só é completamente humano quando brinca.”</div>
+<figure><svg viewBox="0 0 360 240">
+<circle cx="135" cy="112" r="88" fill="#e98b6d" opacity=".55"/><circle cx="225" cy="112" r="88" fill="#5fa8ad" opacity=".55"/>
+<text x="90" y="88" class="t tb tc tpp">SENSIBILIDADE</text><text x="88" y="106" class="t ts tc">sente desejos</text><text x="88" y="120" class="t ts tc">e emoções</text>
+<text x="272" y="88" class="t tb tc" fill="#1f5f63">RAZÃO</text><text x="272" y="106" class="t ts tc">pensa e</text><text x="272" y="120" class="t ts tc">organiza</text>
+<text x="180" y="104" class="t tb tc tw" font-size="15">ARTE</text><text x="180" y="122" class="t tb tc tw" font-size="15">E JOGO</text><text x="180" y="140" class="t ts tc tw tb">= liberdade</text>
+<text x="70" y="222" class="t ts tc">só isso → levado</text><text x="70" y="236" class="t ts tc">pelos impulsos</text>
+<text x="290" y="222" class="t ts tc">só isso → frio</text><text x="290" y="236" class="t ts tc">e rígido</text>
+</svg><figcaption>Na arte e no jogo, sentimos e pensamos ao mesmo tempo, com liberdade.</figcaption></figure>
+<ul class="pts"><li>Pergunta de Schiller: como formar pessoas capazes de uma <b>sociedade livre</b>? Resposta: <b>educação estética</b>.</li><li>Dentro de nós: <b>sensibilidade</b> (sentir) e <b>razão</b> (pensar).</li><li>Só sensibilidade → <b>impulsos</b>. Só razão → <b>frio e rígido</b>.</li><li>A <b>arte e o jogo</b> reúnem as duas e nos <b>preparam para a liberdade</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Numa roda de capoeira ou num jogo de xadrez, você sente emoção e, ao mesmo tempo, pensa estratégias.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que a arte serve só para divertir ou só para ensinar regras. Ela forma pessoas livres.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Lembre de uma brincadeira ou arte que você faz. Onde entra o sentir e onde entra o pensar?</div>
+</div>
+</section>
+<section id="linha"><div class="kicker">Contexto</div><h2>Linha do tempo</h2>
+<p>Kant e Schiller viveram no tempo das grandes revoluções (fim do século XVIII). Os outros quatro pensaram a história nos séculos XIX e XX.</p><div class="tl"><div><b>1724 a 1804</b> · Kant<small>o belo: desinteressado e universal</small></div><div><b>1759 a 1805</b> · Schiller<small>arte e jogo formam pessoas livres</small></div><div><b>1818 a 1883</b> · Marx<small>fazemos a história em condições herdadas</small></div><div><b>1844 a 1900</b> · Nietzsche<small>monumental, antiquária, crítica</small></div><div><b>1892 a 1940</b> · Walter Benjamin<small>história a contrapelo, anjo da história</small></div><div><b>1906 a 1975</b> · Hannah Arendt<small>nascimento, perdão e promessa</small></div></div></section>
+<section id="cartoes"><div class="kicker">Prática de recuperação</div><h2>Cartões de memória</h2>
+<p>Leia a pergunta, <b>responda de cabeça</b> (ou em voz alta) e só então toque para conferir. Errou? Volte nele amanhã.</p>
+<details class="fc"><summary>Quais os três tipos de história em Nietzsche?</summary><div class="ans"><b>Monumental</b> (inspira), <b>antiquária</b> (dá raízes) e <b>crítica</b> (julga e deixa o injusto para trás).</div></details><details class="fc"><summary>Abandonar um costume injusto do passado é que tipo de história?</summary><div class="ans"><b>Crítica.</b></div></details><details class="fc"><summary>O que significa "escovar a história a contrapelo"?</summary><div class="ans">Olhar o passado ouvindo os <b>esquecidos e derrotados</b>, não só os vencedores.</div></details><details class="fc"><summary>Por que lembrar os esquecidos é um dever para Benjamin?</summary><div class="ans">Porque é uma forma de <b>justiça</b> com o passado e ajuda a tornar o futuro menos injusto.</div></details><details class="fc"><summary>Qual a imagem de Marx para "fazemos a história, mas não como queremos"?</summary><div class="ans">A <b>casa já construída</b>: podemos reformar, mas não começamos do zero.</div></details><details class="fc"><summary>Por que a história não está decidida de antemão, para Arendt?</summary><div class="ans">Porque cada <b>nascimento</b> e cada <b>ação</b> é um começo novo.</div></details><details class="fc"><summary>Perdão e promessa resolvem quais problemas?</summary><div class="ans"><b>Perdão</b>: o passado que não pode ser desfeito. <b>Promessa</b>: o futuro imprevisível.</div></details><details class="fc"><summary>O que é juízo "desinteressado" em Kant?</summary><div class="ans">Apreciar o belo <b>sem querer possuir, usar ou lucrar</b>.</div></details><details class="fc"><summary>O que significa o belo "pretender ser universal"?</summary><div class="ans">Esperar que <b>outros sintam o mesmo</b>, mesmo sem poder provar com regras.</div></details><details class="fc"><summary>Para Schiller, por que a arte forma pessoas livres?</summary><div class="ans">Porque <b>reúne sensibilidade e razão</b>: sentimos e pensamos com liberdade.</div></details></section>
+
+<section id="prova">
+<div class="kicker">Na hora da prova</div>
+<h2>Método dos 4 passos</h2>
+<p>Na prova, <b>cada texto traz a resposta</b>. Quem estudou entende mais rápido, mas quem lê bem acerta. Use este roteiro em cada questão:</p>
+<ol class="steps">
+<li><b>Leia o comando primeiro.</b> Antes do texto, veja o que a questão pede: "ideia central", "segundo o texto", "na ordem". Assim você lê o texto já sabendo o que procurar.</li>
+<li><b>Ache a frase-prova.</b> Volte ao texto e sublinhe a frase que responde. Se não encontra uma frase que sustente a alternativa, desconfie dela.</li>
+<li><b>Elimine as extremas.</b> Alternativas com <b>sempre, nunca, só, exclusivamente, qualquer, todo</b> costumam exagerar o que o autor disse. Corte também as que <b>invertem</b> a ideia.</li>
+<li><b>Questões de ordem: numere.</b> Quando pedir "nessa ordem", escreva 1, 2, 3 em cima de cada ação da situação e só depois olhe as alternativas.</li>
+</ol>
+<div class="box warn"><b class="lb">Pegadinha clássica</b>Uma alternativa pode usar palavras do texto e mesmo assim dizer o contrário dele. Leia a alternativa inteira, até o fim.</div>
+</section>
+
+<section id="treino"><div class="kicker">Simulado</div><h2>Treino no estilo da prova</h2>
+<p>Questões novas, no mesmo formato da prova. Toque em uma alternativa para ver se acertou.</p>
+<div class="q"><div class="qn">TREINO 01</div><p>Um estudante lê a biografia de um cientista brasileiro e decide estudar mais para também fazer uma grande descoberta. Para Nietzsche, ele usa a história de forma:</p><label class="opt no"><input type="radio" name="q1"><span>A) crítica.</span></label><label class="opt no"><input type="radio" name="q1"><span>B) antiquária.</span></label><label class="opt ok"><input type="radio" name="q1"><span>C) monumental.</span></label><label class="opt no"><input type="radio" name="q1"><span>D) esquecida.</span></label><label class="opt no"><input type="radio" name="q1"><span>E) a contrapelo.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Olhar grandes feitos e grandes pessoas para <b>se inspirar</b> é a história <b>monumental</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Olhar grandes feitos e grandes pessoas para <b>se inspirar</b> é a história <b>monumental</b>.</details></div><div class="q"><div class="qn">TREINO 02</div><p>Uma família guarda com carinho as fotos dos bisavós e mantém as receitas antigas, sentindo-se parte de uma tradição. Para Nietzsche, isso é a história:</p><label class="opt ok"><input type="radio" name="q2"><span>A) antiquária.</span></label><label class="opt no"><input type="radio" name="q2"><span>B) monumental.</span></label><label class="opt no"><input type="radio" name="q2"><span>C) crítica.</span></label><label class="opt no"><input type="radio" name="q2"><span>D) dos vencedores.</span></label><label class="opt no"><input type="radio" name="q2"><span>E) imprevisível.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>A história <b>antiquária</b> preserva origens e tradições, dando raízes e sensação de pertencer.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. A história <b>antiquária</b> preserva origens e tradições, dando raízes e sensação de pertencer.</details></div><div class="q"><div class="qn">TREINO 03</div><p>Um museu decide expor também cartas de pessoas escravizadas, e não apenas retratos de barões do café. Segundo Benjamin, essa decisão:</p><label class="opt no"><input type="radio" name="q3"><span>A) apaga a história oficial do país.</span></label><label class="opt no"><input type="radio" name="q3"><span>B) é inútil, pois o passado não pode ser mudado.</span></label><label class="opt no"><input type="radio" name="q3"><span>C) favorece os vencedores, que contam a história.</span></label><label class="opt ok"><input type="radio" name="q3"><span>D) escova a história a contrapelo, dando voz aos esquecidos.</span></label><label class="opt no"><input type="radio" name="q3"><span>E) mostra que só documentos oficiais têm valor.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Ouvir quem foi esquecido e derrotado é "escovar a história a contrapelo", um dever de justiça.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Ouvir quem foi esquecido e derrotado é "escovar a história a contrapelo", um dever de justiça.</details></div><div class="q"><div class="qn">TREINO 04</div><p>Na imagem de Benjamin, o anjo da história é empurrado para a frente por uma tempestade chamada:</p><label class="opt no"><input type="radio" name="q4"><span>A) memória.</span></label><label class="opt ok"><input type="radio" name="q4"><span>B) progresso.</span></label><label class="opt no"><input type="radio" name="q4"><span>C) revolução.</span></label><label class="opt no"><input type="radio" name="q4"><span>D) esquecimento.</span></label><label class="opt no"><input type="radio" name="q4"><span>E) tradição.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O anjo olha para as ruínas do passado, mas a tempestade do <b>progresso</b> o empurra para o futuro.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O anjo olha para as ruínas do passado, mas a tempestade do <b>progresso</b> o empurra para o futuro.</details></div><div class="q"><div class="qn">TREINO 05</div><p>Uma cooperativa de agricultores não escolheu a seca da região, mas se une para construir cisternas. Segundo Marx, isso mostra que:</p><label class="opt no"><input type="radio" name="q5"><span>A) as pessoas não fazem a própria história.</span></label><label class="opt no"><input type="radio" name="q5"><span>B) o passado não influencia em nada a vida presente.</span></label><label class="opt no"><input type="radio" name="q5"><span>C) é impossível mudar as condições em que se vive.</span></label><label class="opt no"><input type="radio" name="q5"><span>D) cada um deve agir sozinho para mudar o mundo.</span></label><label class="opt ok"><input type="radio" name="q5"><span>E) fazemos a história em condições que não escolhemos.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Eles <b>agem</b> (fazem a história), mas em <b>condições herdadas</b> (a seca). E agem <b>juntos</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. Eles <b>agem</b> (fazem a história), mas em <b>condições herdadas</b> (a seca). E agem <b>juntos</b>.</details></div><div class="q"><div class="qn">TREINO 06</div><p>Para Hannah Arendt, a promessa é importante porque:</p><label class="opt ok"><input type="radio" name="q6"><span>A) cria pequenas ilhas de segurança diante de um futuro imprevisível.</span></label><label class="opt no"><input type="radio" name="q6"><span>B) apaga o que foi feito no passado.</span></label><label class="opt no"><input type="radio" name="q6"><span>C) permite prever exatamente o futuro.</span></label><label class="opt no"><input type="radio" name="q6"><span>D) liberta a pessoa da culpa pelo que fez.</span></label><label class="opt no"><input type="radio" name="q6"><span>E) impede que algo novo aconteça.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>A <b>promessa</b> cuida do futuro incerto. Quem liberta do passado é o <b>perdão</b>. Cuidado com a troca!</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. A <b>promessa</b> cuida do futuro incerto. Quem liberta do passado é o <b>perdão</b>. Cuidado com a troca!</details></div><div class="q"><div class="qn">TREINO 07</div><p>Pedro come um sanduíche porque está com fome e diz: "Que bom!". Para Kant, esse juízo é:</p><label class="opt no"><input type="radio" name="q7"><span>A) belo, pois é universal.</span></label><label class="opt no"><input type="radio" name="q7"><span>B) desinteressado, pois ele só aprecia.</span></label><label class="opt ok"><input type="radio" name="q7"><span>C) agradável, pois satisfaz uma necessidade.</span></label><label class="opt no"><input type="radio" name="q7"><span>D) estético, pois une razão e sensibilidade.</span></label><label class="opt no"><input type="radio" name="q7"><span>E) crítico, pois julga o passado.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Satisfazer a fome é o <b>agradável</b>, que é interessado e pessoal. O belo é desinteressado.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Satisfazer a fome é o <b>agradável</b>, que é interessado e pessoal. O belo é desinteressado.</details></div><div class="q"><div class="qn">TREINO 08</div><p>Ao ouvir uma música e dizer "isso é lindo", esperamos que os outros concordem, mas não conseguimos provar com cálculos. Kant chama essa característica de:</p><label class="opt no"><input type="radio" name="q8"><span>A) interesse.</span></label><label class="opt ok"><input type="radio" name="q8"><span>B) pretensão de universalidade.</span></label><label class="opt no"><input type="radio" name="q8"><span>C) história monumental.</span></label><label class="opt no"><input type="radio" name="q8"><span>D) impulso sensível.</span></label><label class="opt no"><input type="radio" name="q8"><span>E) promessa.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O juízo sobre o belo <b>pretende ser universal</b>, mesmo sem prova por regras.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O juízo sobre o belo <b>pretende ser universal</b>, mesmo sem prova por regras.</details></div><div class="q"><div class="qn">TREINO 09</div><p>Segundo Schiller, uma pessoa que obedece apenas à razão tende a ficar:</p><label class="opt no"><input type="radio" name="q9"><span>A) levada pelos impulsos.</span></label><label class="opt no"><input type="radio" name="q9"><span>B) mais livre e criativa.</span></label><label class="opt no"><input type="radio" name="q9"><span>C) feliz e equilibrada.</span></label><label class="opt ok"><input type="radio" name="q9"><span>D) fria e rígida.</span></label><label class="opt no"><input type="radio" name="q9"><span>E) completamente humana.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Só razão → <b>frio e rígido</b>. Só sensibilidade → impulsos. Arte e jogo unem as duas.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Só razão → <b>frio e rígido</b>. Só sensibilidade → impulsos. Arte e jogo unem as duas.</details></div><div class="q"><div class="qn">TREINO 10</div><p>O que Arendt e Marx têm em comum sobre a história?</p><label class="opt no"><input type="radio" name="q10"><span>A) Ambos acham que a história já está decidida.</span></label><label class="opt no"><input type="radio" name="q10"><span>B) Ambos negam qualquer influência do passado.</span></label><label class="opt no"><input type="radio" name="q10"><span>C) Ambos dizem que só os vencedores fazem a história.</span></label><label class="opt no"><input type="radio" name="q10"><span>D) Ambos defendem esquecer todo o passado.</span></label><label class="opt ok"><input type="radio" name="q10"><span>E) Ambos afirmam que os seres humanos agem e fazem a história.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para os dois, <b>agimos</b> e fazemos a história. Marx lembra das condições herdadas; Arendt, do começo novo.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. Para os dois, <b>agimos</b> e fazemos a história. Marx lembra das condições herdadas; Arendt, do começo novo.</details></div></section>
+<section id="checklist"><div class="kicker">Autoavaliação</div><h2>Eu já sei...</h2>
+<div class="card check"><label><input type="checkbox"><span>Diferenciar história monumental, antiquária e crítica.</span></label><label><input type="checkbox"><span>Explicar "escovar a história a contrapelo" e o anjo da história.</span></label><label><input type="checkbox"><span>Usar a imagem da casa já construída (Marx).</span></label><label><input type="checkbox"><span>Dizer o que o perdão e a promessa resolvem, sem trocar.</span></label><label><input type="checkbox"><span>Diferenciar o belo do agradável (Kant).</span></label><label><input type="checkbox"><span>Explicar por que, para Schiller, a arte forma pessoas livres.</span></label></div>
+<p style="font-size:15px;color:var(--mut)">Ficou alguma sem marcar? Volte na seção daquele autor.</p></section>
+<section id="resumo"><div class="res"><div class="kicker" style="color:var(--a)">Leia na véspera</div><h2>Resumo de 1 tela</h2><ul><li><b>Nietzsche:</b> monumental (inspira), antiquária (raízes), crítica (julga). Equilíbrio e saber esquecer.</li><li><b>Benjamin:</b> história contada pelos vencedores. Contrapelo = ouvir os esquecidos. Lembrar é justiça.</li><li><b>Marx:</b> fazemos a história, mas em condições herdadas (a casa já construída). Agir junto.</li><li><b>Arendt:</b> nascer e agir = começo novo. Perdão → passado. Promessa → futuro.</li><li><b>Kant:</b> belo = desinteressado + pretende ser universal. Doce com fome = agradável.</li><li><b>Schiller:</b> sensibilidade + razão = arte e jogo = liberdade.</li><li><b>Na prova:</b> comando primeiro, frase-prova no texto, cortar "sempre/nunca/só", cuidado com alternativas que trocam funções.</li></ul></div></section>
+<footer>Bons estudos e boa prova! 📚<br>Material de apoio · 2º Ano · Filosofia</footer>
+</div></body></html>

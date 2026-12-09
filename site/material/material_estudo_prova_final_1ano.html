@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova Final de Filosofia · Guia de estudo do 1º Ano</title>
+<style>:root{--p:#1f3a6e;--p2:#3b2a6b;--a:#f2c14e;--soft:#eaf0fb;--bg:#f7f5ef;--card:#fffdf8;--ink:#1d2433;--mut:#5f6675;--line:#e3dfd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+a{color:var(--p)}
+header.hero{background:linear-gradient(150deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero .esc{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.hero h1{font-size:30px;margin:10px 0 6px}
+header.hero p{margin:6px 0 0;opacity:.95}
+header.hero .tag{display:inline-block;background:var(--a);color:var(--p);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:4px}
+header.hero svg.deco{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.18}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px}
+section{margin-top:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+h2{font-size:25px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--soft);border-left:5px solid var(--p)}
+.warn{background:#fff3e6;border-left:5px solid #e07a1f}
+.ask{background:#eef6ff;border-left:5px solid #2f6fd6}
+.ex{background:#effaf1;border-left:5px solid #2e9a4f}
+.box b.lb{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.frase{font-family:Georgia,serif;font-size:20px;line-height:1.4;color:var(--p);margin:6px 0 10px}
+.autor{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.autor .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif;border:3px solid var(--a)}
+.autor h3{font-size:21px}
+.autor small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+ul.pts{padding-left:20px;margin:8px 0}
+ul.pts li{margin:5px 0}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gl{display:grid;gap:8px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px}
+.gl b{color:var(--p)}
+details.fc{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.fc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary:before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--a);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+details.fc[open]{border-color:var(--p)}
+details.fc[open] summary:before{content:"✓";background:var(--p);color:#fff}
+details.fc .ans{padding:0 16px 14px 52px;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .qn{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.q p{margin:4px 0 10px}
+.opt{display:block;margin:7px 0;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.opt input:checked+span{border-color:#d33;background:#fdecec}
+.opt.ok input:checked+span{border-color:#2e9a4f;background:#e7f7ec}
+.opt.ok input:checked+span:after{content:"  ✔ Correta!";font-weight:800;color:#2e9a4f}
+.opt.no input:checked+span:after{content:"  ✘ Ainda não";font-weight:800;color:#d33}
+.q:has(.no input:checked) .opt.ok span{border-style:dashed;border-color:#2e9a4f}
+.q .fb{display:none;margin-top:10px}
+.q:has(input:checked) .fb{display:block}
+.q details.alt{margin-top:8px;font-size:15px;color:var(--mut)}
+.q details.alt summary{cursor:pointer}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--p);flex:0 0 22px;margin-top:3px}
+.tl{position:relative;padding-left:26px;margin:10px 0}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--a);border-radius:3px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--p);border:3px solid var(--bg)}
+.tl b{color:var(--p)}
+.tl small{display:block;color:var(--mut)}
+.res{background:var(--p);color:#fff;border-radius:20px;padding:18px}
+.res h2{color:#fff}
+.res li{margin:6px 0}
+.res b{color:var(--a)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--soft);color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+/* svg classes */
+.fp{fill:var(--p)}.fp2{fill:var(--p2)}.fa{fill:var(--a)}.fs{fill:var(--soft)}.fw{fill:#fff}.fi{fill:var(--ink)}.fm{fill:var(--mut)}.fn{fill:none}
+.sp{stroke:var(--p)}.sa{stroke:var(--a)}.si{stroke:var(--ink)}.sm{stroke:var(--mut)}.sw{stroke:#fff}
+.t{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+.tb{font-weight:700}.tc{text-anchor:middle}.ts{font-size:11px}.tl2{font-size:16px}.tg{font-family:Georgia,serif}
+.tw{fill:#fff}.tpp{fill:var(--p)}
+@media (min-width:640px){header.hero h1{font-size:38px}.gl{grid-template-columns:1fr 1fr}}
+
+/* acréscimos do guia da prova final */
+.ut{background:var(--p);color:#fff;border-radius:18px;padding:16px 18px;margin-top:38px}
+.ut .kicker{color:var(--a)}
+.ut h2{color:#fff;margin-bottom:6px}
+.ut p{margin:4px 0 0}
+.chip-u{display:inline-block;font-size:12px;font-weight:800;color:var(--p);background:var(--soft);border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+table.mapa{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+table.mapa th,table.mapa td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.mapa th{background:var(--soft);color:var(--p)}
+table.mapa td a{font-weight:600}
+.lig{margin:8px 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lig b{color:var(--p)}
+.testlet{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:18px 0 6px}
+.testlet .tt{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.testlet p{margin:6px 0}
+.testlet .fonte{font-size:13px;color:var(--mut);font-style:italic}
+.so-print{display:none}
+.capa-print{display:none}
+@media print{
+ @page{size:A4;margin:13mm 14mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:10.5pt;line-height:1.42}
+ header.hero{display:none}
+ .capa-print{display:block;border-bottom:3px solid var(--p);padding-bottom:6px;margin-bottom:6px}
+ .capa-print .esc{font-size:9pt;color:var(--mut)}
+ .capa-print h1{font-size:22pt;color:var(--p);margin:4px 0 2px}
+ .capa-print p{margin:0}
+ nav.chips{display:none}
+ .wrap{max-width:none;padding:0}
+ section{margin-top:14px}
+ h2{font-size:16pt;margin:2px 0 6px}
+ .autor h3{font-size:13pt}
+ .frase{font-size:12pt}
+ .box{font-size:10pt;padding:7px 10px;margin:7px 0}
+ .card{padding:10px 12px;margin:8px 0;box-shadow:none;border-radius:10px}
+ .ut{break-after:avoid;margin-top:16px;border-radius:10px;padding:10px 14px}
+ .quebra{break-before:page}
+ .q,.box,.testlet,.lig,.gl div,.steps li,tr,.tl div,.autor,ul.pts li{break-inside:avoid}
+ .autor{break-after:avoid}
+ h2,.kicker{break-after:avoid}
+ .so-web{display:none!important}
+ .so-print{display:block}
+ .q{padding:8px 12px;margin:8px 0;border-radius:10px}
+ .q ol.alts{list-style:none;padding:0;margin:4px 0 0}
+ .q ol.alts li{margin:3px 0}
+ .steps li{padding:6px 10px 6px 44px}
+ .steps li:before{top:6px}
+ .gl{grid-template-columns:1fr 1fr}
+ .gl div{font-size:9.5pt;padding:6px 9px}
+ table.mapa,table.cmp{font-size:9.5pt}
+ .res{break-inside:avoid}
+ .check label{padding:4px}
+ footer{margin-top:16px}
+}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div>
+<span class="tag">1º Ano · Guia de estudo</span>
+<h1>Prova Final de Filosofia</h1>
+<p>Do cosmos grego à Idade Média: os dez temas que caem na prova, explicados, com cartões e simulado.</p>
+</div><svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="12" fill="#fff"/></svg></header>
+<div class="wrap">
+<div class="capa-print"><div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div><h1>Prova Final de Filosofia · 1º Ano</h1><p><b>Guia de estudo.</b> Do cosmos grego à Idade Média: os dez temas que caem na prova, explicados, com cartões e simulado.</p></div>
+<nav class="chips"><a href="#plano">Como usar</a><a href="#mapa">Mapa</a><a href="#termos">Termos</a><a href="#u1">Unidade 1</a><a href="#u2">Unidade 2</a><a href="#u3">Unidade 3</a><a href="#bloco-br">Brasileiro</a><a href="#pares">Pares</a><a href="#linha">Linha do tempo</a><a href="#cartoes">Cartões</a><a href="#metodo">Na prova</a><a href="#simulado">Simulado</a><a href="#autoteste">Eu já sei</a><a href="#resumo">Resumo</a></nav>
+<section id="plano"><div class="kicker">Antes de tudo</div>
+<h2>Como usar este guia</h2>
+<p>Estudar um pouco em dias diferentes funciona melhor do que estudar tudo na véspera. E <b>testar a memória</b> (responder antes de conferir) ensina mais do que só reler.</p>
+<ol class="steps"><li><b>Dia 1 (25 min):</b> leia o <a href="#mapa">mapa</a> e os três temas da <a href="#u1">Unidade 1</a>. Responda os "Pense nisso".</li><li><b>Dia 2 (25 min):</b> estude a <a href="#u2">Unidade 2</a>. Explique em voz alta, para alguém de casa, o que é "salvar os fenômenos".</li><li><b>Dia 3 (25 min):</b> estude a <a href="#u3">Unidade 3</a> e o <a href="#bloco-br">bloco brasileiro</a>. Depois faça os <a href="#cartoes">cartões</a>.</li><li><b>Véspera (30 min):</b> faça o <a href="#simulado">simulado</a>, revise os <a href="#pares">pares que confundem</a> e leia o <a href="#resumo">resumo</a>.</li></ol>
+<div class="box tip"><b class="lb">Dica de ouro</b>Cada tema tem uma pergunta "Pense nisso". Responda com suas palavras antes de seguir: explicar o porquê faz a ideia grudar.</div>
+</section><section id="mapa"><div class="kicker">Visão geral</div><h2>O mapa da prova</h2>
+<p>A prova final tem <b>30 questões de múltipla escolha</b> (A a E) sobre o ano todo. As questões vêm em grupos: <b>um texto, três perguntas</b>. São três textos de cada unidade e, no fim, um <b>bloco brasileiro</b> com três questões que ligam um pensador brasileiro ao que vimos no ano.</p>
+<table class="mapa"><tr><th>Unidade 1<br><small>Cosmos e Sócrates</small></th><td><a href="#socrates">Sócrates e o <i>daimonion</i> (a voz interior)</a><br><a href="#anaxagoras">Anaxágoras: o Sol é uma pedra; o <i>Nous</i></a><br><a href="#herdeiros">Antístenes x Platão: dois herdeiros de Sócrates</a></td></tr><tr><th>Unidade 2<br><small>Platão e Diógenes</small></th><td><a href="#eudoxo">Eudoxo e o desafio de "salvar os fenômenos"</a><br><a href="#siracusa">Platão em Siracusa: o filósofo-rei posto à prova</a><br><a href="#hiparquia">Hipárquia e Crates: a filosofia cínica vivida</a></td></tr><tr><th>Unidade 3<br><small>Filosofia Medieval</small></th><td><a href="#agostinho">Agostinho: o tempo na alma e a ordem do amor</a><br><a href="#boecio">Boécio: a roda da Fortuna</a><br><a href="#tomas">Tomás de Aquino e Maimônides: fé e razão, gratidão, os degraus da generosidade</a></td></tr><tr><th>Bloco brasileiro</th><td><a href="#krenak">Ailton Krenak: humanidade, Terra e o rio que é parente</a></td></tr></table>
+<div class="box warn"><b class="lb">Folha de respostas</b>As respostas vão na folha de bolinhas. Pinte a bolinha inteira e marque só uma letra por questão: marcas fracas ou duplas podem não ser lidas na correção.</div>
+<div class="box tip"><b class="lb">O texto ajuda você</b>Os textos da prova são novos, escritos a partir dos autores deste guia. Quem estudou os temas entende o texto muito mais rápido.</div>
+</section><section id="termos"><div class="kicker">Palavras-chave</div><h2>Termos para conhecer</h2>
+<div class="gl"><div><b>Cosmos:</b> o mundo visto como um todo ordenado e belo (o contrário de caos).</div><div><b>Logos:</b> razão, discurso que explica. "Do mito ao logos": explicar o mundo pela natureza, não por histórias de deuses.</div><div><b>Impiedade:</b> crime de desrespeitar os deuses da cidade. Anaxágoras e Sócrates foram acusados dele.</div><div><b>Daimonion:</b> a "voz divina" que Sócrates dizia ouvir desde criança.</div><div><b>Ironia socrática:</b> fingir não saber para fazer o outro examinar o que pensa saber.</div><div><b>Nous:</b> "Inteligência" em grego. Para Anaxágoras, aquilo que pôs o mundo em ordem.</div><div><b>Cinismo:</b> escola de Antístenes, Diógenes, Crates e Hipárquia: filosofia vivida, com o mínimo e sem vergonha das convenções.</div><div><b>Parresia:</b> falar (e viver) com franqueza total, sem esconder nada, mesmo diante dos poderosos.</div><div><b>Formas (Ideias):</b> para Platão, os modelos perfeitos e imutáveis das coisas, que só a razão alcança.</div><div><b>Sensível / inteligível:</b> o que conhecemos pelos sentidos (muda) / o que conhecemos pela razão (não muda).</div><div><b>Filósofo-rei:</b> tese da República: a cidade só será justa quando quem governa conhecer o bem.</div><div><b>Planeta:</b> em grego, "errante": astro que não segue o caminho regular das outras estrelas.</div><div><b>Fortuna:</b> a sorte, imaginada como uma mulher que gira uma roda.</div><div><b>Escolástica:</b> filosofia das escolas e universidades medievais. Método: perguntas, objeções e respostas.</div></div></section><div class="ut" id="u1"><div class="kicker">Unidade 1</div>
+<h2>Cosmos e Sócrates</h2><p>A filosofia nasce quando os gregos passam a explicar o mundo pela razão. Depois, com Sócrates, ela se volta para a pergunta: como devo viver?</p></div>
+<section id="socrates"><div class="kicker">Tema 1 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">S</div><div><h3>Sócrates</h3><small>c. 470 a 399 a.C. · Atenas · não escreveu nada; conhecemos por Platão (<i>Apologia</i>)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">A voz que avisa e o método que pergunta</h3>
+<div class="frase">“Só sei que nada sei.” (frase atribuída a Sócrates)</div>
+<ul class="pts"><li>Sócrates dizia ouvir, desde menino, um sinal divino, o <b>daimonion</b>.</li><li>O traço mais importante: o sinal <b>não dava ordens</b>. Ele só aparecia para <b>impedir</b> Sócrates de fazer algo ruim. É uma voz do "não".</li><li>Daí uma conclusão no julgamento: se o sinal <b>não o impediu</b> de ir ao tribunal e falar como falou, então o que estava acontecendo <b>não era um mal</b>.</li><li>O <b>método</b> de Sócrates funciona parecido: ele não entrega respostas prontas. Pela <b>ironia</b> e pelas perguntas, derruba as opiniões que não se sustentam e deixa o outro pensar.</li><li>Foi condenado à morte por <b>impiedade</b> e por "corromper a juventude" (399 a.C.).</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Aquele "pressentimento" que faz você desistir de mandar uma mensagem com raiva funciona como o sinal de Sócrates: não diz o que fazer, só segura.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>o <i>daimonion</i> não é profecia, não dita tarefas e não ensina doutrinas. E Sócrates não era sofista: não cobrava aulas nem queria vencer debates.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que uma voz que só diz "não" combina com um filósofo que dizia "só sei que nada sei"?</div>
+</div></section>
+<section id="anaxagoras"><div class="kicker">Tema 2 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">A</div><div><h3>Anaxágoras</h3><small>c. 500 a 428 a.C. · nasceu em Clazômenas, ensinou em Atenas</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Explicar o céu pela natureza</h3>
+<div class="frase">“Todas as coisas estavam juntas; veio a Inteligência e as pôs em ordem.”</div>
+<ul class="pts"><li>Ensinou que o Sol é uma <b>massa de pedra incandescente</b> e que a Lua recebe a luz do Sol.</li><li>Para os atenienses, o Sol era um deus. Explicar o céu pela <b>natureza</b> soou como <b>impiedade</b>, e ele foi processado e saiu de Atenas.</li><li>É um exemplo forte da passagem <b>do mito ao logos</b>.</li><li>Disse que o <b>Nous</b> (Inteligência) ordenou o mundo.</li><li>No <i>Fédon</i>, Sócrates conta que se animou com o <i>Nous</i>: esperava que Anaxágoras explicasse <b>por que</b> cada coisa é do melhor jeito (a <b>finalidade</b>). Ficou decepcionado: Anaxágoras só falava de ar, água e outras causas materiais.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Explicar um raio pela eletricidade das nuvens, e não pela raiva de um deus, é fazer o que Anaxágoras fez com o Sol.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Anaxágoras não foi processado por roubo nem por política: foi por impiedade, como Sócrates mais tarde. E a decepção de Sócrates não é com a ciência em geral, mas com a falta de explicação pelo <b>melhor</b>.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Qual a diferença entre explicar <i>do que</i> uma cadeira é feita e explicar <i>para que</i> ela existe? Qual das duas Sócrates queria?</div>
+</div></section>
+<section id="herdeiros"><div class="kicker">Tema 3 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">A</div><div><h3>Antístenes e Platão</h3><small>Antístenes (c. 445 a 365 a.C.) e Platão (c. 428 a 348 a.C.), ambos discípulos de Sócrates</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">A bifurcação: a Academia e o manto dobrado</h3>
+
+<ul class="pts"><li>Depois da morte de Sócrates, seus discípulos seguiram <b>caminhos diferentes</b>.</li><li><b>Platão</b> foi pelo caminho da <b>teoria</b>: buscar definições, chegar às <b>Formas</b> eternas. Fundou a <b>Academia</b>.</li><li><b>Antístenes</b> foi pelo caminho da <b>prática</b>: a virtude se mostra em <b>atos</b>, não em muitos discursos, e basta para ser feliz. É visto como origem do <b>cinismo</b>.</li><li>Segundo a tradição, Antístenes inventou o <b>manto dobrado</b> (roupa de dia, coberta de noite), levando apenas <b>bastão e alforje</b>: <b>simplicidade escolhida</b>, não pobreza forçada.</li><li>"Cínico" vem de <i>kyon</i>, "cão": viver sem vergonha das convenções, como um cão.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Duas pessoas admiram o mesmo professor: uma vira pesquisadora e escreve livros; a outra muda o jeito de viver e passa a consumir só o necessário. As duas são herdeiras, cada uma de um jeito.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>não inverta: a teoria das Formas é de <b>Platão</b>; o manto dobrado e a virtude em atos são de <b>Antístenes</b>. E Antístenes não desprezava a filosofia: ele a queria <b>vivida</b>.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Se alguém diz que filosofia "é só conversa", o que Antístenes responderia?</div>
+</div></section>
+<div class="ut" id="u2"><div class="kicker">Unidade 2</div>
+<h2>Platão e Diógenes</h2><p>Platão procura a ordem por trás das aparências (as Formas, a matemática dos céus, a cidade justa). Os cínicos respondem com a vida sem máscara.</p></div>
+<section id="eudoxo"><div class="kicker">Tema 4 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">E</div><div><h3>Eudoxo de Cnido</h3><small>c. 390 a 337 a.C. · matemático e astrônomo ligado à Academia de Platão</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">A ordem escondida no céu</h3>
+
+<ul class="pts"><li>As estrelas giram em ordem. Mas alguns astros parecem <b>vagar</b>: param, voltam para trás, mudam de velocidade. Os gregos os chamaram de <b>planetas</b> ("errantes").</li><li>Platão teria proposto um desafio: explicar esse movimento confuso com <b>movimentos circulares e regulares</b>. Isso é <b>"salvar os fenômenos"</b>: explicar o que os olhos <b>veem</b> por meio de uma regularidade <b>escondida</b>.</li><li>Eudoxo respondeu com <b>esferas encaixadas</b>, cada uma girando de modo regular, todas em volta da <b>Terra</b> (modelo <b>geocêntrico</b>).</li><li>A afinidade com Platão: o <b>sensível</b> parece desordenado, mas é explicado pelo <b>inteligível</b> (matemática, ordem).</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um ponto de luz num pneu de bicicleta parece fazer laçadas estranhas, mas é só a soma de dois giros regulares: a roda girando e a bicicleta andando.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>o modelo de Eudoxo <b>não</b> é heliocêntrico (isso é Copérnico, 2º ano). E "salvar" não é proteger os astros por religião: é <b>explicar</b> as aparências.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que, para Platão, os olhos não podem ter a última palavra sobre o céu?</div>
+</div></section>
+<section id="siracusa"><div class="kicker">Tema 5 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">P</div><div><h3>Platão</h3><small><i>República</i> e <i>Carta VII</i> · viajou três vezes a Siracusa (Sicília)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Quando a teoria encontra o poder</h3>
+<div class="frase">“Os males das cidades não terão fim enquanto os filósofos não governarem, ou os governantes não filosofarem.”</div>
+<ul class="pts"><li>Na <i>República</i>, Platão defende a tese do <b>filósofo-rei</b>: o poder deve estar nas mãos de quem <b>conhece o bem</b>.</li><li>Em Siracusa, tentou educar o tirano <b>Dionísio II</b>, começando pela <b>geometria</b>.</li><li>Por quê? Porque a matemática <b>tira o olhar do sensível</b> e treina a alma para subir ao <b>inteligível</b> e ao bem (é a subida da <b>Caverna</b>). Diz-se que na Academia estava escrito: "que ninguém entre sem geometria".</li><li>As viagens <b>fracassaram</b>: intrigas, desconfiança, prisão. Numa delas, diz a tradição, Platão foi vendido como escravo em <b>Egina</b> e resgatado.</li><li>Lição: a <b>política real resiste</b> ao ideal filosófico. Platão conta isso na <i>Carta VII</i>.</li></ul>
+
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a geometria não era para fins práticos (medir terras, fazer guerra) nem para bajular o tirano. E o fracasso não mostra que Platão era desonesto: mostra a distância entre ideia e poder.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Você acha que saber o que é justo basta para governar bem? O que faltou em Siracusa?</div>
+</div></section>
+<section id="hiparquia"><div class="kicker">Tema 6 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">H</div><div><h3>Hipárquia de Maroneia</h3><small>c. 350 a.C. · uma das primeiras filósofas conhecidas · casou com o cínico Crates</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Trocar o tear pelos livros</h3>
+
+<ul class="pts"><li>Moça rica, recusou pretendentes ricos e quis casar com <b>Crates</b>, que tinha doado sua fortuna.</li><li>Crates tentou dissuadi-la mostrando tudo o que tinha, sem esconder nada: é a <b>parresia</b> vivida. Ela escolheu sabendo de tudo.</li><li>Adotou a vida cínica: manto, alforje, vida <b>em público</b>, contra as convenções.</li><li>Num banquete, zombaram dela por ter "abandonado o tear" (o trabalho esperado das mulheres). Ela respondeu que o tempo tirado do tear foi gasto em se <b>educar</b>, e que essa foi uma decisão acertada.</li><li>Cinismo = filosofia como <b>modo de vida</b> público: <b>askesis</b> (treino), <b>parresia</b> (franqueza), vida segundo a natureza.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Uma jovem que escolhe estudar quando todos esperam que ela só cuide da casa, e defende essa escolha em público, está fazendo o gesto de Hipárquia.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>o cinismo não é contemplação silenciosa (isso combina mais com Platão), nem caridade, nem obediência aos costumes. É viver a filosofia à vista de todos.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que a resposta de Hipárquia no banquete é, ao mesmo tempo, filosófica e corajosa?</div>
+</div></section>
+<div class="ut" id="u3"><div class="kicker">Unidade 3</div>
+<h2>Filosofia Medieval</h2><p>Na Idade Média, a filosofia conversa com a fé. Agostinho e Boécio abrem a época; Tomás de Aquino e Maimônides pensam nas universidades e escolas.</p></div>
+<section id="agostinho"><div class="kicker">Tema 7 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">S</div><div><h3>Santo Agostinho</h3><small>354 a 430 · norte da África · <i>Confissões</i> e <i>A cidade de Deus</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Medir o tempo dentro de nós; amar na ordem certa</h3>
+<div class="frase">“Se ninguém me pergunta o que é o tempo, eu sei. Se quero explicar, já não sei.”</div>
+<ul class="pts"><li>O passado já não existe; o futuro ainda não. Onde estão? <b>Na alma</b>: passado = <b>memória</b>, presente = <b>atenção</b>, futuro = <b>expectativa</b>.</li><li>Quando medimos um som que já passou, medimos a <b>marca que ele deixou na memória</b>. O tempo é uma "distensão" da alma.</li><li>Por isso a mesma hora pode parecer longa ou curta: depende da <b>atenção e da expectativa</b> de quem vive.</li><li>Sobre a virtude: ela é a <b>ordem do amor</b> (<i>ordo amoris</i>). As coisas são boas; o erro é amar <b>fora da ordem</b>, por exemplo pôr o dinheiro acima da justiça.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Esperar o resultado de uma prova faz a semana se arrastar; uma tarde com amigos passa voando. O relógio é o mesmo; a alma não.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Agostinho não diz que o tempo está nos astros ou no relógio, nem que as coisas do mundo (como o ouro) são más em si. O mal está no amor desordenado.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Em que ordem você coloca seus amores: celular, amigos, família, estudos? Agostinho chamaria essa ordem de virtude ou de vício?</div>
+</div></section>
+<section id="boecio"><div class="kicker">Tema 8 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">B</div><div><h3>Boécio</h3><small>c. 480 a 524 · Roma · escreveu <i>A Consolação da Filosofia</i> na prisão, antes de ser executado</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">O que a sorte pode tirar e o que não pode</h3>
+
+<ul class="pts"><li>Boécio caiu do topo do poder para a prisão. No livro, a <b>Filosofia</b> (uma mulher) vem consolá-lo.</li><li>A <b>Fortuna</b> se defende: riqueza, cargos e fama <b>nunca foram seus</b>; eram <b>emprestados</b> por ela.</li><li>Sua natureza é <b>girar</b> a roda: quem sobe tem de aceitar que um dia desce.</li><li>Conclusão: quem põe a felicidade nos <b>bens exteriores</b> nunca está seguro. A felicidade estável está nos <b>bens interiores</b>: sabedoria, virtude, consciência tranquila.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um influenciador perde seguidores de uma hora para outra. Para Boécio, ele perdeu algo que era da Fortuna, não dele. O que ele é por dentro continua.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a perda não é castigo nem injustiça da Fortuna (ela não é juíza), e a virtude <b>não</b> está entre os bens que ela dá e tira.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Faça uma lista do que você tem. Quais itens a roda pode levar? Quais ela não alcança?</div>
+</div></section>
+<section id="tomas"><div class="kicker">Tema 9 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">T</div><div><h3>Tomás de Aquino e Maimônides</h3><small>Tomás (1225 a 1274), <i>Suma Teológica</i> · Maimônides (1138 a 1204), pensador judeu de Córdoba e do Cairo</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Duas escadas: a da razão e a da ajuda</h3>
+
+<ul class="pts"><li><b>Tomás</b>: fé e razão não se contradizem, porque <b>a verdade é uma só</b>. Por isso ele não tem medo do debate.</li><li>Método da <b>Escolástica</b>: cada questão começa pelas <b>objeções</b> contra a própria posição, depois vem a resposta e, por fim, a réplica a cada objeção.</li><li><b>Gratidão</b> em Tomás: reconhecer, agradecer, retribuir. Se faltam recursos para devolver o favor, a <b>boa vontade</b> sincera já é a parte mais importante da retribuição.</li><li><b>Maimônides</b>: a generosidade tem <b>oito degraus</b>. Embaixo, dar de má vontade; no meio, dar sem saber quem recebe; no <b>topo</b>, dar <b>meios</b> (trabalho, sociedade, empréstimo) para a pessoa <b>não precisar mais pedir</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Doar uma cesta básica ajuda hoje; ajudar alguém a montar um pequeno negócio ajuda para sempre. O segundo é o degrau mais alto.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a gratidão em Tomás não é pagar uma dívida de valor igual. E começar pelas objeções não é fraqueza: é confiança na razão.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que, para Maimônides, a ajuda que torna a pessoa independente vale mais que a esmola anônima?</div>
+</div></section><div class="ut" id="bloco-br"><div class="kicker">Bloco brasileiro</div>
+<h2>Ailton Krenak</h2><p>Líder indígena, escritor e pensador mineiro, nascido em 1953 no vale do rio Doce. Em <i>Ideias para adiar o fim do mundo</i> (2019), critica o modo como a sociedade moderna se relaciona com a Terra.</p></div>
+<section id="krenak"><div class="kicker">Tema 10 · Bloco brasileiro</div>
+<div class="card">
+<div class="autor"><div class="av">A</div><div><h3>Ailton Krenak</h3><small>nascido em 1953 · povo krenak (MG) · <i>Ideias para adiar o fim do mundo</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Uma humanidade que se esqueceu da Terra</h3>
+
+<ul class="pts"><li>O alvo de Krenak é uma "humanidade" que se imagina <b>fora da Terra</b>, acima dela, e a enxerga apenas como <b>recurso</b> a explorar.</li><li>Para o povo krenak, o <b>rio Doce</b> (Watu) é um <b>avô</b>, um parente com quem se convive, não uma coisa.</li><li>Essa visão do mundo como algo <b>vivo</b> lembra o <i>Timeu</i> de Platão, em que o <b>cosmos é um ser vivo</b> com alma.</li><li>"Adiar o fim do mundo" é manter vivos <b>muitos modos de viver</b> e de contar o mundo: a <b>diversidade</b> de histórias.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Quando uma barragem de mineração rompeu em 2015 e matou o rio Doce, os krenak falaram em luto por um parente.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Krenak não critica a técnica em si, nem os mitos, nem a diversidade. Ele critica a humanidade que se acha <b>fora</b> da natureza.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Que diferença faz, na prática, ver um rio como "avô" ou como "recurso hídrico"?</div>
+</div></section>
+<section><div class="kicker">Pontes com o ano</div><h2>Como ligar ao que estudamos</h2>
+<p>As questões do bloco brasileiro costumam pedir uma <b>ligação</b> com autores do ano. Treine estas:</p><div class="lig"><b>Krenak e Platão (<i>Timeu</i>):</b> nos dois, o mundo não é uma máquina morta: é um todo <b>vivo</b>.</div><div class="lig"><b>Krenak e os cínicos:</b> os dois criticam o apego ao que a sociedade valoriza (riqueza, consumo) e propõem viver de outro modo.</div><div class="lig"><b>Krenak e Boécio:</b> o que se acumula pode ser perdido; o que importa é outra coisa (para Boécio, os bens interiores; para Krenak, o vínculo com a Terra).</div><div class="lig"><b>Krenak e Agostinho:</b> amar as coisas fora da ordem (pôr o lucro acima da vida) é o que leva ao desastre.</div></section><section id="pares"><div class="kicker">Não troque os autores</div><h2>Pares que mais confundem</h2>
+<p>Muitas alternativas erradas trocam o que um autor disse pelo que outro disse. Compare:</p>
+<div class="card"><h3 style="font-size:19px;margin-bottom:8px">Os dois herdeiros de Sócrates</h3>
+<table class="cmp"><tr><th></th><th>Platão</th><th>Antístenes</th></tr><tr><th>Caminho</th><td>teoria, definições, Formas</td><td>prática, virtude em atos</td></tr><tr><th>Onde</th><td>Academia</td><td>vida simples, nas ruas</td></tr><tr><th>Símbolo</th><td>a geometria</td><td>o manto dobrado, bastão e alforje</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Duas quedas de Atenas</h3>
+<table class="cmp"><tr><th></th><th>Anaxágoras</th><th>Sócrates</th></tr><tr><th>Acusação</th><td>impiedade (o Sol é pedra)</td><td>impiedade e corromper a juventude</td></tr><tr><th>Destino</th><td>saiu de Atenas</td><td>condenado à morte (cicuta)</td></tr><tr><th>O que buscava</th><td>causas da natureza</td><td>a vida examinada</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Duas formas de lidar com a perda</h3>
+<table class="cmp"><tr><th></th><th>Boécio</th><th>Agostinho</th></tr><tr><th>Ideia-chave</th><td>roda da Fortuna</td><td>ordem do amor</td></tr><tr><th>Onde está o problema</th><td>pôr a felicidade em bens exteriores</td><td>amar as coisas fora da ordem</td></tr><tr><th>Saída</th><td>bens interiores (virtude, sabedoria)</td><td>amar cada coisa na medida certa</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Escadas medievais</h3>
+<table class="cmp"><tr><th></th><th>Tomás de Aquino</th><th>Maimônides</th></tr><tr><th>Tema</th><td>fé e razão; gratidão</td><td>graus da generosidade</td></tr><tr><th>Ponto alto</th><td>a verdade é uma só</td><td>dar meios para a independência</td></tr></table></div></section><section id="linha"><div class="kicker">Contexto</div><h2>Linha do tempo do ano</h2>
+<div class="tl"><div><b>c. 500 a 428 a.C.</b> · Anaxágoras<small>o Sol é uma pedra; o Nous</small></div><div><b>399 a.C.</b> · Julgamento de Sócrates<small>Apologia; o daimonion</small></div><div><b>c. 400 a.C.</b> · Antístenes e Platão<small>a bifurcação dos herdeiros</small></div><div><b>387 a.C.</b> · Platão funda a Academia<small>e depois viaja a Siracusa</small></div><div><b>c. 370 a.C.</b> · Eudoxo<small>esferas que "salvam os fenômenos"</small></div><div><b>c. 330 a.C.</b> · Crates e Hipárquia<small>o cinismo vivido a dois</small></div><div><b>c. 400 d.C.</b> · Agostinho<small>Confissões: o tempo na alma</small></div><div><b>524</b> · Boécio<small>A Consolação da Filosofia</small></div><div><b>c. 1180</b> · Maimônides<small>os oito degraus da generosidade</small></div><div><b>c. 1270</b> · Tomás de Aquino<small>Suma Teológica</small></div><div><b>2019</b> · Ailton Krenak<small>Ideias para adiar o fim do mundo</small></div></div></section><section id="cartoes"><div class="kicker">Prática de recuperação</div><h2>Cartões de memória</h2>
+<p>Leia a pergunta, <b>responda de cabeça</b> e só então toque para conferir. Errou? Volte nele amanhã.</p><details class="fc"><summary>Como o daimonion agia na vida de Sócrates?</summary><div class="ans">Nunca mandava; só <b>impedia</b> quando ele ia fazer algo ruim.</div></details><details class="fc"><summary>Por que Anaxágoras foi processado?</summary><div class="ans">Por <b>impiedade</b>: dizia que o Sol era uma pedra incandescente, não um deus.</div></details><details class="fc"><summary>O que Sócrates esperava do Nous de Anaxágoras?</summary><div class="ans">Uma explicação pelo <b>melhor</b>, pela finalidade, e não só pela matéria.</div></details><details class="fc"><summary>Qual a diferença entre os caminhos de Platão e de Antístenes?</summary><div class="ans">Platão: <b>teoria</b> e Formas (Academia). Antístenes: <b>virtude em atos</b> e vida simples (cinismo).</div></details><details class="fc"><summary>O que significa "planeta"?</summary><div class="ans">"<b>Errante</b>": astro que parece vagar, parar e voltar.</div></details><details class="fc"><summary>O que é "salvar os fenômenos"?</summary><div class="ans">Explicar o que <b>aparece</b> (movimento irregular) por uma ordem <b>regular</b> que não aparece.</div></details><details class="fc"><summary>O modelo de Eudoxo põe o quê no centro?</summary><div class="ans">A <b>Terra</b> (geocêntrico).</div></details><details class="fc"><summary>O que diz a tese do filósofo-rei?</summary><div class="ans">O poder deve ficar com quem <b>conhece o bem</b> (o filósofo).</div></details><details class="fc"><summary>Por que Platão começou a educar o tirano pela geometria?</summary><div class="ans">Porque ela afasta do sensível e prepara a subida ao <b>inteligível</b>.</div></details><details class="fc"><summary>O que é parresia?</summary><div class="ans"><b>Franqueza</b> total, sem nada a esconder.</div></details><details class="fc"><summary>O que Hipárquia defendeu ao trocar o tear pelos estudos?</summary><div class="ans">Seu direito ao <b>estudo</b>, contra o que se esperava das mulheres.</div></details><details class="fc"><summary>Onde estão passado e futuro para Agostinho?</summary><div class="ans">Na alma: <b>memória</b> e <b>expectativa</b> (o presente é atenção).</div></details><details class="fc"><summary>O que é a virtude para Agostinho?</summary><div class="ans">A <b>ordem do amor</b>: amar cada coisa na medida certa.</div></details><details class="fc"><summary>O que a Fortuna diz sobre os bens que tirou?</summary><div class="ans">Que eram <b>dela</b>, só emprestados.</div></details><details class="fc"><summary>Por que Tomás começa pelas objeções?</summary><div class="ans">Porque a <b>verdade é uma só</b>: a razão pode enfrentar as objeções sem medo.</div></details><details class="fc"><summary>Qual o degrau mais alto de Maimônides?</summary><div class="ans">Dar <b>meios</b> para a pessoa não precisar mais pedir.</div></details><details class="fc"><summary>O que Krenak critica?</summary><div class="ans">Uma humanidade que se imagina <b>fora da Terra</b> e a usa como simples recurso.</div></details><details class="fc"><summary>O que é "adiar o fim do mundo" para Krenak?</summary><div class="ans">Manter viva a <b>diversidade</b> de modos de vida e de histórias.</div></details></section><section id="metodo"><div class="kicker">Na hora da prova</div><h2>Como ler um texto com três questões</h2>
+<ol class="steps">
+<li><b>Leia as três perguntas antes do texto.</b> Assim você lê o texto já sabendo o que procurar.</li>
+<li><b>Ache a frase-prova.</b> Para cada pergunta, sublinhe no texto a frase que responde. Alternativa sem frase que a sustente é suspeita.</li>
+<li><b>Corte as que exageram ou invertem.</b> Palavras como <b>sempre, nunca, só, todo, qualquer</b> costumam exagerar o autor. Desconfie também da alternativa que diz o contrário do texto com as palavras do texto.</li>
+<li><b>Situação nova? Traduza.</b> Quando a pergunta traz um caso de hoje (uma aluna, uma cidade, um grêmio), pergunte: <i>qual conceito do autor esse caso mostra?</i> Só depois olhe as alternativas.</li>
+</ol>
+<div class="box warn"><b class="lb">Pegadinha clássica</b>A alternativa errada muitas vezes é verdadeira sobre <b>outro</b> autor do ano. Por isso vale estudar os <a href="#pares">pares que confundem</a>.</div>
+<div class="box tip"><b class="lb">Tempo</b>São 30 questões. Se travar numa, marque no caderno de prova e siga. Volte no fim.</div>
+</section><section id="simulado" class="quebra"><div class="kicker">Simulado</div><h2>Treino no estilo da prova</h2>
+<p>Textos novos, diferentes dos da prova, no mesmo formato: um texto e algumas perguntas. Toque numa alternativa para ver se acertou e por quê.</p>
+<div class="testlet"><div class="tt">TEXTO I · Unidade 1</div>
+<p>Um amigo de Sócrates, Querefonte, foi ao templo de Delfos e perguntou se havia alguém mais sábio que Sócrates. A sacerdotisa respondeu que não. Sócrates estranhou: ele sabia que não era sábio. Para entender o oráculo, foi conversar com políticos, poetas e artesãos, que tinham fama de sábios.</p><p>Descobriu que cada um deles pensava saber o que não sabia. Os artesãos conheciam bem o seu ofício, mas por isso se achavam sábios também nos assuntos mais importantes. Sócrates concluiu que era mais sábio só num ponto: não pensava saber aquilo que ignorava.</p><div class="fonte">Texto elaborado para este guia a partir de Platão, Apologia de Sócrates, 20e-23b.</div></div><div class="q"><div class="qn">QUESTÃO 01</div><p>Diante da resposta do oráculo, a atitude de Sócrates foi:</p><label class="opt no"><input type="radio" name="q1"><span>A) aceitar a resposta sem discutir, pois vinha dos deuses, e passar a ensinar suas doutrinas.</span></label><label class="opt no"><input type="radio" name="q1"><span>B) recusar a resposta, por considerar que oráculos eram superstições indignas de um filósofo.</span></label><label class="opt ok"><input type="radio" name="q1"><span>C) investigar a resposta conversando com pessoas tidas como sábias, para entender o que ela queria dizer.</span></label><label class="opt no"><input type="radio" name="q1"><span>D) esconder a resposta dos atenienses, para não despertar a inveja dos políticos e poetas.</span></label><label class="opt no"><input type="radio" name="q1"><span>E) cobrar dos jovens por aulas em que explicava o sentido secreto das palavras da sacerdotisa.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Sócrates estranhou o oráculo e foi <b>examiná-lo</b>, conversando com políticos, poetas e artesãos. É a vida examinada em ação.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Sócrates estranhou o oráculo e foi <b>examiná-lo</b>, conversando com políticos, poetas e artesãos. É a vida examinada em ação.</details></div><div class="q"><div class="qn">QUESTÃO 02</div><p>Segundo o texto, os artesãos erravam porque:</p><label class="opt no"><input type="radio" name="q2"><span>A) não conheciam o próprio ofício e fingiam saber fazê-lo.</span></label><label class="opt ok"><input type="radio" name="q2"><span>B) por dominarem uma técnica, julgavam-se sábios também nos assuntos mais importantes.</span></label><label class="opt no"><input type="radio" name="q2"><span>C) desprezavam os poetas e se recusavam a conversar com Sócrates.</span></label><label class="opt no"><input type="radio" name="q2"><span>D) sabiam tudo sobre os assuntos importantes, mas nada sobre o próprio ofício.</span></label><label class="opt no"><input type="radio" name="q2"><span>E) acreditavam que ninguém em Atenas podia saber coisa alguma.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O texto diz que eles conheciam bem o ofício, mas por isso se achavam sábios em tudo. O erro é <b>pensar saber o que não se sabe</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O texto diz que eles conheciam bem o ofício, mas por isso se achavam sábios em tudo. O erro é <b>pensar saber o que não se sabe</b>.</details></div><div class="q"><div class="qn">QUESTÃO 03</div><p>A conclusão de Sócrates sobre a própria sabedoria pode ser resumida assim:</p><label class="opt no"><input type="radio" name="q3"><span>A) sabia mais do que todos os atenienses sobre política, poesia e técnica.</span></label><label class="opt no"><input type="radio" name="q3"><span>B) não sabia nada, e por isso o oráculo de Delfos estava enganado.</span></label><label class="opt no"><input type="radio" name="q3"><span>C) a verdadeira sabedoria consiste em decorar as respostas dos deuses.</span></label><label class="opt no"><input type="radio" name="q3"><span>D) só os artesãos eram realmente sábios, pois sabiam fazer coisas úteis.</span></label><label class="opt ok"><input type="radio" name="q3"><span>E) era mais sábio apenas por reconhecer a própria ignorância.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>É o famoso "só sei que nada sei": a vantagem de Sócrates é <b>não pensar saber</b> o que ignora.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. É o famoso "só sei que nada sei": a vantagem de Sócrates é <b>não pensar saber</b> o que ignora.</details></div><div class="testlet"><div class="tt">TEXTO II · Unidade 2</div>
+<p>Conta Diógenes Laércio que Platão definiu o ser humano como "animal bípede sem penas" e foi aplaudido. Diógenes de Sinope depenou um galo, levou-o à Academia e disse: "Eis o homem de Platão". Depois disso, acrescentaram à definição: "de unhas largas".</p><p>Em outra ocasião, Platão falava das Formas, como a "mesidade" e a "copoidade". Diógenes retrucou: "Mesa e copo eu vejo; mesidade e copoidade, não". Platão respondeu: "É natural: para ver mesa e copo, tens olhos; para ver a mesidade e a copoidade, não tens intelecto".</p><div class="fonte">Texto elaborado para este guia a partir de Diógenes Laércio, Vidas dos filósofos ilustres, VI, 40 e 53.</div></div><div class="q"><div class="qn">QUESTÃO 04</div><p>Com o galo depenado, Diógenes critica principalmente:</p><label class="opt ok"><input type="radio" name="q4"><span>A) definições abstratas que perdem o contato com as coisas reais.</span></label><label class="opt no"><input type="radio" name="q4"><span>B) o hábito de criar galos dentro da Academia.</span></label><label class="opt no"><input type="radio" name="q4"><span>C) a crueldade de Platão com os animais.</span></label><label class="opt no"><input type="radio" name="q4"><span>D) o uso de exemplos concretos nas aulas de filosofia.</span></label><label class="opt no"><input type="radio" name="q4"><span>E) a falta de aplausos às suas próprias definições.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O gesto mostra que a definição, feita só no pensamento, serve também para um galo. É a crítica cínica à <b>teoria separada da vida</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. O gesto mostra que a definição, feita só no pensamento, serve também para um galo. É a crítica cínica à <b>teoria separada da vida</b>.</details></div><div class="q"><div class="qn">QUESTÃO 05</div><p>A resposta de Platão sobre a "mesidade" se apoia na distinção entre:</p><label class="opt no"><input type="radio" name="q5"><span>A) o mundo dos deuses e o mundo dos homens.</span></label><label class="opt no"><input type="radio" name="q5"><span>B) a riqueza e a pobreza.</span></label><label class="opt no"><input type="radio" name="q5"><span>C) a cidade e o campo.</span></label><label class="opt ok"><input type="radio" name="q5"><span>D) o que se conhece pelos sentidos e o que se conhece pela razão.</span></label><label class="opt no"><input type="radio" name="q5"><span>E) a opinião dos sábios e a opinião da maioria.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Olhos veem o <b>sensível</b> (esta mesa); o intelecto alcança o <b>inteligível</b> (a Forma da mesa).</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Olhos veem o <b>sensível</b> (esta mesa); o intelecto alcança o <b>inteligível</b> (a Forma da mesa).</details></div><div class="q"><div class="qn">QUESTÃO 06</div><p>O modo como Diógenes fez sua crítica (com um galo, em público, provocando risos) é típico do cinismo porque:</p><label class="opt no"><input type="radio" name="q6"><span>A) evita conflitos e prefere o silêncio prudente.</span></label><label class="opt ok"><input type="radio" name="q6"><span>B) transforma a filosofia num gesto público e franco contra a autoridade.</span></label><label class="opt no"><input type="radio" name="q6"><span>C) busca as Formas eternas por trás das aparências.</span></label><label class="opt no"><input type="radio" name="q6"><span>D) segue as regras de cortesia da Academia.</span></label><label class="opt no"><input type="radio" name="q6"><span>E) pretende ganhar dinheiro com espetáculos.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O cinismo é filosofia <b>vivida em público</b>, com <b>parresia</b> (franqueza), mesmo diante de Platão.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O cinismo é filosofia <b>vivida em público</b>, com <b>parresia</b> (franqueza), mesmo diante de Platão.</details></div><div class="testlet"><div class="tt">TEXTO III · Unidade 3</div>
+<p>Num sermão, Agostinho compara duas pessoas. Um pai repreende o filho com dureza; um sedutor trata o menino com carinho para enganá-lo. Quem olha só por fora acha o pai mau e o sedutor bom. Mas o pai age por amor, e o sedutor, por interesse.</p><p>Daí a frase famosa: "Ama e faz o que quiseres". Não é licença para tudo: é dizer que a raiz da ação precisa ser o amor. Se a raiz é boa, os frutos tendem a ser bons, mesmo quando parecem duros.</p><div class="fonte">Texto elaborado para este guia a partir de Agostinho, Comentário à Primeira Carta de João, VII, 8.</div></div><div class="q"><div class="qn">QUESTÃO 07</div><p>Segundo o texto, para julgar uma ação, Agostinho olha principalmente para:</p><label class="opt no"><input type="radio" name="q7"><span>A) o resultado imediato, medido pelo prazer que ela causa.</span></label><label class="opt no"><input type="radio" name="q7"><span>B) a aparência exterior do gesto, doce ou duro.</span></label><label class="opt no"><input type="radio" name="q7"><span>C) a opinião dos vizinhos sobre quem a praticou.</span></label><label class="opt no"><input type="radio" name="q7"><span>D) a lei da cidade, que define o certo e o errado.</span></label><label class="opt ok"><input type="radio" name="q7"><span>E) a intenção de onde ela nasce, isto é, o amor ou o interesse.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O exemplo do pai e do sedutor mostra que gestos parecidos valem diferente conforme a <b>raiz</b>: amor ou interesse.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. O exemplo do pai e do sedutor mostra que gestos parecidos valem diferente conforme a <b>raiz</b>: amor ou interesse.</details></div><div class="q"><div class="qn">QUESTÃO 08</div><p>A frase "Ama e faz o que quiseres", no texto, significa que:</p><label class="opt no"><input type="radio" name="q8"><span>A) quem ama pode fazer qualquer coisa, sem limite.</span></label><label class="opt ok"><input type="radio" name="q8"><span>B) o amor deve ser a raiz da ação, e dele nascem atos bons.</span></label><label class="opt no"><input type="radio" name="q8"><span>C) o amor é perigoso e deve ser evitado.</span></label><label class="opt no"><input type="radio" name="q8"><span>D) só importa o que a pessoa quer, não o que ela ama.</span></label><label class="opt no"><input type="radio" name="q8"><span>E) é melhor agradar a todos para evitar conflitos.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O texto avisa: não é licença para tudo. É a ideia de que a <b>raiz</b> da ação deve ser o amor.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O texto avisa: não é licença para tudo. É a ideia de que a <b>raiz</b> da ação deve ser o amor.</details></div><div class="q"><div class="qn">QUESTÃO 09</div><p>Esta ideia se liga à definição agostiniana de virtude como "ordem do amor" porque, nos dois casos:</p><label class="opt ok"><input type="radio" name="q9"><span>A) o valor moral depende de como e para onde o amor se dirige.</span></label><label class="opt no"><input type="radio" name="q9"><span>B) as coisas do mundo são más e precisam ser desprezadas.</span></label><label class="opt no"><input type="radio" name="q9"><span>C) o tempo é medido pela memória e pela expectativa.</span></label><label class="opt no"><input type="radio" name="q9"><span>D) a sorte decide quem sobe e quem desce na roda.</span></label><label class="opt no"><input type="radio" name="q9"><span>E) a razão e a fé se contradizem.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Em Agostinho, o que torna alguém bom ou mau é o <b>amor</b>: sua raiz e sua ordem. As outras alternativas falam de outros temas (tempo, Fortuna, Tomás).</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Em Agostinho, o que torna alguém bom ou mau é o <b>amor</b>: sua raiz e sua ordem. As outras alternativas falam de outros temas (tempo, Fortuna, Tomás).</details></div><div class="testlet"><div class="tt">TEXTO IV · Bloco brasileiro</div>
+<p>Ailton Krenak conta que, diante das crises do nosso tempo, muitos esperam um salvador ou uma solução pronta. Ele propõe outra imagem: já que estamos caindo, que possamos inventar paraquedas coloridos, isto é, maneiras criativas e alegres de atravessar a queda, aprendendo com os povos que resistem há séculos sem se separar da Terra.</p><div class="fonte">Texto elaborado para este guia a partir de Ailton Krenak, Ideias para adiar o fim do mundo (2019).</div></div><div class="q"><div class="qn">QUESTÃO 10</div><p>A imagem dos "paraquedas coloridos" sugere que, para Krenak:</p><label class="opt no"><input type="radio" name="q10"><span>A) devemos fingir que não há crise nenhuma.</span></label><label class="opt no"><input type="radio" name="q10"><span>B) a única saída é esperar uma tecnologia que resolva tudo.</span></label><label class="opt ok"><input type="radio" name="q10"><span>C) é possível enfrentar a crise com criatividade e outros modos de viver.</span></label><label class="opt no"><input type="radio" name="q10"><span>D) os povos indígenas devem abandonar suas tradições.</span></label><label class="opt no"><input type="radio" name="q10"><span>E) a queda é um castigo que precisa ser aceito em silêncio.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Os paraquedas são <b>invenção e alegria</b> na travessia, aprendendo com outros modos de viver, e não negação nem espera passiva.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Os paraquedas são <b>invenção e alegria</b> na travessia, aprendendo com outros modos de viver, e não negação nem espera passiva.</details></div><div class="q"><div class="qn">QUESTÃO 11</div><p>A ideia de aprender com povos que "não se separam da Terra" se aproxima mais de qual pensamento do ano?</p><label class="opt no"><input type="radio" name="q11"><span>A) Do modelo de Eudoxo, que põe o Sol no centro.</span></label><label class="opt no"><input type="radio" name="q11"><span>B) Da defesa de que os bens exteriores trazem felicidade segura.</span></label><label class="opt no"><input type="radio" name="q11"><span>C) Da ideia de que fé e razão se contradizem.</span></label><label class="opt no"><input type="radio" name="q11"><span>D) Da tese de que só os filósofos podem governar.</span></label><label class="opt ok"><input type="radio" name="q11"><span>E) Da visão do Timeu de Platão, em que o cosmos é um ser vivo.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Ver a Terra como viva e parente aproxima Krenak do <b>cosmos vivo</b> do <i>Timeu</i>. (E Eudoxo é geocêntrico!)</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. Ver a Terra como viva e parente aproxima Krenak do <b>cosmos vivo</b> do <i>Timeu</i>. (E Eudoxo é geocêntrico!)</details></div></section><section id="autoteste"><div class="kicker">Autoavaliação</div><h2>Eu já sei...</h2>
+<p>Marque só o que você consegue explicar <b>sem olhar</b>. O que ficar em branco é o que estudar de novo.</p>
+<div class="check"><label><input type="checkbox"><span>Explicar como o <i>daimonion</i> agia e o que Sócrates concluiu do silêncio dele.</span></label><label><input type="checkbox"><span>Dizer por que Anaxágoras foi acusado e por que Sócrates se decepcionou com ele.</span></label><label><input type="checkbox"><span>Comparar os caminhos de Platão e de Antístenes.</span></label><label><input type="checkbox"><span>Explicar o que é "salvar os fenômenos" e o que Eudoxo propôs.</span></label><label><input type="checkbox"><span>Contar o que Platão tentou em Siracusa e por que começou pela geometria.</span></label><label><input type="checkbox"><span>Explicar o gesto de Crates diante de Hipárquia e a resposta dela sobre o tear.</span></label><label><input type="checkbox"><span>Dizer onde ficam passado, presente e futuro para Agostinho.</span></label><label><input type="checkbox"><span>Explicar a ordem do amor com um exemplo.</span></label><label><input type="checkbox"><span>Explicar a roda da Fortuna e quais bens ela não alcança.</span></label><label><input type="checkbox"><span>Explicar por que Tomás começa pelas objeções e o que é gratidão para ele.</span></label><label><input type="checkbox"><span>Dizer qual é o degrau mais alto de Maimônides.</span></label><label><input type="checkbox"><span>Explicar a crítica de Krenak e ligar sua visão do rio a Platão.</span></label></div></section><section id="resumo"><div class="res"><div class="kicker" style="color:var(--a)">Véspera</div>
+<h2>Resumo de 1 tela</h2><ul><li><b>Sócrates:</b> o <i>daimonion</i> só diz "não"; o método derruba opiniões sem dar doutrinas.</li><li><b>Anaxágoras:</b> Sol = pedra (impiedade); Nous; Sócrates queria explicação pelo melhor.</li><li><b>Platão x Antístenes:</b> teoria e Formas x virtude em atos e manto dobrado.</li><li><b>Eudoxo:</b> planetas "errantes"; esferas regulares, Terra no centro; salvar os fenômenos.</li><li><b>Siracusa:</b> filósofo-rei; geometria para subir ao inteligível; fracasso diante do poder real.</li><li><b>Hipárquia:</b> parresia, vida pública, direito de estudar.</li><li><b>Agostinho:</b> tempo na alma (memória, atenção, expectativa); virtude = ordem do amor.</li><li><b>Boécio:</b> a Fortuna gira e só empresta; felicidade nos bens interiores.</li><li><b>Tomás e Maimônides:</b> verdade única, objeções sem medo, gratidão pela boa vontade; ajudar a não precisar pedir.</li><li><b>Krenak:</b> não somos separados da Terra; o rio é avô; adiar o fim é manter muitas histórias.</li></ul></div></section>
+<footer>Guia de estudo da Prova Final · Filosofia · 1º Ano · 2026</footer>
+</div></body></html>

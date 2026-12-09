@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova Final de Filosofia · Guia de estudo do 2º Ano</title>
+<style>:root{--p:#1f3a6e;--p2:#3b2a6b;--a:#f2c14e;--soft:#eaf0fb;--bg:#f7f5ef;--card:#fffdf8;--ink:#1d2433;--mut:#5f6675;--line:#e3dfd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+a{color:var(--p)}
+header.hero{background:linear-gradient(150deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero .esc{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.hero h1{font-size:30px;margin:10px 0 6px}
+header.hero p{margin:6px 0 0;opacity:.95}
+header.hero .tag{display:inline-block;background:var(--a);color:var(--p);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:4px}
+header.hero svg.deco{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.18}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px}
+section{margin-top:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+h2{font-size:25px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--soft);border-left:5px solid var(--p)}
+.warn{background:#fff3e6;border-left:5px solid #e07a1f}
+.ask{background:#eef6ff;border-left:5px solid #2f6fd6}
+.ex{background:#effaf1;border-left:5px solid #2e9a4f}
+.box b.lb{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.frase{font-family:Georgia,serif;font-size:20px;line-height:1.4;color:var(--p);margin:6px 0 10px}
+.autor{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.autor .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif;border:3px solid var(--a)}
+.autor h3{font-size:21px}
+.autor small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+ul.pts{padding-left:20px;margin:8px 0}
+ul.pts li{margin:5px 0}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gl{display:grid;gap:8px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px}
+.gl b{color:var(--p)}
+details.fc{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.fc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary:before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--a);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+details.fc[open]{border-color:var(--p)}
+details.fc[open] summary:before{content:"✓";background:var(--p);color:#fff}
+details.fc .ans{padding:0 16px 14px 52px;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .qn{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.q p{margin:4px 0 10px}
+.opt{display:block;margin:7px 0;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.opt input:checked+span{border-color:#d33;background:#fdecec}
+.opt.ok input:checked+span{border-color:#2e9a4f;background:#e7f7ec}
+.opt.ok input:checked+span:after{content:"  ✔ Correta!";font-weight:800;color:#2e9a4f}
+.opt.no input:checked+span:after{content:"  ✘ Ainda não";font-weight:800;color:#d33}
+.q:has(.no input:checked) .opt.ok span{border-style:dashed;border-color:#2e9a4f}
+.q .fb{display:none;margin-top:10px}
+.q:has(input:checked) .fb{display:block}
+.q details.alt{margin-top:8px;font-size:15px;color:var(--mut)}
+.q details.alt summary{cursor:pointer}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--p);flex:0 0 22px;margin-top:3px}
+.tl{position:relative;padding-left:26px;margin:10px 0}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--a);border-radius:3px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--p);border:3px solid var(--bg)}
+.tl b{color:var(--p)}
+.tl small{display:block;color:var(--mut)}
+.res{background:var(--p);color:#fff;border-radius:20px;padding:18px}
+.res h2{color:#fff}
+.res li{margin:6px 0}
+.res b{color:var(--a)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--soft);color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+/* svg classes */
+.fp{fill:var(--p)}.fp2{fill:var(--p2)}.fa{fill:var(--a)}.fs{fill:var(--soft)}.fw{fill:#fff}.fi{fill:var(--ink)}.fm{fill:var(--mut)}.fn{fill:none}
+.sp{stroke:var(--p)}.sa{stroke:var(--a)}.si{stroke:var(--ink)}.sm{stroke:var(--mut)}.sw{stroke:#fff}
+.t{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+.tb{font-weight:700}.tc{text-anchor:middle}.ts{font-size:11px}.tl2{font-size:16px}.tg{font-family:Georgia,serif}
+.tw{fill:#fff}.tpp{fill:var(--p)}
+@media (min-width:640px){header.hero h1{font-size:38px}.gl{grid-template-columns:1fr 1fr}}
+
+/* acréscimos do guia da prova final */
+.ut{background:var(--p);color:#fff;border-radius:18px;padding:16px 18px;margin-top:38px}
+.ut .kicker{color:var(--a)}
+.ut h2{color:#fff;margin-bottom:6px}
+.ut p{margin:4px 0 0}
+.chip-u{display:inline-block;font-size:12px;font-weight:800;color:var(--p);background:var(--soft);border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+table.mapa{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+table.mapa th,table.mapa td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.mapa th{background:var(--soft);color:var(--p)}
+table.mapa td a{font-weight:600}
+.lig{margin:8px 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lig b{color:var(--p)}
+.testlet{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:18px 0 6px}
+.testlet .tt{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.testlet p{margin:6px 0}
+.testlet .fonte{font-size:13px;color:var(--mut);font-style:italic}
+.so-print{display:none}
+.capa-print{display:none}
+@media print{
+ @page{size:A4;margin:13mm 14mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:10.5pt;line-height:1.42}
+ header.hero{display:none}
+ .capa-print{display:block;border-bottom:3px solid var(--p);padding-bottom:6px;margin-bottom:6px}
+ .capa-print .esc{font-size:9pt;color:var(--mut)}
+ .capa-print h1{font-size:22pt;color:var(--p);margin:4px 0 2px}
+ .capa-print p{margin:0}
+ nav.chips{display:none}
+ .wrap{max-width:none;padding:0}
+ section{margin-top:14px}
+ h2{font-size:16pt;margin:2px 0 6px}
+ .autor h3{font-size:13pt}
+ .frase{font-size:12pt}
+ .box{font-size:10pt;padding:7px 10px;margin:7px 0}
+ .card{padding:10px 12px;margin:8px 0;box-shadow:none;border-radius:10px}
+ .ut{break-after:avoid;margin-top:16px;border-radius:10px;padding:10px 14px}
+ .quebra{break-before:page}
+ .q,.box,.testlet,.lig,.gl div,.steps li,tr,.tl div,.autor,ul.pts li{break-inside:avoid}
+ .autor{break-after:avoid}
+ h2,.kicker{break-after:avoid}
+ .so-web{display:none!important}
+ .so-print{display:block}
+ .q{padding:8px 12px;margin:8px 0;border-radius:10px}
+ .q ol.alts{list-style:none;padding:0;margin:4px 0 0}
+ .q ol.alts li{margin:3px 0}
+ .steps li{padding:6px 10px 6px 44px}
+ .steps li:before{top:6px}
+ .gl{grid-template-columns:1fr 1fr}
+ .gl div{font-size:9.5pt;padding:6px 9px}
+ table.mapa,table.cmp{font-size:9.5pt}
+ .res{break-inside:avoid}
+ .check label{padding:4px}
+ footer{margin-top:16px}
+}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div>
+<span class="tag">2º Ano · Guia de estudo</span>
+<h1>Prova Final de Filosofia</h1>
+<p>Do Renascimento à estética: os dez temas que caem na prova, explicados, com cartões e simulado.</p>
+</div><svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="12" fill="#fff"/></svg></header>
+<div class="wrap">
+<div class="capa-print"><div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div><h1>Prova Final de Filosofia · 2º Ano</h1><p><b>Guia de estudo.</b> Do Renascimento à estética: os dez temas que caem na prova, explicados, com cartões e simulado.</p></div>
+<nav class="chips"><a href="#plano">Como usar</a><a href="#mapa">Mapa</a><a href="#termos">Termos</a><a href="#u1">Unidade 1</a><a href="#u2">Unidade 2</a><a href="#u3">Unidade 3</a><a href="#bloco-br">Brasileiro</a><a href="#pares">Pares</a><a href="#linha">Linha do tempo</a><a href="#cartoes">Cartões</a><a href="#metodo">Na prova</a><a href="#simulado">Simulado</a><a href="#autoteste">Eu já sei</a><a href="#resumo">Resumo</a></nav>
+<section id="plano"><div class="kicker">Antes de tudo</div>
+<h2>Como usar este guia</h2>
+<p>Estudar um pouco em dias diferentes funciona melhor do que estudar tudo na véspera. E <b>testar a memória</b> (responder antes de conferir) ensina mais do que só reler.</p>
+<ol class="steps"><li><b>Dia 1 (25 min):</b> leia o <a href="#mapa">mapa</a> e a <a href="#u1">Unidade 1</a>. Responda os "Pense nisso".</li><li><b>Dia 2 (25 min):</b> estude a <a href="#u2">Unidade 2</a>. Desenhe, num papel, o espaço de Newton e o de Leibniz.</li><li><b>Dia 3 (25 min):</b> estude a <a href="#u3">Unidade 3</a> e o <a href="#bloco-br">bloco brasileiro</a>. Depois faça os <a href="#cartoes">cartões</a>.</li><li><b>Véspera (30 min):</b> faça o <a href="#simulado">simulado</a>, revise os <a href="#pares">pares que confundem</a> e leia o <a href="#resumo">resumo</a>.</li></ol>
+<div class="box tip"><b class="lb">Dica de ouro</b>Cada tema tem uma pergunta "Pense nisso". Responda com suas palavras antes de seguir: explicar o porquê faz a ideia grudar.</div>
+</section><section id="mapa"><div class="kicker">Visão geral</div><h2>O mapa da prova</h2>
+<p>A prova final tem <b>30 questões de múltipla escolha</b> (A a E) sobre o ano todo. As questões vêm em grupos: <b>um texto, três perguntas</b>. São três textos de cada unidade e, no fim, um <b>bloco brasileiro</b> com três questões que ligam um pensador brasileiro ao que vimos no ano.</p>
+<table class="mapa"><tr><th>Unidade 1<br><small>Renascimento</small></th><td><a href="#galileu">Galileu x Bellarmino: a Bíblia, o céu e a hipótese</a><br><a href="#more">Thomas More: a <i>Utopia</i> e a crítica da riqueza</a><br><a href="#montaigne">Montaigne: educar o juízo</a></td></tr><tr><th>Unidade 2<br><small>Revolução científica</small></th><td><a href="#leibniz">Leibniz x Newton: o que é o espaço?</a><br><a href="#descartes">Descartes x Henry More: o animal é uma máquina?</a><br><a href="#spinoza">Spinoza: liberdade de pensar e <i>Deus sive Natura</i></a></td></tr><tr><th>Unidade 3<br><small>História e Estética</small></th><td><a href="#brecht">Brecht e Benjamin: a história dos vencidos</a><br><a href="#marx-arendt">Marx e Arendt: herança e recomeço</a><br><a href="#kant-schiller">Kant e Schiller: o gosto e o jogo</a></td></tr><tr><th>Bloco brasileiro</th><td><a href="#oswald">Oswald de Andrade e a antropofagia cultural</a></td></tr></table>
+<div class="box warn"><b class="lb">Folha de respostas</b>As respostas vão na folha de bolinhas. Pinte a bolinha inteira e marque só uma letra por questão: marcas fracas ou duplas podem não ser lidas na correção.</div>
+<div class="box tip"><b class="lb">O texto ajuda você</b>Os textos da prova são novos, escritos a partir dos autores deste guia. Quem estudou os temas entende o texto muito mais rápido.</div>
+</section><section id="termos"><div class="kicker">Palavras-chave</div><h2>Termos para conhecer</h2>
+<div class="gl"><div><b>Heliocentrismo:</b> o Sol no centro e a Terra girando em volta dele (Copérnico, Galileu).</div><div><b>Hipótese:</b> suposição útil para calcular ou explicar, sem afirmar que é verdade.</div><div><b>Humanismo:</b> movimento do Renascimento que valoriza a dignidade, a educação e a crítica humanas.</div><div><b>Sátira:</b> crítica que usa o riso e o exagero para mostrar um defeito.</div><div><b>Utopia:</b> "lugar nenhum": sociedade imaginária que serve para criticar a real.</div><div><b>Ensaio:</b> texto de Montaigne: experimentar o próprio juízo sobre um assunto.</div><div><b>Mecanicismo:</b> ver a natureza como uma máquina: tudo se explica por matéria e movimento.</div><div><b>Espaço absoluto:</b> para Newton, um "recipiente" que existe mesmo sem nada dentro.</div><div><b>Espaço relacional:</b> para Leibniz, o espaço é só a ordem das posições entre as coisas.</div><div><b>Razão suficiente:</b> princípio de Leibniz: nada acontece sem uma razão para ser assim e não de outro modo.</div><div><b>Substância:</b> o que existe por si. Para Spinoza, há uma só: Deus ou Natureza.</div><div><b>A contrapelo:</b> contra o sentido costumeiro, como escovar o pelo ao contrário.</div><div><b>Natalidade:</b> para Arendt, o fato de que cada nascimento traz um começo novo ao mundo.</div><div><b>Estética:</b> parte da filosofia que estuda o belo, o gosto e a arte.</div><div><b>Antropofagia:</b> comer o outro. Para Oswald, devorar a cultura de fora e transformá-la.</div></div></section><div class="ut" id="u1"><div class="kicker">Unidade 1</div>
+<h2>Renascimento</h2><p>O céu perde o centro e o ser humano se descobre capaz de criticar, rir e pensar por conta própria.</p></div>
+<section id="galileu"><div class="kicker">Tema 1 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">G</div><div><h3>Galileu Galilei e Roberto Bellarmino</h3><small>Galileu (1564 a 1642), físico e astrônomo · Bellarmino (1542 a 1621), cardeal da Inquisição</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Ciência e autoridade</h3>
+<div class="frase">“O livro da natureza está escrito em linguagem matemática.” (Galileu)</div>
+<ul class="pts"><li>Galileu defende que a Terra se move (Copérnico). Para ele, as Escrituras tratam da <b>salvação</b>, não de astronomia. Cada campo tem sua tarefa.</li><li>A natureza se conhece por <b>observação e demonstração</b>, não por citação de autoridades.</li><li>Bellarmino aceitava o movimento da Terra só como <b>hipótese</b> de cálculo, um jeito útil de prever o céu, mas <b>não como verdade</b> sobre o mundo.</li><li>Aqui está o centro do conflito: <b>hipótese útil</b> x <b>descrição real</b>. Galileu queria que a matemática dissesse <b>como o mundo é de fato</b>, e não só fizesse contas sobre as aparências.</li><li>Em 1633, Galileu foi julgado e obrigado a renegar suas ideias.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um aplicativo de mapas pode usar um truque de cálculo que funciona sem ser "real". Bellarmino via o heliocentrismo assim; Galileu dizia que era o mundo mesmo.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Galileu não era contra a religião, e Bellarmino não negava a matemática. E ninguém ali defendia Terra plana. A briga é sobre o <b>estatuto</b> do modelo: hipótese ou realidade.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>"Salvar as aparências" vem da astronomia grega (Eudoxo, 1º ano). O que muda quando Galileu diz que o modelo é real?</div>
+</div></section>
+<section id="more"><div class="kicker">Tema 2 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">T</div><div><h3>Thomas More</h3><small>1478 a 1535 · humanista inglês, amigo de Erasmo · <i>Utopia</i> (1516)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Uma ilha que é espelho</h3>
+
+<ul class="pts"><li><i>Utopia</i> quer dizer "<b>lugar nenhum</b>": a ilha é inventada para fazer a Europa se olhar no espelho.</li><li>Lá não há propriedade privada e todos trabalham. O <b>ouro</b> serve para objetos <b>vergonhosos</b> (penicos, correntes de presos), para que ninguém o deseje.</li><li>Lição: o valor do ouro é <b>convenção</b>, não natureza.</li><li>Quando chegam embaixadores <b>cobertos de joias</b>, os utopianos acham que são criados e riem: é a <b>sátira</b> de quem julga o valor de alguém pelas joias que carrega.</li><li>Herança cínica: Diógenes também desprezava o luxo (1º ano).</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Imagine uma escola onde tênis de marca fossem uniforme de castigo. Logo ninguém mais quereria ostentar um.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a <i>Utopia</i> não é relato de viagem real, nem projeto de lei, nem elogio da Inglaterra. É uma <b>crítica</b> disfarçada de ficção.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>O que, hoje, tem valor só porque todos combinaram que tem?</div>
+</div></section>
+<section id="montaigne"><div class="kicker">Tema 3 de 9 · Unidade 1</div>
+<div class="card">
+<div class="autor"><div class="av">M</div><div><h3>Michel de Montaigne</h3><small>1533 a 1592 · francês · <i>Ensaios</i> · lema: "Que sei eu?"</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Pensar com a própria cabeça</h3>
+
+<ul class="pts"><li>Montaigne critica a escola que só enche a memória. Prefere um mestre que forme uma <b>cabeça bem-feita</b> a uma cabeça muito cheia.</li><li>O objetivo da educação é o <b>juízo próprio</b>: saber pensar, avaliar, escolher.</li><li>Imagem das <b>abelhas</b>: elas pegam de muitas flores, mas fazem um mel que é <b>delas</b>. O aluno deve ler muitos autores e <b>transformar</b> o que leu em pensamento seu.</li><li>"Saber de cor não é saber": repetir sem entender é só guardar o que é dos outros.</li><li>Também escreveu "Dos canibais", em que pergunta quem é de fato <b>bárbaro</b>: os indígenas do Brasil ou os europeus que torturam.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Copiar um resumo da internet é colher flores sem fazer mel. Ler três fontes e escrever sua própria conclusão é fazer mel.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Montaigne não rejeita os autores antigos nem a leitura: ele quer que sejam <b>digeridos</b>. E memorizar não é o mesmo que compreender.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Pense numa matéria que você decorou para a prova e esqueceu. O que faltou para virar "mel"?</div>
+</div></section>
+<div class="ut" id="u2"><div class="kicker">Unidade 2</div>
+<h2>Revolução científica</h2><p>O universo vira máquina, relógio, mente ou Deus? Descartes, Newton, Leibniz e Spinoza dão respostas diferentes.</p></div>
+<section id="leibniz"><div class="kicker">Tema 4 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">G</div><div><h3>Gottfried Leibniz</h3><small>1646 a 1716 · alemão · debateu com Clarke, porta-voz de Newton (1715 a 1716)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Recipiente ou relação?</h3>
+
+<ul class="pts"><li><b>Newton</b>: o espaço é <b>absoluto</b>, como uma caixa enorme que existiria mesmo vazia.</li><li><b>Leibniz</b>: o espaço é <b>relacional</b>, a ordem das coisas que existem juntas. Sem coisas, não há espaço.</li><li>Argumento de Leibniz: se Deus empurrasse o universo inteiro alguns metros para um lado, <b>nenhuma relação mudaria</b>. Então não haveria diferença real, e Deus não teria <b>razão</b> para escolher um lugar ou outro (princípio da <b>razão suficiente</b>).</li><li>Princípio dos <b>indiscerníveis</b>: não existem duas coisas idênticas em tudo; se fossem, seriam uma só. Um nobre procurou, num jardim, duas folhas exatamente iguais e não achou.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Se todos os alunos da sala trocassem de cadeira ao mesmo tempo, mantendo a mesma vizinhança, a "turma" mudou de lugar? Para Leibniz, nada mudou.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>não troque: espaço <b>absoluto</b> é Newton; <b>relacional</b> é Leibniz. E os indiscerníveis dizem que não há duas folhas idênticas, não o contrário.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que, para Leibniz, "onde está o universo?" é uma pergunta sem sentido?</div>
+</div></section>
+<section id="descartes"><div class="kicker">Tema 5 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">R</div><div><h3>René Descartes e Henry More</h3><small>Descartes (1596 a 1650), <i>Discurso do método</i> · Henry More (1614 a 1687), platonista de Cambridge</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Mundo-máquina x mundo vivo</h3>
+<div class="frase">“Penso, logo existo.” (Descartes)</div>
+<ul class="pts"><li>Descartes vê a natureza como <b>máquina</b>: matéria e movimento. O corpo dos animais funciona como um <b>relógio</b> de rodas e molas.</li><li>Como saber se algo é humano ou só uma máquina que imita? Dois testes: <b>usar a linguagem com sentido</b> (responder ao que se diz) e ter uma <b>razão</b> que serve para qualquer situação.</li><li>Os animais, para Descartes, falham nos dois: são <b>autômatos</b>.</li><li>Henry More admirava Descartes, mas chamou essa tese de <b>cruel</b>: para ele a natureza é <b>viva</b> e os animais sentem.</li><li>É o debate <b>mundo-máquina x mundo vivo</b> da unidade.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um robô aspirador desvia de obstáculos, mas não conversa sobre o que fez. Descartes diria que um cachorro é mais parecido com o robô do que com você.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>Descartes não usa força, material ou sentimentos como critério; usa <b>linguagem</b> e <b>razão</b>. E ele não diz que os animais são superiores nem que os humanos não têm alma.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Uma inteligência artificial que conversa passaria nos testes de Descartes? (Turing voltará a isso no 3º ano.)</div>
+</div></section>
+<section id="spinoza"><div class="kicker">Tema 6 de 9 · Unidade 2</div>
+<div class="card">
+<div class="autor"><div class="av">B</div><div><h3>Baruch Spinoza</h3><small>1632 a 1677 · Amsterdã · <i>Tratado teológico-político</i> e <i>Ética</i> · vivia de polir lentes</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Uma vida coerente com o que pensa</h3>
+
+<ul class="pts"><li>Expulso da comunidade judaica em 1656 por suas ideias, viveu modestamente polindo lentes.</li><li>Em 1673, a Universidade de Heidelberg o convidou para ser professor, prometendo liberdade, <b>desde que</b> não perturbasse a religião oficial. Ele <b>recusou</b>: não sabia até onde iria essa liberdade.</li><li>No <i>Tratado teológico-político</i>, defende que num Estado livre cada um possa <b>pensar e dizer</b> o que pensa.</li><li>Recusar a cátedra mostra <b>coerência</b> entre ideia e vida: preferiu a vida simples a uma liberdade vigiada.</li><li><i>Deus sive Natura</i> (em latim: Deus, isto é, Natureza): há <b>uma só substância</b>; Deus não está fora do mundo, <b>é</b> a própria Natureza.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Recusar um emprego bem pago porque ele exigiria calar o que você pensa é um gesto à Spinoza.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>o Deus de Spinoza não é um ser fora do mundo, nem o "relojoeiro" que monta a máquina e vai embora. E a recusa não foi por salário ou medo de viajar.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Uma liberdade "com condições" ainda é liberdade?</div>
+</div></section>
+<div class="ut" id="u3"><div class="kicker">Unidade 3</div>
+<h2>História e Estética</h2><p>Quem conta a história? Como agimos sobre um passado que não escolhemos? E por que o belo pede a concordância dos outros?</p></div>
+<section id="brecht"><div class="kicker">Tema 7 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">B</div><div><h3>Bertolt Brecht e Walter Benjamin</h3><small>Brecht (1898 a 1956), poeta e dramaturgo · Benjamin (1892 a 1940), <i>Sobre o conceito de história</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Quem carregou as pedras?</h3>
+
+<ul class="pts"><li>No poema "Perguntas de um trabalhador que lê", Brecht pergunta quem de fato construiu as cidades e venceu as guerras que os livros atribuem a reis e generais.</li><li>As perguntas mostram o <b>apagamento</b> dos trabalhadores: a história oficial guarda só os nomes dos <b>poderosos</b>.</li><li>Benjamin pede para <b>escovar a história a contrapelo</b>: ler o passado <b>contra</b> a versão dos vencedores, dando voz aos <b>esquecidos</b>.</li><li>Imagem do <b>anjo da história</b>: ele olha para trás e vê ruínas acumuladas onde nós vemos "progresso".</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Ao estudar a construção de Brasília, lembrar não só de JK e Niemeyer, mas dos candangos que ergueram a cidade.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a contrapelo não é ordem cronológica, nem apagar fatos, nem escolher só os episódios alegres. E Brecht não nega que os reis existiram: ele pergunta quem <b>faltou</b> na história.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Pense na história da sua cidade. Quais nomes aparecem nas placas? Quem não aparece?</div>
+</div></section>
+<section id="marx-arendt"><div class="kicker">Tema 8 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">K</div><div><h3>Karl Marx e Hannah Arendt</h3><small>Marx (1818 a 1883), <i>O 18 de Brumário</i> · Arendt (1906 a 1975), <i>A condição humana</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Agir num mundo que já existia</h3>
+
+<ul class="pts"><li>Marx: os seres humanos <b>fazem a história</b>, mas não como querem; agem em <b>circunstâncias herdadas</b> do passado, que não escolheram.</li><li>Nem tudo está decidido (não é fatalismo), nem tudo depende da vontade (não é voluntarismo).</li><li>Arendt: cada <b>nascimento</b> é um <b>começo</b> novo. É a <b>natalidade</b>, e por isso a história nunca está fechada. O "milagre" que salva o mundo é esse poder de começar.</li><li>Duas capacidades tornam a ação possível: o <b>perdão</b> (desfaz o peso do que já foi feito) e a <b>promessa</b> (dá alguma segurança ao futuro incerto).</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Uma turma herda uma sala pichada e um mural antigo (circunstâncias). Pode fazer as pazes depois de uma briga (perdão), propor um projeto novo (começo) e se comprometer a cuidar dele (promessa).</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>não troque perdão e promessa: o <b>perdão</b> olha para o <b>passado</b>; a <b>promessa</b>, para o <b>futuro</b>. E "milagre" em Arendt não é sobrenatural nem espera por um salvador.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Que "circunstâncias herdadas" você recebeu e não escolheu? O que você pode começar a partir delas?</div>
+</div></section>
+<section id="kant-schiller"><div class="kicker">Tema 9 de 9 · Unidade 3</div>
+<div class="card">
+<div class="autor"><div class="av">I</div><div><h3>Immanuel Kant e Friedrich Schiller</h3><small>Kant (1724 a 1804), <i>Crítica da faculdade do juízo</i> · Schiller (1759 a 1805), <i>A educação estética do homem</i></small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Gosto se discute?</h3>
+
+<ul class="pts"><li>Kant separa o <b>agradável</b> do <b>belo</b>. "Este suco é gostoso" vale <b>só para mim</b>. "Este pôr do sol é belo" <b>pretende valer para todos</b>.</li><li>O belo agrada sem <b>interesse</b> (não quero possuir nem usar a coisa) e espera a <b>concordância</b> dos outros.</li><li>Mas essa concordância <b>não se prova</b> com regras ou contas: por isso discutimos sobre arte, sem que ninguém possa "demonstrar" quem tem razão.</li><li>Schiller: o ser humano tem um impulso <b>sensível</b> (desejos) e um <b>racional</b> (regras). No <b>jogo</b> e na <b>arte</b>, os dois se reconciliam.</li><li>Por isso a arte <b>educa para a liberdade</b>: quem joga não está preso nem ao desejo nem à obrigação.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Você pode dizer "não gosto de pizza de abacaxi" e encerrar o assunto. Mas quando diz "essa música é linda", você quer que seu amigo concorde, e vai tentar mostrar por quê.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>o belo não é o agradável (não inverta!), não se prova por regras e não se mede por número de vendas. No jogo de Schiller, <b>nenhum</b> impulso vence o outro: eles se equilibram.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que uma discussão sobre se um filme é bom pode durar horas, e uma sobre se um sorvete é gostoso termina rápido?</div>
+</div></section><div class="ut" id="bloco-br"><div class="kicker">Bloco brasileiro</div>
+<h2>Oswald de Andrade</h2><p>Escritor paulista do Modernismo (1890 a 1954). No <i>Manifesto Antropófago</i> (1928), propõe que o Brasil devore a cultura estrangeira em vez de copiá-la.</p></div>
+<section id="oswald"><div class="kicker">Tema 10 · Bloco brasileiro</div>
+<div class="card">
+<div class="autor"><div class="av">O</div><div><h3>Oswald de Andrade</h3><small>1890 a 1954 · <i>Manifesto Antropófago</i> (1928) · Semana de Arte Moderna (1922)</small></div></div>
+<h3 style="font-size:19px;margin:8px 0 4px">Devorar para transformar</h3>
+<div class="frase">“Só a antropofagia nos une.”</div>
+<ul class="pts"><li>No ritual tupi, comia-se o inimigo valente para <b>absorver sua força</b>. Oswald usa isso como <b>metáfora</b>.</li><li>Antropofagia cultural: nem <b>copiar</b> a Europa, nem <b>fechar-se</b> a ela, mas <b>devorar</b> o que vem de fora e <b>transformar</b> em algo próprio.</li><li>O manifesto cita <b>Montaigne</b>, que no ensaio "Dos canibais" duvidou de que os indígenas fossem os bárbaros.</li><li>Oswald data o texto pelo "ano da Deglutição do Bispo Sardinha" (bispo que teria sido devorado no século XVI): muda o <b>marco do calendário</b>, contando a história a partir do ponto de vista indígena.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>O manguebeat de Chico Science misturou rock e hip-hop com maracatu: devorou o de fora e fez algo pernambucano.</div>
+<div class="box warn"><b class="lb">Cuidado para não confundir</b>a antropofagia de Oswald é <b>metáfora</b>, não elogio do canibalismo literal; e não é isolamento nem imitação. Montaigne aparece como crítico da ideia de "bárbaro", não como defensor da colonização.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Dê um exemplo de algo estrangeiro que o Brasil "devorou" e transformou em coisa sua.</div>
+</div></section>
+<section><div class="kicker">Pontes com o ano</div><h2>Como ligar ao que estudamos</h2>
+<p>As questões do bloco brasileiro costumam pedir uma <b>ligação</b> com autores do ano. Treine estas:</p><div class="lig"><b>Oswald e Montaigne:</b> Montaigne questionou quem é "bárbaro" e pensou o "homem natural"; Oswald retoma essa inversão.</div><div class="lig"><b>Oswald e Montaigne (de novo):</b> devorar e transformar lembra as <b>abelhas</b> que fazem um mel próprio.</div><div class="lig"><b>Oswald e Benjamin:</b> mudar o marco do calendário é escovar a história a contrapelo, contra a narrativa dos vencedores.</div><div class="lig"><b>Oswald e More:</b> imaginar outra sociedade (a ilha, o matriarcado de Pindorama) serve para criticar a nossa.</div></section><section id="pares"><div class="kicker">Não troque os autores</div><h2>Pares que mais confundem</h2>
+<p>Muitas alternativas erradas trocam o que um autor disse pelo que outro disse. Compare:</p>
+<div class="card"><h3 style="font-size:19px;margin-bottom:8px">O espaço</h3>
+<table class="cmp"><tr><th></th><th>Newton</th><th>Leibniz</th></tr><tr><th>O que é</th><td>absoluto, um recipiente</td><td>relacional, a ordem das coisas</td></tr><tr><th>Sem coisas</th><td>continua existindo</td><td>não existe</td></tr><tr><th>Princípios</th><td>leis do movimento, gravitação</td><td>razão suficiente, indiscerníveis</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">A natureza</h3>
+<table class="cmp"><tr><th></th><th>Descartes</th><th>Henry More</th></tr><tr><th>Imagem</th><td>máquina, relógio</td><td>mundo vivo</td></tr><tr><th>Animais</th><td>autômatos sem pensamento</td><td>seres que sentem</td></tr><tr><th>Critérios do humano</th><td>linguagem e razão universal</td><td>(critica a crueldade da tese)</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">O movimento da Terra</h3>
+<table class="cmp"><tr><th></th><th>Galileu</th><th>Bellarmino</th></tr><tr><th>O modelo é...</th><td>descrição real do mundo</td><td>hipótese útil para cálculo</td></tr><tr><th>A Bíblia ensina...</th><td>o caminho da salvação</td><td>também a verdade sobre os céus</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Arte e juízo</h3>
+<table class="cmp"><tr><th></th><th>Kant</th><th>Schiller</th></tr><tr><th>Ideia-chave</th><td>belo x agradável</td><td>impulso lúdico (jogo)</td></tr><tr><th>O belo...</th><td>pede concordância, mas não se prova</td><td>reconcilia sensibilidade e razão</td></tr></table></div><div class="card"><h3 style="font-size:19px;margin-bottom:8px">Passado e ação</h3>
+<table class="cmp"><tr><th></th><th>Marx</th><th>Arendt</th></tr><tr><th>Ideia-chave</th><td>circunstâncias herdadas</td><td>natalidade; perdão e promessa</td></tr><tr><th>Ênfase</th><td>limites que recebemos</td><td>poder de começar</td></tr></table></div></section><section id="linha"><div class="kicker">Contexto</div><h2>Linha do tempo do ano</h2>
+<div class="tl"><div><b>1516</b> · Thomas More<small>Utopia</small></div><div><b>1580</b> · Montaigne<small>Ensaios</small></div><div><b>1615 / 1633</b> · Galileu<small>carta à grã-duquesa; julgamento</small></div><div><b>1637</b> · Descartes<small>Discurso do método</small></div><div><b>1648</b> · Henry More<small>cartas a Descartes</small></div><div><b>1670 / 1673</b> · Spinoza<small>Tratado teológico-político; recusa Heidelberg</small></div><div><b>1687</b> · Newton<small>Principia: espaço absoluto</small></div><div><b>1715 a 1716</b> · Leibniz<small>debate com Clarke</small></div><div><b>1790</b> · Kant<small>Crítica da faculdade do juízo</small></div><div><b>1795</b> · Schiller<small>Educação estética do homem</small></div><div><b>1852</b> · Marx<small>O 18 de Brumário</small></div><div><b>1928</b> · Oswald de Andrade<small>Manifesto Antropófago</small></div><div><b>1935</b> · Brecht<small>Perguntas de um trabalhador que lê</small></div><div><b>1940</b> · Benjamin<small>Sobre o conceito de história</small></div><div><b>1958</b> · Arendt<small>A condição humana</small></div></div></section><section id="cartoes"><div class="kicker">Prática de recuperação</div><h2>Cartões de memória</h2>
+<p>Leia a pergunta, <b>responda de cabeça</b> e só então toque para conferir. Errou? Volte nele amanhã.</p><details class="fc"><summary>Para Galileu, o que as Escrituras ensinam?</summary><div class="ans">O caminho da <b>salvação</b>, não como os céus funcionam.</div></details><details class="fc"><summary>Como Bellarmino aceitava o movimento da Terra?</summary><div class="ans">Só como <b>hipótese</b> de cálculo, não como verdade.</div></details><details class="fc"><summary>O que muda com Galileu em relação a "salvar as aparências"?</summary><div class="ans">O modelo deixa de ser só cálculo: quer descrever <b>o mundo real</b>.</div></details><details class="fc"><summary>Para que os utopianos usam o ouro?</summary><div class="ans">Para coisas <b>vergonhosas</b> (penicos, correntes), mostrando que seu valor é convenção.</div></details><details class="fc"><summary>O que significa "utopia"?</summary><div class="ans">"<b>Lugar nenhum</b>": ilha inventada para criticar a Europa.</div></details><details class="fc"><summary>"Cabeça bem-feita" ou "bem cheia"?</summary><div class="ans"><b>Bem-feita</b>: formar o juízo vale mais que acumular informação.</div></details><details class="fc"><summary>O que as abelhas de Montaigne ensinam?</summary><div class="ans">Colher de muitos autores e <b>transformar</b> em pensamento próprio.</div></details><details class="fc"><summary>Espaço absoluto ou relacional: Newton e Leibniz?</summary><div class="ans">Newton: <b>absoluto</b>. Leibniz: <b>relacional</b>.</div></details><details class="fc"><summary>O que diz o princípio dos indiscerníveis?</summary><div class="ans">Não há duas coisas <b>idênticas em tudo</b>; se houvesse, seriam uma só.</div></details><details class="fc"><summary>Quais os dois testes de Descartes para distinguir humano e máquina?</summary><div class="ans"><b>Linguagem</b> com sentido e <b>razão</b> que serve a tudo.</div></details><details class="fc"><summary>Por que Henry More criticou Descartes?</summary><div class="ans">Achou <b>cruel</b> tratar os animais como máquinas sem sentimento.</div></details><details class="fc"><summary>Por que Spinoza recusou Heidelberg?</summary><div class="ans">A liberdade oferecida tinha <b>limites</b> incertos.</div></details><details class="fc"><summary>O que significa Deus sive Natura?</summary><div class="ans">Deus <b>é</b> a Natureza: uma só substância.</div></details><details class="fc"><summary>O que é escovar a história a contrapelo?</summary><div class="ans">Ler o passado <b>contra</b> a versão dos vencedores, lembrando os esquecidos.</div></details><details class="fc"><summary>O que Marx diz sobre fazer a história?</summary><div class="ans">Fazemos, mas em <b>circunstâncias herdadas</b>.</div></details><details class="fc"><summary>O que é natalidade em Arendt?</summary><div class="ans">Cada nascimento é um <b>começo</b>: a história fica aberta.</div></details><details class="fc"><summary>Perdão e promessa olham para onde?</summary><div class="ans">Perdão: <b>passado</b>. Promessa: <b>futuro</b>.</div></details><details class="fc"><summary>Agradável x belo em Kant?</summary><div class="ans">Agradável: <b>pessoal</b>. Belo: pretende valer <b>para todos</b>.</div></details><details class="fc"><summary>Por que, para Schiller, somos plenamente humanos no jogo?</summary><div class="ans">Porque no jogo o desejo (<b>sensível</b>) e a regra (<b>racional</b>) param de brigar e se equilibram.</div></details><details class="fc"><summary>O que é a antropofagia cultural?</summary><div class="ans"><b>Devorar e transformar</b> o que vem de fora: nem copiar, nem recusar.</div></details></section><section id="metodo"><div class="kicker">Na hora da prova</div><h2>Como ler um texto com três questões</h2>
+<ol class="steps">
+<li><b>Leia as três perguntas antes do texto.</b> Assim você lê o texto já sabendo o que procurar.</li>
+<li><b>Ache a frase-prova.</b> Para cada pergunta, sublinhe no texto a frase que responde. Alternativa sem frase que a sustente é suspeita.</li>
+<li><b>Corte as que exageram ou invertem.</b> Palavras como <b>sempre, nunca, só, todo, qualquer</b> costumam exagerar o autor. Desconfie também da alternativa que diz o contrário do texto com as palavras do texto.</li>
+<li><b>Situação nova? Traduza.</b> Quando a pergunta traz um caso de hoje (uma aluna, uma cidade, um grêmio), pergunte: <i>qual conceito do autor esse caso mostra?</i> Só depois olhe as alternativas.</li>
+</ol>
+<div class="box warn"><b class="lb">Pegadinha clássica</b>A alternativa errada muitas vezes é verdadeira sobre <b>outro</b> autor do ano. Por isso vale estudar os <a href="#pares">pares que confundem</a>.</div>
+<div class="box tip"><b class="lb">Tempo</b>São 30 questões. Se travar numa, marque no caderno de prova e siga. Volte no fim.</div>
+</section><section id="simulado" class="quebra"><div class="kicker">Simulado</div><h2>Treino no estilo da prova</h2>
+<p>Textos novos, diferentes dos da prova, no mesmo formato: um texto e algumas perguntas. Toque numa alternativa para ver se acertou e por quê.</p>
+<div class="testlet"><div class="tt">TEXTO I · Unidade 1</div>
+<p>No <i>Discurso sobre a dignidade do homem</i> (1486), Pico della Mirandola imagina Deus falando ao primeiro ser humano: "Não te dei um lugar fixo, nem um rosto próprio, nem uma função só tua. Os outros seres têm natureza definida; tu, sem limite algum, a definirás pela tua escolha".</p><p>O homem pode descer até o nível dos animais ou subir até o divino. Por isso Pico o compara a um camaleão: ele é aquilo em que se transforma.</p><div class="fonte">Texto elaborado para este guia a partir de Pico della Mirandola, Discurso sobre a dignidade do homem (1486).</div></div><div class="q"><div class="qn">QUESTÃO 01</div><p>Segundo o texto, o que diferencia o ser humano dos outros seres?</p><label class="opt no"><input type="radio" name="q1"><span>A) Ter recebido um lugar mais alto e fixo na ordem do mundo.</span></label><label class="opt no"><input type="radio" name="q1"><span>B) Possuir uma natureza já pronta, superior à dos animais.</span></label><label class="opt no"><input type="radio" name="q1"><span>C) Ser obrigado a cumprir uma única função determinada por Deus.</span></label><label class="opt ok"><input type="radio" name="q1"><span>D) Não ter natureza fixa e definir-se pelas próprias escolhas.</span></label><label class="opt no"><input type="radio" name="q1"><span>E) Ser incapaz de mudar, como as pedras e as plantas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Pico diz que o humano não tem lugar nem rosto fixo: ele se define <b>pela escolha</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Pico diz que o humano não tem lugar nem rosto fixo: ele se define <b>pela escolha</b>.</details></div><div class="q"><div class="qn">QUESTÃO 02</div><p>A comparação com o camaleão indica que o ser humano:</p><label class="opt ok"><input type="radio" name="q2"><span>A) pode transformar-se, para melhor ou para pior, conforme o que escolhe.</span></label><label class="opt no"><input type="radio" name="q2"><span>B) deve esconder suas opiniões para sobreviver.</span></label><label class="opt no"><input type="radio" name="q2"><span>C) muda de cor conforme o clima, como os animais.</span></label><label class="opt no"><input type="radio" name="q2"><span>D) é sempre igual, apesar das aparências.</span></label><label class="opt no"><input type="radio" name="q2"><span>E) só pode descer, nunca subir.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O camaleão muda: o humano pode <b>descer</b> ao animal ou <b>subir</b> ao divino. É a dignidade como liberdade.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. O camaleão muda: o humano pode <b>descer</b> ao animal ou <b>subir</b> ao divino. É a dignidade como liberdade.</details></div><div class="q"><div class="qn">QUESTÃO 03</div><p>Essa visão combina com o espírito do Renascimento estudado na Unidade 1 porque:</p><label class="opt no"><input type="radio" name="q3"><span>A) defende que a autoridade dos antigos não pode ser questionada.</span></label><label class="opt no"><input type="radio" name="q3"><span>B) afirma que a Terra é o centro fixo do universo.</span></label><label class="opt ok"><input type="radio" name="q3"><span>C) valoriza a liberdade e a capacidade humana de se formar.</span></label><label class="opt no"><input type="radio" name="q3"><span>D) proíbe o estudo da natureza pela matemática.</span></label><label class="opt no"><input type="radio" name="q3"><span>E) ensina que o ser humano deve aceitar o lugar que recebeu.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O humanismo renascentista valoriza a <b>dignidade</b> e a <b>formação</b> humanas, como Montaigne com o juízo e More com a crítica.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. O humanismo renascentista valoriza a <b>dignidade</b> e a <b>formação</b> humanas, como Montaigne com o juízo e More com a crítica.</details></div><div class="testlet"><div class="tt">TEXTO II · Unidade 2</div>
+<p>Em 1º de novembro de 1755, um terremoto seguido de tsunami e incêndios destruiu Lisboa e matou dezenas de milhares de pessoas. Muitos filósofos repetiam a tese de Leibniz de que vivemos no "melhor dos mundos possíveis", pois Deus, tendo razão para tudo, teria escolhido o melhor.</p><p>Voltaire reagiu com um poema indignado e, depois, com o romance <i>Cândido</i> (1759), em que um professor repete "tudo vai bem" enquanto as desgraças se acumulam. No fim, o herói conclui: "É preciso cultivar o nosso jardim".</p><div class="fonte">Texto elaborado para este guia a partir de Voltaire, Poema sobre o desastre de Lisboa (1756) e Cândido (1759).</div></div><div class="q"><div class="qn">QUESTÃO 04</div><p>A tese do "melhor dos mundos possíveis" se apoia, segundo o texto, na ideia de que:</p><label class="opt no"><input type="radio" name="q4"><span>A) o mundo é governado pelo acaso.</span></label><label class="opt ok"><input type="radio" name="q4"><span>B) Deus escolheu o melhor, pois nada acontece sem razão.</span></label><label class="opt no"><input type="radio" name="q4"><span>C) os terremotos são castigos merecidos.</span></label><label class="opt no"><input type="radio" name="q4"><span>D) o espaço é absoluto e existe sem as coisas.</span></label><label class="opt no"><input type="radio" name="q4"><span>E) a natureza é viva e sente dor.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O otimismo de Leibniz vem da <b>razão suficiente</b>: se Deus tem razão para tudo, escolheu o melhor.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O otimismo de Leibniz vem da <b>razão suficiente</b>: se Deus tem razão para tudo, escolheu o melhor.</details></div><div class="q"><div class="qn">QUESTÃO 05</div><p>Com o professor que repete "tudo vai bem", Voltaire pretende:</p><label class="opt no"><input type="radio" name="q5"><span>A) defender que a filosofia deve consolar a qualquer custo.</span></label><label class="opt no"><input type="radio" name="q5"><span>B) provar que Lisboa não foi destruída.</span></label><label class="opt no"><input type="radio" name="q5"><span>C) elogiar a coragem dos professores portugueses.</span></label><label class="opt no"><input type="radio" name="q5"><span>D) mostrar que a matemática explica os terremotos.</span></label><label class="opt ok"><input type="radio" name="q5"><span>E) satirizar um otimismo que fecha os olhos ao sofrimento real.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>É <b>sátira</b>: o otimismo repetido diante das desgraças fica ridículo. (Lembre do riso de More!)</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. É <b>sátira</b>: o otimismo repetido diante das desgraças fica ridículo. (Lembre do riso de More!)</details></div><div class="q"><div class="qn">QUESTÃO 06</div><p>A conclusão "é preciso cultivar o nosso jardim" pode ser lida como:</p><label class="opt ok"><input type="radio" name="q6"><span>A) um convite a trocar as grandes teorias pelo trabalho concreto e próximo.</span></label><label class="opt no"><input type="radio" name="q6"><span>B) uma defesa de que tudo vai bem e nada precisa mudar.</span></label><label class="opt no"><input type="radio" name="q6"><span>C) uma ordem para abandonar a cidade e viver no campo.</span></label><label class="opt no"><input type="radio" name="q6"><span>D) uma prova matemática da existência de Deus.</span></label><label class="opt no"><input type="radio" name="q6"><span>E) um elogio ao luxo dos jardins dos reis.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Em vez de justificar o mal com teorias, <b>agir</b> no que está ao alcance. Não é elogio do luxo nem fuga literal.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Em vez de justificar o mal com teorias, <b>agir</b> no que está ao alcance. Não é elogio do luxo nem fuga literal.</details></div><div class="testlet"><div class="tt">TEXTO III · Unidade 3</div>
+<p>Para Nietzsche, a história pode servir à vida de três modos. A <b>monumental</b> busca nos grandes feitos do passado exemplos que dão coragem. A <b>antiquária</b> conserva com carinho as origens, o que nos dá raízes. A <b>crítica</b> leva o passado ao tribunal e condena o que merece ser condenado, para que possamos nos libertar dele.</p><p>Cada modo tem seu perigo: o excesso de exemplos grandiosos paralisa, o excesso de conservação impede o novo e o excesso de crítica nos deixa sem chão.</p><div class="fonte">Texto elaborado para este guia a partir de Nietzsche, Da utilidade e desvantagem da história para a vida (1874).</div></div><div class="q"><div class="qn">QUESTÃO 07</div><p>Uma escola guarda num museu as primeiras carteiras, fotos e cadernos de seus fundadores. Esse cuidado corresponde ao modo:</p><label class="opt no"><input type="radio" name="q7"><span>A) monumental.</span></label><label class="opt no"><input type="radio" name="q7"><span>B) crítico.</span></label><label class="opt ok"><input type="radio" name="q7"><span>C) antiquário.</span></label><label class="opt no"><input type="radio" name="q7"><span>D) utópico.</span></label><label class="opt no"><input type="radio" name="q7"><span>E) relacional.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Conservar com carinho as <b>origens</b> é o modo <b>antiquário</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Conservar com carinho as <b>origens</b> é o modo <b>antiquário</b>.</details></div><div class="q"><div class="qn">QUESTÃO 08</div><p>Qual dos três modos de Nietzsche mais se aproxima da proposta de Benjamin de escovar a história a contrapelo?</p><label class="opt no"><input type="radio" name="q8"><span>A) O monumental, porque celebra os vencedores.</span></label><label class="opt ok"><input type="radio" name="q8"><span>B) O crítico, porque julga o passado e recusa aceitá-lo como está.</span></label><label class="opt no"><input type="radio" name="q8"><span>C) O antiquário, porque conserva tudo sem julgar.</span></label><label class="opt no"><input type="radio" name="q8"><span>D) Nenhum, pois Nietzsche nega que a história exista.</span></label><label class="opt no"><input type="radio" name="q8"><span>E) Todos, pois os três repetem a versão oficial.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O modo <b>crítico</b> leva o passado ao tribunal, como Benjamin faz ao ler a história contra os vencedores.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. O modo <b>crítico</b> leva o passado ao tribunal, como Benjamin faz ao ler a história contra os vencedores.</details></div><div class="q"><div class="qn">QUESTÃO 09</div><p>Segundo o texto, o problema principal da história não está em estudá-la, mas em:</p><label class="opt ok"><input type="radio" name="q9"><span>A) estudá-la em excesso, de modo que ela deixe de servir à vida.</span></label><label class="opt no"><input type="radio" name="q9"><span>B) estudar apenas os grandes homens.</span></label><label class="opt no"><input type="radio" name="q9"><span>C) usar documentos antigos.</span></label><label class="opt no"><input type="radio" name="q9"><span>D) esquecer as datas exatas.</span></label><label class="opt no"><input type="radio" name="q9"><span>E) ensiná-la nas escolas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Cada modo tem um <b>excesso</b> perigoso: o que importa é que a história sirva à <b>vida</b>.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Cada modo tem um <b>excesso</b> perigoso: o que importa é que a história sirva à <b>vida</b>.</details></div><div class="testlet"><div class="tt">TEXTO IV · Bloco brasileiro</div>
+<p>No <i>Manifesto Antropófago</i>, Oswald de Andrade escreve que "a alegria é a prova dos nove". Em vez de julgar a cultura pela seriedade e pela obediência a modelos europeus, ele propõe o humor, a festa e a invenção como critérios de uma cultura viva.</p><div class="fonte">Texto elaborado para este guia a partir de Oswald de Andrade, Manifesto Antropófago (1928).</div></div><div class="q"><div class="qn">QUESTÃO 10</div><p>Ao dizer que "a alegria é a prova dos nove", Oswald propõe que uma cultura viva:</p><label class="opt no"><input type="radio" name="q10"><span>A) deve copiar fielmente os modelos europeus.</span></label><label class="opt no"><input type="radio" name="q10"><span>B) precisa abandonar o humor para ser levada a sério.</span></label><label class="opt no"><input type="radio" name="q10"><span>C) só existe quando proíbe o que vem de fora.</span></label><label class="opt ok"><input type="radio" name="q10"><span>D) se reconhece pela invenção e pela alegria, não pela obediência a modelos.</span></label><label class="opt no"><input type="radio" name="q10"><span>E) deve ser medida pela quantidade de obras vendidas.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Oswald troca a obediência a modelos pela <b>invenção alegre</b>: é a antropofagia em ação.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Oswald troca a obediência a modelos pela <b>invenção alegre</b>: é a antropofagia em ação.</details></div><div class="q"><div class="qn">QUESTÃO 11</div><p>Entre os autores do ano, qual ideia mais se aproxima dessa valorização da alegria e da invenção?</p><label class="opt no"><input type="radio" name="q11"><span>A) O espaço absoluto de Newton.</span></label><label class="opt no"><input type="radio" name="q11"><span>B) O animal-máquina de Descartes.</span></label><label class="opt no"><input type="radio" name="q11"><span>C) As circunstâncias herdadas de Marx.</span></label><label class="opt no"><input type="radio" name="q11"><span>D) A hipótese de cálculo de Bellarmino.</span></label><label class="opt ok"><input type="radio" name="q11"><span>E) O jogo de Schiller, em que o ser humano é plenamente livre.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Schiller, é no <b>jogo</b> e na arte que somos plenamente humanos e livres, como na alegria criadora de Oswald.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. Para Schiller, é no <b>jogo</b> e na arte que somos plenamente humanos e livres, como na alegria criadora de Oswald.</details></div></section><section id="autoteste"><div class="kicker">Autoavaliação</div><h2>Eu já sei...</h2>
+<p>Marque só o que você consegue explicar <b>sem olhar</b>. O que ficar em branco é o que estudar de novo.</p>
+<div class="check"><label><input type="checkbox"><span>Explicar a diferença entre Galileu e Bellarmino sobre o movimento da Terra.</span></label><label><input type="checkbox"><span>Dizer para que serve o ouro na Utopia e o que a cena dos embaixadores satiriza.</span></label><label><input type="checkbox"><span>Explicar "cabeça bem-feita" e a imagem das abelhas.</span></label><label><input type="checkbox"><span>Comparar o espaço de Newton e o de Leibniz.</span></label><label><input type="checkbox"><span>Explicar o argumento do universo deslocado e o das duas folhas.</span></label><label><input type="checkbox"><span>Dizer os dois testes de Descartes e a crítica de Henry More.</span></label><label><input type="checkbox"><span>Explicar por que Spinoza recusou Heidelberg e o que é Deus sive Natura.</span></label><label><input type="checkbox"><span>Explicar o poema de Brecht e a ideia de história a contrapelo.</span></label><label><input type="checkbox"><span>Explicar circunstâncias herdadas (Marx), natalidade, perdão e promessa (Arendt).</span></label><label><input type="checkbox"><span>Diferenciar o belo do agradável e explicar o jogo de Schiller.</span></label><label><input type="checkbox"><span>Explicar a antropofagia de Oswald e ligá-la a Montaigne e a Benjamin.</span></label></div></section><section id="resumo"><div class="res"><div class="kicker" style="color:var(--a)">Véspera</div>
+<h2>Resumo de 1 tela</h2><ul><li><b>Galileu x Bellarmino:</b> Bíblia ensina a salvação; modelo real x hipótese de cálculo.</li><li><b>More:</b> ouro em penicos, riso dos embaixadores; utopia como espelho crítico.</li><li><b>Montaigne:</b> cabeça bem-feita; abelhas fazem mel próprio; decorar não é saber.</li><li><b>Leibniz x Newton:</b> espaço relacional x absoluto; razão suficiente; indiscerníveis.</li><li><b>Descartes x More:</b> animal-relógio; testes da linguagem e da razão; mundo vivo.</li><li><b>Spinoza:</b> recusa a liberdade vigiada; Deus = Natureza.</li><li><b>Brecht e Benjamin:</b> quem carregou as pedras? história a contrapelo.</li><li><b>Marx e Arendt:</b> circunstâncias herdadas; natalidade; perdão (passado) e promessa (futuro).</li><li><b>Kant e Schiller:</b> agradável é pessoal, belo pede todos sem prova; no jogo somos livres.</li><li><b>Oswald:</b> devorar e transformar; Montaigne e os canibais; calendário a contrapelo.</li></ul></div></section>
+<footer>Guia de estudo da Prova Final · Filosofia · 2º Ano · 2026</footer>
+</div></body></html>

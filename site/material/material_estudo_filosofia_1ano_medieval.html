@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filosofia Medieval · Material de estudo 1º ano</title>
+<style>:root{--p:#1f3a6e;--p2:#3b2a6b;--a:#f2c14e;--soft:#eaf0fb;--bg:#f7f5ef;--card:#fffdf8;--ink:#1d2433;--mut:#5f6675;--line:#e3dfd2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0}
+a{color:var(--p)}
+header.hero{background:linear-gradient(150deg,var(--p) 0%,var(--p2) 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header.hero .in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+header.hero .esc{font-size:13px;opacity:.85;letter-spacing:.02em}
+header.hero h1{font-size:30px;margin:10px 0 6px}
+header.hero p{margin:6px 0 0;opacity:.95}
+header.hero .tag{display:inline-block;background:var(--a);color:var(--p);font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;margin-top:4px}
+header.hero svg.deco{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.18}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:6px 12px;border-radius:99px}
+section{margin-top:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+h2{font-size:25px;margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.box{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--soft);border-left:5px solid var(--p)}
+.warn{background:#fff3e6;border-left:5px solid #e07a1f}
+.ask{background:#eef6ff;border-left:5px solid #2f6fd6}
+.ex{background:#effaf1;border-left:5px solid #2e9a4f}
+.box b.lb{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.frase{font-family:Georgia,serif;font-size:20px;line-height:1.4;color:var(--p);margin:6px 0 10px}
+.autor{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.autor .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Georgia,serif;border:3px solid var(--a)}
+.autor h3{font-size:21px}
+.autor small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+ul.pts{padding-left:20px;margin:8px 0}
+ul.pts li{margin:5px 0}
+figure{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 52px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.gl{display:grid;gap:8px}
+.gl div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px}
+.gl b{color:var(--p)}
+details.fc{background:var(--card);border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+details.fc summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+details.fc summary::-webkit-details-marker{display:none}
+details.fc summary:before{content:"?";flex:0 0 26px;height:26px;border-radius:50%;background:var(--a);color:var(--p);display:flex;align-items:center;justify-content:center;font-weight:900}
+details.fc[open]{border-color:var(--p)}
+details.fc[open] summary:before{content:"✓";background:var(--p);color:#fff}
+details.fc .ans{padding:0 16px 14px 52px;color:var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.q .qn{font-weight:800;color:var(--p);font-size:14px;letter-spacing:.05em}
+.q p{margin:4px 0 10px}
+.opt{display:block;margin:7px 0;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.opt input:checked+span{border-color:#d33;background:#fdecec}
+.opt.ok input:checked+span{border-color:#2e9a4f;background:#e7f7ec}
+.opt.ok input:checked+span:after{content:"  ✔ Correta!";font-weight:800;color:#2e9a4f}
+.opt.no input:checked+span:after{content:"  ✘ Ainda não";font-weight:800;color:#d33}
+.q:has(.no input:checked) .opt.ok span{border-style:dashed;border-color:#2e9a4f}
+.q .fb{display:none;margin-top:10px}
+.q:has(input:checked) .fb{display:block}
+.q details.alt{margin-top:8px;font-size:15px;color:var(--mut)}
+.q details.alt summary{cursor:pointer}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;accent-color:var(--p);flex:0 0 22px;margin-top:3px}
+.tl{position:relative;padding-left:26px;margin:10px 0}
+.tl:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--a);border-radius:3px}
+.tl div{position:relative;margin:0 0 14px}
+.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--p);border:3px solid var(--bg)}
+.tl b{color:var(--p)}
+.tl small{display:block;color:var(--mut)}
+.res{background:var(--p);color:#fff;border-radius:20px;padding:18px}
+.res h2{color:#fff}
+.res li{margin:6px 0}
+.res b{color:var(--a)}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+table.cmp th{background:var(--soft);color:var(--p)}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+/* svg classes */
+.fp{fill:var(--p)}.fp2{fill:var(--p2)}.fa{fill:var(--a)}.fs{fill:var(--soft)}.fw{fill:#fff}.fi{fill:var(--ink)}.fm{fill:var(--mut)}.fn{fill:none}
+.sp{stroke:var(--p)}.sa{stroke:var(--a)}.si{stroke:var(--ink)}.sm{stroke:var(--mut)}.sw{stroke:#fff}
+.t{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px;fill:var(--ink)}
+.tb{font-weight:700}.tc{text-anchor:middle}.ts{font-size:11px}.tl2{font-size:16px}.tg{font-family:Georgia,serif}
+.tw{fill:#fff}.tpp{fill:var(--p)}
+@media (min-width:640px){header.hero h1{font-size:38px}.gl{grid-template-columns:1fr 1fr}}
+@media print{nav.chips{display:none}.card,.q,figure{break-inside:avoid}details.fc .ans{display:block}}
+</style></head>
+<body>
+<header class="hero"><div class="in">
+<div class="esc">Colégio Estadual de Tempo Integral José Américo Araújo · Prof. Nelson Sant'Ana</div>
+<span class="tag">1º Ano · Material de estudo</span>
+<h1>Filosofia Medieval</h1>
+<p>Tempo, amor, sorte, gratidão, fé e generosidade: seis ideias para fechar o ano.</p>
+</div><svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/><g stroke="#fff" stroke-width="4"><line x1="50" y1="4" x2="50" y2="96"/><line x1="4" y1="50" x2="96" y2="50"/><line x1="17" y1="17" x2="83" y2="83"/><line x1="83" y1="17" x2="17" y2="83"/></g><circle cx="50" cy="50" r="12" fill="#fff"/></svg></header>
+<div class="wrap">
+<nav class="chips"><a href="#plano">Como usar</a><a href="#mapa">Mapa</a><a href="#termos">Termos</a><a href="#tempo">Tempo</a><a href="#amor">Amor</a><a href="#fortuna">Fortuna</a><a href="#gratidao">Gratidão</a><a href="#fe">Fé e razão</a><a href="#generosidade">Generosidade</a><a href="#linha">Linha do tempo</a><a href="#cartoes">Cartões</a><a href="#prova">Na prova</a><a href="#treino">Treino</a><a href="#resumo">Resumo</a></nav>
+
+<section id="plano">
+<div class="kicker">Antes de tudo</div>
+<h2>Como usar este material</h2>
+<p>Estudar um pouco em dias diferentes funciona melhor do que estudar tudo de uma vez na véspera (isso se chama <b>repetição espaçada</b>). E testar a memória ensina mais do que só reler (isso é <b>prática de recuperação</b>).</p>
+<ol class="steps">
+<li><b>Dia 1 (20 min):</b> veja o <a href="#mapa">mapa</a> e estude os 3 primeiros textos. Olhe com calma cada desenho.</li>
+<li><b>Dia 2 (20 min):</b> estude os 3 últimos textos. Depois, <b>explique um autor em voz alta</b> para alguém de casa, sem olhar.</li>
+<li><b>Dia 3 (15 min):</b> faça os <a href="#cartoes">cartões de memória</a>. Tente responder antes de abrir. Anote os que errou.</li>
+<li><b>Véspera (15 min):</b> faça o <a href="#treino">treino</a>, revise os cartões que errou e leia o <a href="#resumo">resumo de 1 tela</a>.</li>
+</ol>
+<div class="box tip"><b class="lb">Dica de ouro</b>Em cada autor há uma pergunta "Pense nisso". Responda com suas palavras antes de seguir. Explicar o porquê faz a ideia grudar na memória.</div>
+</section>
+
+<section id="mapa"><div class="kicker">Visão geral</div><h2>O mapa da prova</h2>
+<p>A Idade Média (mais ou menos do ano 400 ao 1400) foi um tempo em que a filosofia conversou com a fé. Os pensadores da prova usaram a razão para pensar em perguntas que valem até hoje.</p>
+<figure><svg viewBox="0 0 360 300" role="img" aria-label="Mapa com seis temas">
+<g class="sp" stroke-width="2.5" fill="none">
+<line x1="180" y1="150" x2="70" y2="45"/><line x1="180" y1="150" x2="290" y2="45"/>
+<line x1="180" y1="150" x2="55" y2="150"/><line x1="180" y1="150" x2="305" y2="150"/>
+<line x1="180" y1="150" x2="70" y2="255"/><line x1="180" y1="150" x2="290" y2="255"/></g>
+<circle cx="180" cy="150" r="52" class="fp"/><circle cx="180" cy="150" r="46" class="fn sa" stroke-width="2"/>
+<text x="180" y="143" class="t tw tb tc tg" font-size="15">Filosofia</text><text x="180" y="161" class="t tw tb tc tg" font-size="15">Medieval</text>
+<g class="t tc">
+<rect x="18" y="20" width="104" height="48" rx="12" class="fs"/><text x="70" y="40" class="tb tpp">1. Tempo</text><text x="70" y="57" class="ts">Agostinho</text>
+<rect x="238" y="20" width="104" height="48" rx="12" class="fs"/><text x="290" y="40" class="tb tpp">2. Amor</text><text x="290" y="57" class="ts">Agostinho</text>
+<rect x="5" y="126" width="100" height="48" rx="12" class="fa"/><text x="55" y="146" class="tb tpp">3. Fortuna</text><text x="55" y="163" class="ts">Boécio</text>
+<rect x="255" y="126" width="100" height="48" rx="12" class="fa"/><text x="305" y="146" class="tb tpp">4. Gratidão</text><text x="305" y="163" class="ts">Tomás de Aquino</text>
+<rect x="18" y="231" width="104" height="48" rx="12" class="fs"/><text x="70" y="251" class="tb tpp">5. Fé e razão</text><text x="70" y="268" class="ts">Tomás de Aquino</text>
+<rect x="232" y="231" width="116" height="48" rx="12" class="fs"/><text x="290" y="251" class="tb tpp">6. Generosidade</text><text x="290" y="268" class="ts">Maimônides</text>
+</g></svg><figcaption>Volte a este mapa sempre que se perder.</figcaption></figure></section>
+<section id="termos"><div class="kicker">Palavras-chave</div><h2>Termos para conhecer antes</h2>
+<div class="gl"><div><b>Patrística:</b> primeira fase da filosofia cristã (séculos II a VIII). Agostinho é o principal nome.</div><div><b>Escolástica:</b> filosofia ensinada nas escolas e universidades medievais (séculos IX a XV). Tomás de Aquino é o principal nome.</div><div><b>Alma:</b> o interior da pessoa, onde ela pensa, sente e lembra.</div><div><b>Virtude:</b> qualidade moral (coragem, justiça, honestidade) que se desenvolve com a prática.</div><div><b>Fortuna:</b> a sorte e o acaso, imaginados pelos romanos como uma mulher girando uma roda.</div><div><b>Razão:</b> capacidade de pensar, argumentar e compreender.</div><div><b>Fé:</b> confiança em algo que se aceita mesmo sem prova completa.</div><div><b>Retribuir:</b> dar algo em troca do bem que se recebeu.</div></div></section>
+
+<section id="tempo">
+<div class="kicker">Texto 1 · O tempo mora na alma</div>
+<div class="card">
+<div class="autor"><div class="av">A</div><div><h3>Santo Agostinho</h3><small>354 a 430 · pensador cristão do norte da África · obra: <i>Confissões</i></small></div></div>
+<div class="frase">“Se ninguém me pergunta o que é o tempo, eu sei. Se quero explicar, já não sei.”</div>
+<figure><svg viewBox="0 0 360 230"><ellipse cx="180" cy="112" rx="172" ry="98" class="fs"/>
+<text x="180" y="32" class="t tb tc tpp tg tl2">A ALMA</text>
+<g><circle cx="70" cy="112" r="46" class="fw sp" stroke-width="3"/><circle cx="180" cy="112" r="46" class="fp"/><circle cx="290" cy="112" r="46" class="fw sp" stroke-width="3"/></g>
+<rect x="52" y="82" width="36" height="28" rx="3" class="fn sp" stroke-width="2.5"/><path d="M56 104 l9-10 7 7 5-5 7 8" class="fn sp" stroke-width="2"/>
+<path d="M160 102 q20-18 40 0 q-20 18-40 0z" class="fw"/><circle cx="180" cy="102" r="6" class="fa"/>
+<path d="M290 80 l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" class="fa"/>
+<text x="70" y="130" class="t tb tc tpp">MEMÓRIA</text><text x="180" y="130" class="t tb tc tw">ATENÇÃO</text><text x="290" y="132" class="t tb tc tpp" font-size="10">EXPECTATIVA</text>
+<text x="70" y="145" class="t ts tc">lembro</text><text x="180" y="145" class="t ts tc tw">estou aqui</text><text x="290" y="147" class="t ts tc">espero</text>
+<line x1="20" y1="222" x2="340" y2="222" class="si" stroke-width="2"/><path d="M340 222 l-9-5v10z" class="fi"/>
+<text x="70" y="214" class="t tc tb">passado</text><text x="180" y="214" class="t tc tb">presente</text><text x="290" y="214" class="t tc tb">futuro</text></svg><figcaption>Os três tempos existem dentro de nós.</figcaption></figure>
+<ul class="pts"><li>O <b>passado</b> já não existe e o <b>futuro</b> ainda não existe. Então onde estão? <b>Em nós.</b></li><li>Passado = <b>memória</b>. Presente = <b>atenção</b>. Futuro = <b>expectativa</b>.</li><li>Por isso, medir o tempo é, no fundo, <b>olhar para dentro da própria alma</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Olhar fotos da viagem (memória), estar de verdade na conversa com um amigo (atenção) e contar os dias para as férias (expectativa).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que o tempo está nos relógios ou calendários, nem que passado e futuro são ilusões sem importância.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Quando você passa a aula inteira pensando no fim de semana, em qual dos três tempos sua alma está?</div>
+</div>
+</section>
+<section id="amor">
+<div class="kicker">Texto 2 · Ama e faz o que quiseres</div>
+<div class="card">
+<div class="autor"><div class="av">A</div><div><h3>Santo Agostinho</h3><small>comentário sobre a Primeira Carta de João</small></div></div>
+<div class="frase">“Tenha dentro de você a raiz do amor, porque dessa raiz só podem nascer coisas boas.”</div>
+<figure><svg viewBox="0 0 360 250">
+<rect x="70" y="8" width="220" height="30" rx="15" class="fa"/><text x="180" y="28" class="t tb tc tpp">mesma ação: falar com firmeza</text>
+<line x1="0" y1="150" x2="360" y2="150" stroke="#8a6a3a" stroke-width="3"/>
+<rect x="0" y="150" width="360" height="100" fill="#efe4d0"/>
+<g><rect x="84" y="80" width="12" height="70" fill="#7a5530"/><circle cx="90" cy="70" r="38" fill="#4caf6a"/><circle cx="76" cy="62" r="6" fill="#e84a5f"/><circle cx="102" cy="78" r="6" fill="#e84a5f"/><circle cx="92" cy="52" r="6" fill="#e84a5f"/>
+<path d="M90 150 q-30 30-50 40 M90 150 q0 40 -6 60 M90 150 q30 28 52 36" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<text x="90" y="236" class="t tb tc" fill="#c0392b">raiz: AMOR</text><rect x="52" y="160" width="76" height="22" rx="11" fill="#c0392b"/><text x="90" y="176" class="t tb tc tw">CUIDADO</text></g>
+<g><rect x="264" y="90" width="12" height="60" fill="#5a4a3a"/><path d="M270 92 l-30-26 M270 92 l28-30 M270 100 l-22-6" stroke="#5a4a3a" stroke-width="5" stroke-linecap="round"/>
+<path d="M270 150 q-28 26-46 34 M270 150 q4 34 -2 54 M270 150 q28 24 46 30" fill="none" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+<text x="270" y="236" class="t tb tc">raiz: raiva, desprezo</text><rect x="226" y="160" width="88" height="22" rx="11" fill="#555"/><text x="270" y="176" class="t tb tc tw">CRUELDADE</text></g>
+</svg><figcaption>Por fora a ação é igual. O que muda é a raiz de onde ela nasce.</figcaption></figure>
+<ul class="pts"><li>Calar, gritar, corrigir, perdoar: <b>tudo pode ser feito por amor</b>.</li><li>Uma <b>mesma ação</b> pode ser crueldade ou cuidado.</li><li>O <b>valor moral</b> da ação depende do amor que a origina, não só de como ela parece por fora.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Uma mãe que proíbe o filho de andar de moto sem capacete parece "chata" por fora, mas age por cuidado.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que quem ama pode fazer qualquer coisa sem responsabilidade, nem que corrigir alguém é sempre ruim.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Pense numa bronca que você recebeu e que, depois, entendeu que era cuidado. Qual era a raiz dela?</div>
+</div>
+</section>
+<section id="fortuna">
+<div class="kicker">Texto 3 · A roda da Fortuna</div>
+<div class="card">
+<div class="autor"><div class="av">B</div><div><h3>Boécio</h3><small>c. 480 a 524 · político e filósofo romano preso injustamente · obra: <i>A Consolação da Filosofia</i></small></div></div>
+<div class="frase">“Existem bens que roda nenhuma leva embora: a sabedoria, a virtude e a paz de uma consciência tranquila.”</div>
+<figure><svg viewBox="0 0 360 290">
+<circle cx="180" cy="145" r="118" class="fn sp" stroke-width="10"/>
+<g class="sp" stroke-width="5"><line x1="180" y1="27" x2="180" y2="263"/><line x1="62" y1="145" x2="298" y2="145"/><line x1="97" y1="62" x2="263" y2="228"/><line x1="263" y1="62" x2="97" y2="228"/></g>
+<g class="t tb tc"><rect x="146" y="2" width="68" height="24" rx="12" class="fa"/><text x="180" y="19" class="tpp">riqueza</text>
+<rect x="296" y="133" width="62" height="24" rx="12" class="fa"/><text x="327" y="150" class="tpp">fama</text>
+<rect x="146" y="262" width="68" height="24" rx="12" class="fa"/><text x="180" y="279" class="tpp">honras</text>
+<rect x="2" y="133" width="62" height="24" rx="12" class="fa"/><text x="33" y="150" class="tpp">cargos</text></g>
+<path d="M300 70 a140 140 0 0 1 30 60" class="fn si" stroke-width="2.5"/><path d="M330 130 l-9-5 2 10z" class="fi"/>
+<text x="318" y="62" class="t ts tc">gira</text>
+<circle cx="180" cy="145" r="62" class="fp"/>
+<text x="180" y="128" class="t tb tc" style="fill:var(--a)">NÃO GIRA</text>
+<text x="180" y="146" class="t tc tw ts">sabedoria</text><text x="180" y="160" class="t tc tw ts">virtude</text><text x="180" y="174" class="t tc tw ts">consciência</text><text x="180" y="187" class="t tc tw ts">tranquila</text>
+</svg><figcaption>Na borda, os bens que vêm e vão. No centro, os bens que ninguém tira de nós.</figcaption></figure>
+<ul class="pts"><li>A <b>Fortuna</b> (a sorte) gira sua roda: leva uns para cima e outros para baixo.</li><li>Riqueza, honras e fama <b>não dependem de nós</b>. Quem põe nelas a felicidade vive com <b>medo de perder</b>.</li><li>A felicidade estável está nos <b>bens interiores</b>: sabedoria, virtude e consciência tranquila. Quem os tem pode perder tudo e continuar inteiro.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Um influenciador que perde todos os seguidores num dia (borda da roda) e um amigo honesto que continua sendo quem é, com ou sem curtidas (centro).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que a roda representa a justiça, o castigo ou o esforço. Ela é a <b>instabilidade da sorte</b>.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Liste três coisas que a "roda" pode tirar de você e três que ela não consegue tirar.</div>
+</div>
+</section>
+<section id="gratidao">
+<div class="kicker">Texto 4 · Como agradecer</div>
+<div class="card">
+<div class="autor"><div class="av">T</div><div><h3>Tomás de Aquino</h3><small>1225 a 1274 · frade e professor universitário italiano · obra: <i>Suma Teológica</i></small></div></div>
+<div class="frase">“O mais importante é a vontade sincera de fazer o bem a quem nos fez bem.”</div>
+<figure><svg viewBox="0 0 360 220">
+<rect x="10" y="150" width="110" height="60" class="fs"/><rect x="125" y="100" width="110" height="110" class="fa"/><rect x="240" y="50" width="110" height="160" class="fp"/>
+<text x="65" y="172" class="t tb tc tpp">1. RECONHECER</text><text x="65" y="192" class="t ts tc">perceber o bem</text>
+<text x="180" y="122" class="t tb tc tpp">2. AGRADECER</text><text x="180" y="142" class="t ts tc">dizer com palavras</text><text x="180" y="156" class="t ts tc">e gestos</text>
+<text x="295" y="72" class="t tb tc tw">3. RETRIBUIR</text><text x="295" y="92" class="t ts tc tw">devolver o bem</text><text x="295" y="106" class="t ts tc tw">na hora certa</text>
+<path d="M50 140 q15-25 30 0 q-15 25-30 0z" class="fn sp" stroke-width="2.5"/><circle cx="65" cy="140" r="5" class="fp"/>
+<path d="M160 50 h40 a8 8 0 0 1 8 8 v14 a8 8 0 0 1-8 8 h-24 l-10 9 v-9 h-6 a8 8 0 0 1-8-8 v-14 a8 8 0 0 1 8-8z" class="fw sp" stroke-width="2"/><text x="180" y="70" class="t ts tb tc tpp">obrigado!</text>
+<path d="M295 20 c-10-14-30-4-18 10 l18 16 18-16 c12-14-8-24-18-10z" fill="#e84a5f"/>
+</svg><figcaption>Três degraus, sempre nesta ordem.</figcaption></figure>
+<ul class="pts"><li>A gratidão é uma <b>virtude</b> e tem <b>três etapas</b>: reconhecer, agradecer, retribuir.</li><li>Retribuir <b>não é pagar uma dívida do mesmo tamanho</b> do favor.</li><li>O essencial é a <b>vontade sincera</b> de fazer o bem a quem nos fez bem.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Notar que a merendeira guardou seu prato (reconhecer), dizer obrigado a ela (agradecer) e ajudar a recolher as bandejas outro dia (retribuir).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que é preciso devolver exatamente o mesmo valor, nem que devemos evitar pedir ajuda para não ficar "devendo".</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que reconhecer vem antes de agradecer? Dá para agradecer algo que você nem percebeu?</div>
+</div>
+</section>
+<section id="fe">
+<div class="kicker">Texto 5 · Fé e razão podem andar juntas</div>
+<div class="card">
+<div class="autor"><div class="av">T</div><div><h3>Tomás de Aquino</h3><small>ideia central da Escolástica</small></div></div>
+<div class="frase">“A fé e a razão não podem se contradizer, porque a verdade é uma só.”</div>
+<figure><svg viewBox="0 0 360 240">
+<path d="M120 70 l60-55 60 55z" class="fp"/><path d="M162 32 l18-17 18 17 -10 6 -8-6 -8 6z" class="fw"/>
+<text x="180" y="62" class="t tb tc" style="fill:var(--a)">VERDADE</text><text x="180" y="88" class="t ts tc tb tpp">é uma só</text>
+<path d="M40 230 C60 160 140 140 170 95" class="fn" stroke="#2f6fd6" stroke-width="14" stroke-linecap="round"/>
+<path d="M320 230 C300 160 220 140 190 95" class="fn sa" stroke-width="14" stroke-linecap="round"/>
+<text x="74" y="196" class="t tb" fill="#2f6fd6">RAZÃO</text><text x="74" y="212" class="t ts">observar o mundo</text><text x="74" y="226" class="t ts">e pensar</text>
+<text x="288" y="196" class="t tb" fill="#b8860b" text-anchor="end">FÉ</text><text x="288" y="212" class="t ts" text-anchor="end">verdades que a</text><text x="288" y="226" class="t ts" text-anchor="end">razão não alcança</text>
+</svg><figcaption>Dois caminhos, um mesmo destino.</figcaption></figure>
+<ul class="pts"><li>Alguns pensam que é preciso <b>escolher</b>: ou razão, ou fé. Tomás <b>discordava</b>.</li><li>Há verdades que a <b>razão alcança sozinha</b> e outras que são ensinadas pela <b>fé</b>.</li><li>As duas <b>não podem se contradizer</b>: quem estuda com humildade e quem acredita com inteligência buscam a mesma verdade.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Uma estudante que gosta de biologia e também frequenta a igreja não precisa abandonar uma coisa para ter a outra, segundo Tomás.</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que é preciso abandonar a razão para ter fé, nem abandonar a fé para estudar ciências.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Para Tomás, usar bem a razão é uma forma de respeito. Respeito a quê? Por quê?</div>
+</div>
+</section>
+<section id="generosidade">
+<div class="kicker">Texto 6 · Os degraus da generosidade</div>
+<div class="card">
+<div class="autor"><div class="av">M</div><div><h3>Maimônides</h3><small>1138 a 1204 · médico e filósofo judeu nascido em Córdoba (Espanha) e radicado no Egito</small></div></div>
+<div class="frase">“O grau mais alto de todos é ajudar o outro a conquistar a própria independência.”</div>
+<figure><svg viewBox="0 0 360 250">
+<g class="fs"><rect x="8" y="215" width="42" height="25"/><rect x="51" y="195" width="42" height="45"/><rect x="94" y="175" width="42" height="65"/><rect x="137" y="155" width="42" height="85"/><rect x="180" y="135" width="42" height="105"/><rect x="223" y="115" width="42" height="125"/><rect x="266" y="95" width="42" height="145"/></g>
+<rect x="309" y="60" width="44" height="180" class="fp"/>
+<g class="t tb tc tpp"><text x="29" y="232">1</text><text x="72" y="212">2</text><text x="115" y="192">3</text><text x="158" y="172">4</text><text x="201" y="152">5</text><text x="244" y="132">6</text><text x="287" y="112">7</text></g>
+<text x="331" y="84" class="t tb tc" style="fill:var(--a)" font-size="18">8</text>
+<path d="M331 30 l7 12 13 2-9 9 2 13-13-6-13 6 2-13-9-9 13-2z" class="fa"/>
+<g class="t ts"><text x="8" y="22" class="tb tpp">Do mais baixo ao mais alto:</text>
+<text x="8" y="40">1 dá de má vontade</text>
+<text x="8" y="55">2·3 dá com alegria, mas só depois de pedido</text>
+<text x="8" y="70">4 dá antes mesmo de ser pedido</text>
+<text x="8" y="85">5·6·7 ajuda sem humilhar (às vezes anônima)</text>
+<text x="8" y="100" class="tb tpp">8 ajuda a pessoa a ficar independente</text></g>
+</svg><figcaption>Quanto mais alto o degrau, mais a ajuda respeita a dignidade de quem recebe.</figcaption></figure>
+<ul class="pts"><li>Existem <b>oito graus</b> de generosidade.</li><li>Subindo a escada: dar de má vontade → dar com alegria após o pedido → dar antes do pedido → ajudar <b>sem humilhar</b>, às vezes sem que um conheça o outro.</li><li>O <b>grau mais alto</b>: oferecer trabalho, parceria ou empréstimo para que a pessoa <b>não precise mais pedir ajuda</b>.</li></ul>
+<div class="box ex"><b class="lb">No dia a dia</b>Em vez de só dar o peixe, ensinar a pescar (ou emprestar a vara e dividir a venda até a pessoa ter a própria).</div>
+<div class="box warn"><b class="lb">Cuidado: o autor NÃO diz</b>que o melhor é doar muito dinheiro de uma vez, nem dar ajuda em público para servir de exemplo.</div>
+<div class="box ask"><b class="lb">Pense nisso</b>Por que ajudar alguém a ficar independente é mais generoso do que dar uma grande quantia?</div>
+</div>
+</section>
+<section id="linha"><div class="kicker">Contexto</div><h2>Linha do tempo</h2>
+<p>Agostinho e Boécio são da <b>Patrística</b> (início da Idade Média). Maimônides e Tomás são da <b>Escolástica</b>, época das primeiras universidades.</p><div class="tl"><div><b>354 a 430</b> · Santo Agostinho<small>Confissões · tempo e amor</small></div><div><b>c. 480 a 524</b> · Boécio<small>A Consolação da Filosofia · roda da Fortuna</small></div><div><b>1138 a 1204</b> · Maimônides<small>oito graus da generosidade</small></div><div><b>1225 a 1274</b> · Tomás de Aquino<small>Suma Teológica · gratidão, fé e razão</small></div></div></section>
+<section id="cartoes"><div class="kicker">Prática de recuperação</div><h2>Cartões de memória</h2>
+<p>Leia a pergunta, <b>responda de cabeça</b> (ou em voz alta) e só então toque para conferir. Errou? Volte nele amanhã.</p>
+<details class="fc"><summary>Para Agostinho, onde existem o passado e o futuro?</summary><div class="ans">Em nós, na alma: o passado como <b>memória</b> e o futuro como <b>expectativa</b>.</div></details><details class="fc"><summary>Qual palavra Agostinho liga ao presente?</summary><div class="ans"><b>Atenção</b>: o momento em que estou aqui, prestando atenção.</div></details><details class="fc"><summary>Do que depende o valor moral de uma ação, em "Ama e faz o que quiseres"?</summary><div class="ans">Do <b>amor</b> que a origina (a raiz), não só de como ela parece por fora.</div></details><details class="fc"><summary>O que a roda da Fortuna simboliza?</summary><div class="ans">A <b>instabilidade da sorte</b>, que leva uns para cima e outros para baixo sem depender de nós.</div></details><details class="fc"><summary>Quais bens a roda da Fortuna não leva?</summary><div class="ans"><b>Sabedoria, virtude</b> e a paz de uma <b>consciência tranquila</b>.</div></details><details class="fc"><summary>Quais são as três etapas da gratidão para Tomás, em ordem?</summary><div class="ans"><b>Reconhecer → agradecer → retribuir.</b></div></details><details class="fc"><summary>O que é o mais importante na gratidão?</summary><div class="ans">A <b>vontade sincera</b> de fazer o bem a quem nos fez bem (não pagar uma dívida igual).</div></details><details class="fc"><summary>Fé e razão podem se contradizer, para Tomás?</summary><div class="ans"><b>Não</b>, porque a verdade é uma só. As duas caminham na mesma direção.</div></details><details class="fc"><summary>Qual o grau mais alto da generosidade para Maimônides?</summary><div class="ans">Ajudar o outro a conquistar a <b>independência</b> (trabalho, parceria, empréstimo).</div></details><details class="fc"><summary>O que é a Patrística? E a Escolástica?</summary><div class="ans">Patrística: primeira filosofia cristã (Agostinho). Escolástica: filosofia das escolas e universidades medievais (Tomás).</div></details></section>
+
+<section id="prova">
+<div class="kicker">Na hora da prova</div>
+<h2>Método dos 4 passos</h2>
+<p>Na prova, <b>cada texto traz a resposta</b>. Quem estudou entende mais rápido, mas quem lê bem acerta. Use este roteiro em cada questão:</p>
+<ol class="steps">
+<li><b>Leia o comando primeiro.</b> Antes do texto, veja o que a questão pede: "ideia central", "segundo o texto", "na ordem". Assim você lê o texto já sabendo o que procurar.</li>
+<li><b>Ache a frase-prova.</b> Volte ao texto e sublinhe a frase que responde. Se não encontra uma frase que sustente a alternativa, desconfie dela.</li>
+<li><b>Elimine as extremas.</b> Alternativas com <b>sempre, nunca, só, exclusivamente, qualquer, todo</b> costumam exagerar o que o autor disse. Corte também as que <b>invertem</b> a ideia.</li>
+<li><b>Questões de ordem: numere.</b> Quando pedir "nessa ordem", escreva 1, 2, 3 em cima de cada ação da situação e só depois olhe as alternativas.</li>
+</ol>
+<div class="box warn"><b class="lb">Pegadinha clássica</b>Uma alternativa pode usar palavras do texto e mesmo assim dizer o contrário dele. Leia a alternativa inteira, até o fim.</div>
+</section>
+
+<section id="treino"><div class="kicker">Simulado</div><h2>Treino no estilo da prova</h2>
+<p>Questões novas, no mesmo formato da prova. Toque em uma alternativa para ver se acertou.</p>
+<div class="q"><div class="qn">TREINO 01</div><p>Segundo Agostinho, quando uma pessoa está completamente concentrada no que acontece agora, ela vive o tempo como:</p><label class="opt no"><input type="radio" name="q1"><span>A) memória.</span></label><label class="opt no"><input type="radio" name="q1"><span>B) expectativa.</span></label><label class="opt ok"><input type="radio" name="q1"><span>C) atenção.</span></label><label class="opt no"><input type="radio" name="q1"><span>D) ilusão.</span></label><label class="opt no"><input type="radio" name="q1"><span>E) calendário.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Agostinho, o presente existe como <b>atenção</b>. Memória é o passado; expectativa, o futuro.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>C</b>. Para Agostinho, o presente existe como <b>atenção</b>. Memória é o passado; expectativa, o futuro.</details></div><div class="q"><div class="qn">TREINO 02</div><p>Lucas lembra o primeiro dia de aula, ouve com atenção o colega que fala agora e imagina como será a formatura. Para Agostinho, essas ações são, nessa ordem:</p><label class="opt ok"><input type="radio" name="q2"><span>A) memória, atenção e expectativa.</span></label><label class="opt no"><input type="radio" name="q2"><span>B) atenção, memória e expectativa.</span></label><label class="opt no"><input type="radio" name="q2"><span>C) expectativa, atenção e memória.</span></label><label class="opt no"><input type="radio" name="q2"><span>D) memória, expectativa e atenção.</span></label><label class="opt no"><input type="radio" name="q2"><span>E) atenção, expectativa e memória.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Numere: lembrar (1 = memória), ouvir agora (2 = atenção), imaginar o futuro (3 = expectativa).</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. Numere: lembrar (1 = memória), ouvir agora (2 = atenção), imaginar o futuro (3 = expectativa).</details></div><div class="q"><div class="qn">TREINO 03</div><p>Uma professora deixa um aluno sem recreio por ter mentido, porque quer que ele aprenda a ser honesto. Segundo "Ama e faz o que quiseres", essa atitude:</p><label class="opt no"><input type="radio" name="q3"><span>A) é sempre cruel, porque toda punição é maldade.</span></label><label class="opt ok"><input type="radio" name="q3"><span>B) pode ser boa, se nascer do cuidado com o aluno.</span></label><label class="opt no"><input type="radio" name="q3"><span>C) não tem valor moral, pois só importa o resultado.</span></label><label class="opt no"><input type="radio" name="q3"><span>D) seria boa apenas se feita em silêncio.</span></label><label class="opt no"><input type="radio" name="q3"><span>E) é errada, pois quem ama nunca corrige.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Agostinho, a mesma ação pode ser crueldade ou cuidado. O que decide é a <b>raiz</b>: se nasce do amor, pode ser boa.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. Para Agostinho, a mesma ação pode ser crueldade ou cuidado. O que decide é a <b>raiz</b>: se nasce do amor, pode ser boa.</details></div><div class="q"><div class="qn">TREINO 04</div><p>Um jogador famoso perde o contrato, o dinheiro e os fãs, mas diz: "Continuo sendo uma pessoa honesta e em paz comigo". Para Boécio, ele:</p><label class="opt no"><input type="radio" name="q4"><span>A) foi castigado pela Fortuna por ter errado.</span></label><label class="opt no"><input type="radio" name="q4"><span>B) deveria lutar para recuperar a fama a qualquer custo.</span></label><label class="opt no"><input type="radio" name="q4"><span>C) está infeliz, pois perdeu tudo o que importa.</span></label><label class="opt ok"><input type="radio" name="q4"><span>D) guardou os bens que a roda da Fortuna não leva.</span></label><label class="opt no"><input type="radio" name="q4"><span>E) prova que a sorte é sempre justa com todos.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Riqueza e fama ficam na borda da roda. Honestidade (virtude) e paz de consciência ficam no centro: ninguém tira.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. Riqueza e fama ficam na borda da roda. Honestidade (virtude) e paz de consciência ficam no centro: ninguém tira.</details></div><div class="q"><div class="qn">TREINO 05</div><p>Para Tomás de Aquino, uma pessoa que recebeu ajuda e quer ser grata deve, antes de tudo:</p><label class="opt no"><input type="radio" name="q5"><span>A) retribuir com um presente do mesmo valor.</span></label><label class="opt no"><input type="radio" name="q5"><span>B) agradecer em público para todos saberem.</span></label><label class="opt no"><input type="radio" name="q5"><span>C) esperar o outro precisar de ajuda.</span></label><label class="opt no"><input type="radio" name="q5"><span>D) evitar pedir ajuda de novo.</span></label><label class="opt ok"><input type="radio" name="q5"><span>E) reconhecer o bem que recebeu.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>A primeira etapa é <b>reconhecer</b>: perceber que alguém nos ajudou. Só depois vêm agradecer e retribuir.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. A primeira etapa é <b>reconhecer</b>: perceber que alguém nos ajudou. Só depois vêm agradecer e retribuir.</details></div><div class="q"><div class="qn">TREINO 06</div><p>Ana diz: "Não vou estudar filosofia, porque pensar demais atrapalha minha fé". Com base em Tomás de Aquino, é correto dizer que:</p><label class="opt no"><input type="radio" name="q6"><span>A) Ana está certa: razão e fé são caminhos opostos.</span></label><label class="opt ok"><input type="radio" name="q6"><span>B) usar bem a razão não atrapalha a fé, pois a verdade é uma só.</span></label><label class="opt no"><input type="radio" name="q6"><span>C) a fé deve ser abandonada para quem estuda.</span></label><label class="opt no"><input type="radio" name="q6"><span>D) só a razão alcança a verdade, nunca a fé.</span></label><label class="opt no"><input type="radio" name="q6"><span>E) quem tem fé não deve fazer perguntas difíceis.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para Tomás, fé e razão não se contradizem; as duas caminham para a mesma verdade.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. Para Tomás, fé e razão não se contradizem; as duas caminham para a mesma verdade.</details></div><div class="q"><div class="qn">TREINO 07</div><p>Uma comunidade cria uma horta coletiva e ensina famílias desempregadas a plantar e vender, até que possam ter renda própria. Para Maimônides, isso é:</p><label class="opt ok"><input type="radio" name="q7"><span>A) o grau mais alto da generosidade.</span></label><label class="opt no"><input type="radio" name="q7"><span>B) o grau mais baixo da generosidade.</span></label><label class="opt no"><input type="radio" name="q7"><span>C) uma ajuda humilhante, pois todos veem.</span></label><label class="opt no"><input type="radio" name="q7"><span>D) uma ajuda sem valor, pois não envolve dinheiro.</span></label><label class="opt no"><input type="radio" name="q7"><span>E) um tipo de dívida que deve ser cobrada.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>O grau mais alto é ajudar a pessoa a conquistar <b>independência</b>, para que não precise mais pedir ajuda.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>A</b>. O grau mais alto é ajudar a pessoa a conquistar <b>independência</b>, para que não precise mais pedir ajuda.</details></div><div class="q"><div class="qn">TREINO 08</div><p>Na "Consolação da Filosofia", quem aparece para consolar Boécio na prisão é:</p><label class="opt no"><input type="radio" name="q8"><span>A) a Fortuna, que promete devolver sua riqueza.</span></label><label class="opt no"><input type="radio" name="q8"><span>B) um rei, que o perdoa.</span></label><label class="opt no"><input type="radio" name="q8"><span>C) Santo Agostinho, seu professor.</span></label><label class="opt ok"><input type="radio" name="q8"><span>D) a própria Filosofia, representada por uma mulher sábia.</span></label><label class="opt no"><input type="radio" name="q8"><span>E) um anjo, que o liberta da cela.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>No livro, a <b>Filosofia</b> aparece como uma mulher sábia e mostra a Boécio onde está a felicidade estável.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>D</b>. No livro, a <b>Filosofia</b> aparece como uma mulher sábia e mostra a Boécio onde está a felicidade estável.</details></div><div class="q"><div class="qn">TREINO 09</div><p>O que as ideias de Agostinho (amor) e Tomás (gratidão) têm em comum?</p><label class="opt no"><input type="radio" name="q9"><span>A) Ambas dizem que só importam os resultados externos.</span></label><label class="opt ok"><input type="radio" name="q9"><span>B) Ambas valorizam o que vem de dentro: o amor e a vontade sincera.</span></label><label class="opt no"><input type="radio" name="q9"><span>C) Ambas rejeitam qualquer tipo de correção.</span></label><label class="opt no"><input type="radio" name="q9"><span>D) Ambas afirmam que a sorte decide tudo.</span></label><label class="opt no"><input type="radio" name="q9"><span>E) Ambas defendem pagar favores com o mesmo valor.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>Para os dois, o valor moral está no <b>interior</b>: a raiz do amor (Agostinho) e a vontade sincera (Tomás).</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>B</b>. Para os dois, o valor moral está no <b>interior</b>: a raiz do amor (Agostinho) e a vontade sincera (Tomás).</details></div><div class="q"><div class="qn">TREINO 10</div><p>A frase "Quem coloca a felicidade na riqueza vive com medo de perdê-la" pertence ao pensamento de:</p><label class="opt no"><input type="radio" name="q10"><span>A) Maimônides.</span></label><label class="opt no"><input type="radio" name="q10"><span>B) Tomás de Aquino.</span></label><label class="opt no"><input type="radio" name="q10"><span>C) Agostinho, sobre o tempo.</span></label><label class="opt no"><input type="radio" name="q10"><span>D) Agostinho, sobre o amor.</span></label><label class="opt ok"><input type="radio" name="q10"><span>E) Boécio.</span></label>
+<div class="fb box tip"><b class="lb">Por quê?</b>É a lição da <b>roda da Fortuna</b>, de Boécio: os bens exteriores vêm e vão.</div>
+<details class="alt"><summary>Não apareceu a explicação? Toque aqui</summary>Resposta: <b>E</b>. É a lição da <b>roda da Fortuna</b>, de Boécio: os bens exteriores vêm e vão.</details></div></section>
+<section id="checklist"><div class="kicker">Autoavaliação</div><h2>Eu já sei...</h2>
+<div class="card check"><label><input type="checkbox"><span>Explicar memória, atenção e expectativa (Agostinho).</span></label><label><input type="checkbox"><span>Dizer por que uma mesma ação pode ser cuidado ou crueldade.</span></label><label><input type="checkbox"><span>Desenhar a roda da Fortuna e dizer o que fica no centro.</span></label><label><input type="checkbox"><span>Falar as três etapas da gratidão, em ordem.</span></label><label><input type="checkbox"><span>Explicar por que, para Tomás, fé e razão não brigam.</span></label><label><input type="checkbox"><span>Dizer qual é o grau mais alto da generosidade.</span></label></div>
+<p style="font-size:15px;color:var(--mut)">Ficou alguma sem marcar? Volte na seção daquele autor.</p></section>
+<section id="resumo"><div class="res"><div class="kicker" style="color:var(--a)">Leia na véspera</div><h2>Resumo de 1 tela</h2><ul><li><b>Agostinho (tempo):</b> passado = memória, presente = atenção, futuro = expectativa. Tudo na alma.</li><li><b>Agostinho (amor):</b> o valor da ação está na raiz. Mesma ação pode ser cuidado ou crueldade.</li><li><b>Boécio:</b> a roda da Fortuna (sorte) gira. Riqueza e fama vão e vêm. Sabedoria, virtude e consciência tranquila ficam.</li><li><b>Tomás (gratidão):</b> reconhecer → agradecer → retribuir. O essencial é a vontade sincera.</li><li><b>Tomás (fé e razão):</b> não é preciso escolher. A verdade é uma só.</li><li><b>Maimônides:</b> 8 degraus. O mais alto: ajudar o outro a ficar independente.</li><li><b>Na prova:</b> comando primeiro, frase-prova no texto, cortar "sempre/nunca/só", numerar as questões de ordem.</li></ul></div></section>
+<footer>Bons estudos e boa prova! 📚<br>Material de apoio · 1º Ano · Filosofia</footer>
+</div></body></html>
