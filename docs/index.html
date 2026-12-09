@@ -88,7 +88,7 @@ function mostrar(a){
   for(const it of a.itens){
     const [u1,u2,u3]=it.un;
     h+=`<div class="item"><div class="disc">${esc(it.disc)} <span class="mut">· turma ${esc(it.turma)}</span></div><div class="notas">${caixa('1ª un.',u1)}${caixa('2ª un.',u2)}${caixa('3ª un.',u3)}</div>`;
-    if(typeof u3==='number')h+=u3<5?`<div class="aviso">Abaixo de 5 na 3ª unidade. Use o material de estudo abaixo e prepare a Prova Final.</div>`:`<div class="ok">Dentro da média na 3ª unidade.</div>`;
+    if(typeof u3==='number')h+=u3<5?`<div class="aviso">Abaixo de 5 na 3ª unidade. Use o material de estudo abaixo e prepare a Prova de Recuperação da 3ª Unidade (recuperação paralela). Caso não passe, prepare-se para a Final.</div>`:`<div class="ok">Dentro da média na 3ª unidade.</div>`;
     else if(u3==null)h+=`<div class="mut">3ª unidade ainda sem nota lançada.</div>`;
     h+='</div>';
   }
