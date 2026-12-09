@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educação Digital e Midiática: material de estudos para a recuperação e a prova final</title>
+<meta name="description" content="Resumo das aulas, quadros comparativos, glossário e simulado de Educação Digital e Midiática (1ª série) para a recuperação paralela e a prova final.">
+<style>
+:root{
+  --bg:#f6f7f4; --card:#ffffff; --ink:#1d2528; --mut:#56646a; --line:#dfe4e0;
+  --brand:#0b6e6e; --brand-2:#0a4f55; --accent:#e8a21a; --ok:#16794a; --okbg:#e3f4ea;
+  --bad:#b3261e; --badbg:#fbe6e4; --warn:#7a5200; --warnbg:#fff3d6; --info:#0a4f55; --infobg:#e2f1f2;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101617; --card:#182123; --ink:#e8eeee; --mut:#a2b2b5; --line:#2a373a;
+    --brand:#4fc0bd; --brand-2:#8adbd8; --accent:#f1b53f; --ok:#6fd9a3; --okbg:#133324;
+    --bad:#ff9a92; --badbg:#3a1a18; --warn:#f6cf7a; --warnbg:#3a2d10; --info:#9fe0de; --infobg:#12302f;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}
+header.topo{background:linear-gradient(135deg,#0a4f55,#0b6e6e);color:#fff;padding:28px 18px 26px}
+header.topo .in,main,nav.menu .in{max-width:860px;margin:0 auto}
+header.topo p.sup{margin:0 0 6px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header.topo h1{margin:0 0 8px;font-size:1.8rem;line-height:1.2}
+header.topo p{margin:0;opacity:.95}
+nav.menu{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav.menu .in{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:thin}
+nav.menu a{flex:none;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.9rem;white-space:nowrap}
+nav.menu a:hover,nav.menu a:focus-visible{border-color:var(--brand);color:var(--brand)}
+nav.menu a.feita{border-color:var(--ok)}
+main{padding:20px 16px 70px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;margin:0 0 20px}
+section h2{margin:0 0 10px;font-size:1.45rem;line-height:1.25;display:flex;gap:12px;align-items:center}
+section h2 .num{flex:none;background:var(--brand);color:#fff;border-radius:10px;padding:2px 10px;font-size:1rem}
+@media (prefers-color-scheme:dark){section h2 .num{color:#06201f}}
+section h3{margin:22px 0 6px;font-size:1.08rem;color:var(--brand-2)}
+p{margin:.5em 0}
+ul,ol{padding-left:1.25em;margin:.4em 0}
+li{margin:.3em 0}
+.resumo{background:var(--infobg);color:var(--info);border-radius:10px;padding:12px 14px;margin:8px 0 4px;font-weight:600}
+.cuidado{background:var(--warnbg);color:var(--warn);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;margin:14px 0}
+.cuidado b:first-child{display:block;margin-bottom:2px}
+.frase{border-left:4px solid var(--brand);padding:2px 12px;margin:12px 0;font-style:italic;color:var(--mut)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:12px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.card h4{margin:0 0 4px;font-size:1rem;color:var(--brand-2)}
+.card p{margin:0;font-size:.95rem}
+.rota{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.rota:hover,.rota:focus-visible{border-color:var(--brand)}
+.rota b{display:block;color:var(--brand-2);font-size:1.05rem}
+.rota span{font-size:.92rem;color:var(--mut)}
+.tabela{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:520px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--infobg);color:var(--info)}
+.progresso{margin:12px 0 0}
+.barra{height:12px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:#6fd9a3;transition:width .3s}
+.feito{display:flex;gap:10px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-weight:600;cursor:pointer}
+.feito input{width:22px;height:22px;accent-color:var(--ok)}
+.quiz h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.q .texto{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.97rem}
+.q .enun{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.45}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--brand)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.opt:disabled{cursor:default}
+.opt.certa{border-color:var(--ok);background:var(--okbg)}
+.opt.certa .l{background:var(--ok);color:#fff}
+.opt.errada{border-color:var(--bad);background:var(--badbg)}
+.opt.errada .l{background:var(--bad);color:#fff}
+.fb{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:.95rem}
+.fb.acertou{background:var(--okbg);color:var(--ok)}
+.fb.errou{background:var(--badbg);color:var(--bad)}
+.fb b{display:block}
+.fb span{color:var(--ink)}
+button.acao{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+button.acao.sec{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+@media (prefers-color-scheme:dark){button.acao:not(.sec){color:#06201f}}
+button.acao:hover,button.acao:focus-visible{filter:brightness(1.1)}
+.pequeno{font-size:.82rem;padding:5px 11px}
+.placar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.resultado{border:2px solid var(--brand);border-radius:12px;padding:14px;margin:14px 0}
+.resultado h3{margin:0 0 6px}
+.rev a{display:inline-block;margin:2px 8px 2px 0}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mut);font-size:.88rem}
+@media print{
+  nav.menu,.quiz,.feito,.progresso,button{display:none!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  section{break-inside:avoid;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="in">
+    <p class="sup">1ª série · 1INT · 2026</p>
+    <h1>Educação Digital e Midiática<br>Material de estudos</h1>
+    <p>Para a <b>recuperação paralela</b> e para a <b>prova final</b>. Resumos curtos, quadros para não confundir os conceitos e questões para treinar.</p>
+    <div class="progresso" aria-live="polite">
+      <div class="barra" role="progressbar" aria-label="Partes estudadas" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="barra"><i id="barraI"></i></div>
+      <p id="barraT" style="font-size:.9rem;margin-top:6px">Você marcou 0 de 10 partes como estudadas.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Seções">
+  <div class="in">
+    <a href="#comecar">Como estudar</a>
+    <a href="#a111" data-nav="111">111</a>
+    <a href="#a112" data-nav="112">112</a>
+    <a href="#a113" data-nav="113">113</a>
+    <a href="#a114" data-nav="114">114</a>
+    <a href="#a115" data-nav="115">115</a>
+    <a href="#a116" data-nav="116">116</a>
+    <a href="#a117" data-nav="117">117</a>
+    <a href="#a118" data-nav="118">118</a>
+    <a href="#a119" data-nav="119">119</a>
+    <a href="#festival" data-nav="festival">Festival</a>
+    <a href="#pares">Não confunda</a>
+    <a href="#leis">Leis</a>
+    <a href="#glossario">Glossário</a>
+    <a href="#simulado">Simulado</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="comecar">
+  <h2>Como usar este material</h2>
+  <p>A prova é feita de <b>textos curtos com situações</b> e questões de <b>5 alternativas, com uma única correta</b>. Você marca na folha de respostas de bolinhas. Não é preciso decorar frases: é preciso <b>reconhecer o conceito dentro da situação</b>.</p>
+  <div class="cards">
+    <a class="rota" href="#festival"><b>Recuperação paralela (3ª unidade)</b><span>Estude o <u>Festival de Curtas</u> e faça o simulado “Festival”.</span></a>
+    <a class="rota" href="#a111"><b>Prova final (o ano todo)</b><span>Estude as aulas <u>111 a 119</u>, o Festival, os quadros “Não confunda” e faça o simulado “Prova final”.</span></a>
+  </div>
+
+  <h3>Um plano simples</h3>
+  <ol>
+    <li><b>Leia a aula</b> (cada uma cabe em poucos minutos) e marque “Já estudei”.</li>
+    <li><b>Faça as questões da própria aula</b>. Errou? Leia a explicação: ela diz por que a certa é certa.</li>
+    <li><b>Estude os quadros “Não confunda”</b>: boa parte dos erros vem de trocar conceitos parecidos.</li>
+    <li><b>Faça o simulado</b> uma ou duas vezes, de preferência em dias diferentes.</li>
+  </ol>
+
+  <h3>Como pensar na hora da prova</h3>
+  <ul>
+    <li><b>Leia o texto inteiro</b> antes das questões. A resposta costuma estar na situação.</li>
+    <li><b>Pergunte: que conceito do curso descreve isto?</b> Depois procure a alternativa que usa esse conceito.</li>
+    <li><b>As erradas não são “absurdas”</b>: muitas usam um conceito verdadeiro do curso, mas em uma situação que não é a dele. Confira se a explicação combina com o que aconteceu no texto.</li>
+    <li><b>Desconfie de palavras absolutas</b> como “apenas”, “sempre”, “nunca”, “obrigatório”, “proíbe qualquer”. Em geral aparecem em alternativas erradas.</li>
+    <li><b>Folha de bolinhas:</b> marque uma só bolinha por questão e confira se o número da questão é o mesmo da folha.</li>
+  </ul>
+  <p class="frase">As situações da prova são inventadas, mas usam o que estudamos. Os personagens Larissa e Marcelo, do manual <i>Educação Digital: Por Dentro da Matrix</i>, aparecem nas aulas.</p>
+</section>
+
+<!-- ============ 111 ============ -->
+<section id="a111">
+  <h2><span class="num">111</span> TDIC e mundo do trabalho</h2>
+  <p class="resumo">Em uma frase: as tecnologias digitais mudaram o trabalho, e o desafio é deixar de ser usuário passivo para ser protagonista crítico e autor.</p>
+  <h3>O que você precisa saber</h3>
+  <ul>
+    <li><b>TDIC</b> = hardware + software + rede. Elas redefinem práticas sociais, conhecimento e trabalho.</li>
+    <li><b>Ubiquidade</b> = conexão permanente, em qualquer lugar e a qualquer hora.</li>
+    <li><b>Sociedade em rede</b> e <b>inteligência coletiva</b>: as pessoas conectadas constroem conhecimento juntas.</li>
+    <li><b>Empregabilidade</b> = conseguir e manter um emprego.</li>
+    <li><b>Trabalhabilidade</b> = gerar renda de forma autônoma, adaptando-se ao mercado digital.</li>
+    <li><b>Soft skills</b>: comunicação, trabalho em equipe, resolução de problemas e adaptabilidade.</li>
+    <li>O desafio: de <b>usuário passivo</b> a <b>protagonista crítico e autor</b>.</li>
+  </ul>
+  <p class="frase">“A tecnologia te serve ou você serve à tecnologia?” · Paulo Freire: ensinar é criar possibilidades de construção.</p>
+  <div class="cuidado"><b>Cuidado com a troca</b>Empregabilidade tem a ver com emprego (vaga). Trabalhabilidade tem a ver com renda por conta própria. Ubiquidade não é “internet grátis”: é estar conectado em qualquer lugar.</div>
+  <div class="quiz" data-aula="111"></div>
+  <label class="feito"><input type="checkbox" data-feito="111"> Já estudei a aula 111</label>
+</section>
+
+<!-- ============ 112 ============ -->
+<section id="a112">
+  <h2><span class="num">112</span> Pensamento computacional</h2>
+  <p class="resumo">Em uma frase: é uma estratégia para resolver problemas, apoiada em 4 pilares.</p>
+  <h3>Os 4 pilares</h3>
+  <div class="cards">
+    <div class="card"><h4>1. Decomposição</h4><p>Dividir o problema em partes menores. Ex.: Larissa dividindo o projeto de ciências em tarefas.</p></div>
+    <div class="card"><h4>2. Abstração</h4><p>Focar no essencial e ignorar o detalhe irrelevante. Ex.: na vaquinha, o valor e a conta são vitais; a cor da decoração fica para depois.</p></div>
+    <div class="card"><h4>3. Reconhecimento de padrões</h4><p>Ver o que se repete para poder prever.</p></div>
+    <div class="card"><h4>4. Algoritmo</h4><p>Sequência finita e lógica de passos. A ordem importa.</p></div>
+  </div>
+  <h3>Mais pontos importantes</h3>
+  <ul>
+    <li><b>Linguagens:</b> de baixo nível (bits, 0 e 1) → alto nível (Python, SQL) → <b>IA com prompts em linguagem natural</b> = máxima abstração.</li>
+    <li>Algoritmos usam comandos <b>no imperativo</b> (“faça”, “defina”, “compartilhe”).</li>
+    <li><b>Trocar o pneu:</b> esquecer o freio de mão é um erro no algoritmo e compromete tudo.</li>
+  </ul>
+  <div class="cuidado"><b>Cuidado com a troca</b>Dividir = decomposição. Escolher o que importa = abstração. Notar o que se repete = padrões. Passos em ordem = algoritmo. Veja o quadro completo em “Não confunda”.</div>
+  <div class="quiz" data-aula="112"></div>
+  <label class="feito"><input type="checkbox" data-feito="112"> Já estudei a aula 112</label>
+</section>
+
+<!-- ============ 113 ============ -->
+<section id="a113">
+  <h2><span class="num">113</span> Comunicação e proteção de dados</h2>
+  <p class="resumo">Em uma frase: cada contexto pede um jeito de se comunicar, e tudo o que fazemos na rede deixa rastro e envolve dados que são nossos.</p>
+  <h3>O que você precisa saber</h3>
+  <ul>
+    <li><b>Comunicação pessoal</b> (informal) × <b>corporativa</b> (formal, clara e objetiva; e-mail, CRM). Marcelo usou gírias e perdeu credibilidade.</li>
+    <li><b>Netiqueta</b>: boas maneiras na rede.</li>
+    <li><b>Pegada digital</b> = rastro de tudo o que postamos, curtimos e pesquisamos. É usada por empresas (anúncios) e por recrutadores.</li>
+    <li><b>LGPD</b>: o cidadão controla seus dados pessoais (nome, CPF, endereço, hábitos). As organizações pedem <b>consentimento</b> e protegem os dados contra vazamento.</li>
+    <li><b>Proteção:</b> senhas fortes, verificação em duas etapas (2FA), cuidado com links suspeitos (<b>phishing</b>).</li>
+    <li><b>Wi-Fi público:</b> risco de interceptação dos dados.</li>
+  </ul>
+  <p class="frase">“Internet não é terra sem lei.” · “Privacidade não é esconder segredos, é ter controle sobre quem você é na rede.”</p>
+  <div class="cuidado"><b>Cuidado com a troca</b>Pegada digital não some quando você fecha o aplicativo. A LGPD não obriga você a entregar dados: ela dá a você o controle sobre eles.</div>
+  <div class="quiz" data-aula="113"></div>
+  <label class="feito"><input type="checkbox" data-feito="113"> Já estudei a aula 113</label>
+</section>
+
+<!-- ============ 114 ============ -->
+<section id="a114">
+  <h2><span class="num">114</span> Segurança e ética</h2>
+  <p class="resumo">Em uma frase: dados se perdem por erro, ataque ou falha, e a proteção vem de hábitos; a ética diz o que fazemos com o que circula na rede.</p>
+  <h3>Desastre digital e os escudos</h3>
+  <ul>
+    <li><b>Desastre digital</b> = perda, corrupção ou inacessibilidade de dados por erro humano, ataque ou falha de hardware (Marcelo perdeu arquivos, fotos e trabalhos).</li>
+    <li><b>Senha:</b> única, complexa e secreta.</li>
+    <li><b>2FA:</b> um código no celular além da senha.</li>
+    <li><b>Backup:</b> a <b>única garantia</b> de recuperação; em nuvem ou HD externo; feito com frequência.</li>
+    <li><b>Atualizações</b> corrigem falhas de segurança.</li>
+  </ul>
+  <h3>Ética e trabalho</h3>
+  <ul>
+    <li>Não replicar ofensas, nudes, bullying; checar fontes; desconectar para cuidar da saúde mental.</li>
+    <li><b>Princípio do privilégio mínimo:</b> cada pessoa acessa só o necessário para a sua função.</li>
+    <li>Leis citadas: <b>Marco Civil</b> e <b>Lei Anti-Bullying</b>.</li>
+  </ul>
+  <p class="frase">“Privacidade é um direito; segurança é um hábito.”</p>
+  <div class="cuidado"><b>Cuidado com a troca</b>Senha e 2FA protegem o <i>acesso</i>. Só o backup permite <i>recuperar</i> o que se perdeu.</div>
+  <div class="quiz" data-aula="114"></div>
+  <label class="feito"><input type="checkbox" data-feito="114"> Já estudei a aula 114</label>
+</section>
+
+<!-- ============ 115 ============ -->
+<section id="a115">
+  <h2><span class="num">115</span> Inteligência Artificial</h2>
+  <p class="resumo">Em uma frase: a IA não “pensa”; ela acha padrões em muitos dados e prevê a próxima informação, e por isso precisa da nossa curadoria.</p>
+  <h3>O que você precisa saber</h3>
+  <ul>
+    <li><b>Como a IA funciona:</b> processa muitos dados, acha padrões e prevê a próxima informação (LLM, machine learning). Treino = coleta de dados, treino do algoritmo, ajuste de parâmetros.</li>
+    <li>Ela <b>cria conteúdo sem compreender o significado</b>.</li>
+    <li><b>IH (humana):</b> consciência, empatia, flexibilidade, valores. <b>IA:</b> rapidez, volume e lógica dos dados.</li>
+    <li><b>Vieses:</b> dados com preconceito → a IA <b>replica e amplifica</b> (ex.: reconhecimento facial que falha com minorias).</li>
+    <li><b>Deepfakes</b>: conteúdo falso muito convincente.</li>
+    <li><b>Curadoria:</b> usar a IA para ideias, mas <b>revisar e validar</b>; não terceirizar o aprendizado; nunca copiar e colar.</li>
+    <li><b>Debate:</b> quem responde por um dano da IA? O desenvolvedor, a empresa que usa ou a própria IA?</li>
+  </ul>
+  <div class="cuidado"><b>Cuidado com a troca</b>“Rápida” e “muita informação” são pontos fortes da IA. “Entender”, “ter empatia” e “ter valores” são pontos fortes humanos.</div>
+  <div class="quiz" data-aula="115"></div>
+  <label class="feito"><input type="checkbox" data-feito="115"> Já estudei a aula 115</label>
+</section>
+
+<!-- ============ 116 ============ -->
+<section id="a116">
+  <h2><span class="num">116</span> Desinformação e pós-verdade</h2>
+  <p class="resumo">Em uma frase: na pós-verdade, a emoção e a crença pesam mais que os fatos, e cabe a cada um fazer curadoria antes de compartilhar.</p>
+  <h3>O que você precisa saber</h3>
+  <ul>
+    <li><b>Pós-verdade:</b> fatos objetivos influenciam menos que emoção e crença pessoal.</li>
+    <li><b>Viés de confirmação</b> e <b>bolhas</b>: procuramos o que confirma o que já pensamos.</li>
+    <li>A desinformação muitas vezes é <b>manipulação deliberada</b>. Exemplos: fake news, deepfakes, vieses de IA.</li>
+    <li><b>Curadoria:</b> verificar a <b>fonte</b>, a <b>data</b>, se <b>outros veículos confirmam</b>; denunciar; <b>na dúvida, não compartilhar</b>.</li>
+    <li>Compartilhar falsidade pode ter <b>consequência legal</b>.</li>
+    <li>Mentiras emocionantes se espalham mais rápido que verdades chatas.</li>
+  </ul>
+  <div class="cuidado"><b>Cuidado com a troca</b>“Será que é verdade?” escrito no fim da mensagem não resolve nada. A checagem vem antes de compartilhar.</div>
+  <div class="quiz" data-aula="116"></div>
+  <label class="feito"><input type="checkbox" data-feito="116"> Já estudei a aula 116</label>
+</section>
+
+<!-- ============ 117 ============ -->
+<section id="a117">
+  <h2><span class="num">117</span> Persuasão e publicidade digital</h2>
+  <p class="resumo">Em uma frase: o algoritmo age como um vendedor que usa seus dados para decidir o que mostrar, e isso afeta a sua autonomia.</p>
+  <h3>O que você precisa saber</h3>
+  <ul>
+    <li><b>Algoritmo como vendedor:</b> analisa padrões e prevê o que mostrar → <b>bolha de filtro</b> (ver só o que já gosta).</li>
+    <li><b>Combustível = dados</b> (a pegada digital).</li>
+    <li><b>Segmentação e microdirecionamento:</b> anúncios para grupos minúsculos, por interesse, localização e até <b>estado emocional</b>.</li>
+    <li><b>IA generativa</b> cria anúncios personalizados, difíceis de distinguir de conteúdo orgânico.</li>
+    <li><b>Economia da atenção:</b> “se você não paga pelo produto, o produto é você”.</li>
+    <li>Terceirizar as escolhas = <b>perder autonomia</b>. Exercício: <b>precisar × desejar</b>.</li>
+    <li>Dá para ajustar as <b>preferências de anúncios</b> do aplicativo.</li>
+  </ul>
+  <div class="cuidado"><b>Cuidado com a troca</b>Bolha de filtro vem da <i>análise dos seus padrões</i>. Segmentação é o <i>anúncio feito para um grupo pequeno</i>. As duas usam a sua pegada digital.</div>
+  <div class="quiz" data-aula="117"></div>
+  <label class="feito"><input type="checkbox" data-feito="117"> Já estudei a aula 117</label>
+</section>
+
+<!-- ============ 118 ============ -->
+<section id="a118">
+  <h2><span class="num">118</span> Cyberbullying e discurso de ódio</h2>
+  <p class="resumo">Em uma frase: cyberbullying é intimidar, humilhar, ameaçar ou assediar, de forma intencional e repetida, por meios digitais.</p>
+  <h3>O que você precisa saber</h3>
+  <ul>
+    <li><b>Agravantes no digital:</b> rapidez, alcance e exposição permanente.</li>
+    <li><b>Formas:</b> fotos constrangedoras sem permissão, perfis falsos, nudes, deepfakes.</li>
+    <li><b>Quem é responsável:</b> quem cria, quem curte/repassa e a plataforma (este último ponto é debatido).</li>
+    <li>As <b>pegadas dos agressores</b> podem ser rastreadas.</li>
+    <li><b>Empatia:</b> há pessoas reais do outro lado da tela.</li>
+  </ul>
+  <h3>As três leis</h3>
+  <div class="tabela"><table>
+    <tr><th>Lei</th><th>O que diz</th></tr>
+    <tr><td><b>13.185/2015</b></td><td>Programa de Combate à Intimidação Sistemática. <b>Define bullying e cyberbullying.</b></td></tr>
+    <tr><td><b>12.965/2014</b> (Marco Civil)</td><td>Prevê a <b>remoção de conteúdo ofensivo por ordem judicial</b>.</td></tr>
+    <tr><td><b>13.663/2018</b></td><td>As <b>escolas</b> devem promover <b>conscientização e prevenção</b>.</td></tr>
+  </table></div>
+  <div class="cuidado"><b>Cuidado com a troca</b>Uma discordância educada não é cyberbullying. O que caracteriza é a intenção de ferir e a repetição. Curtir e repassar também é participar.</div>
+  <div class="quiz" data-aula="118"></div>
+  <label class="feito"><input type="checkbox" data-feito="118"> Já estudei a aula 118</label>
+</section>
+
+<!-- ============ 119 ============ -->
+<section id="a119">
+  <h2><span class="num">119</span> Cidadania digital</h2>
+  <p class="resumo">Em uma frase: a rede tem um pacto de convivência (um “contrato social”), e passamos de consumidores a agentes de transformação.</p>
+  <h3>Direitos e deveres</h3>
+  <div class="cards">
+    <div class="card"><h4>Direitos</h4><p><b>Privacidade</b> (LGPD: os dados pertencem ao titular; uso só com consentimento). <b>Liberdade de expressão</b> e <b>acesso à informação</b> (Marco Civil, a “Constituição da internet”).</p></div>
+    <div class="card"><h4>Deveres</h4><p><b>Respeitar a autoria</b> (direitos autorais; plágio; usar material aberto ou dar crédito), <b>não replicar ódio</b>, <b>denunciar</b> cyberbullying e <b>verificar fontes</b>.</p></div>
+  </div>
+  <h3>Dilema para pensar</h3>
+  <p>Uma figurinha engraçada de um professor viraliza. De um lado, o <b>direito de imagem</b> do professor; do outro, o <b>dever de não praticar cyberbullying</b>. Direitos e deveres andam juntos: a liberdade de um termina onde começa o direito do outro.</p>
+  <div class="cuidado"><b>Cuidado com a troca</b>Liberdade de expressão não é licença para ofender nem para expor alguém sem permissão.</div>
+  <div class="quiz" data-aula="119"></div>
+  <label class="feito"><input type="checkbox" data-feito="119"> Já estudei a aula 119</label>
+</section>
+
+<!-- ============ FESTIVAL ============ -->
+<section id="festival">
+  <h2><span class="num">3ª un.</span> Festival de Curtas da Consciência Negra</h2>
+  <p class="resumo">Em uma frase: cada trecho de obra vira um conflito dramático na escola ou no bairro de hoje. <b>Transpor ≠ ilustrar</b>.</p>
+
+  <h3>Ideia central e o curta</h3>
+  <ul>
+    <li><b>Transpor</b> = manter o conflito do original e mudar o contexto. <b>Ilustrar</b> = repetir o original, com figurino de época.</li>
+    <li><b>Curta:</b> ficção de 3 a 5 minutos, feito com celulares, edição no CapCut, custo zero.</li>
+    <li><b>20/11:</b> lembra a morte de Zumbi dos Palmares, em 1695; é feriado nacional.</li>
+  </ul>
+
+  <h3>Os 4 passos</h3>
+  <ol>
+    <li><b>Achar o conflito:</b> quem quer o quê? O que impede?</li>
+    <li><b>Mudar o contexto:</b> escola, bairro, grupo de WhatsApp, quadra.</li>
+    <li><b>Escolher um conceito</b> e em que fala ou imagem ele aparece.</li>
+    <li><b>Fechar</b> com uma imagem ou uma pergunta, <b>sem lição de moral pronta</b>.</li>
+  </ol>
+
+  <h3>Os 3 formatos</h3>
+  <div class="cards">
+    <div class="card"><h4>Transposição</h4><p>Mantém o conflito, muda o contexto. É o recomendado.</p></div>
+    <div class="card"><h4>Monólogo</h4><p>Um ator, 1 a 2 minutos, plano único ou voz em off sobre imagens. Bom para poemas, cartas e discursos.</p></div>
+    <div class="card"><h4>Eco</h4><p>Personagens de hoje vivem um dilema e citam a obra em 1 ou 2 momentos.</p></div>
+  </div>
+
+  <h3>Pacto de respeito</h3>
+  <ul>
+    <li><b>Sem blackface</b> nem maquiagem para mudar a cor da pele. A mudança pode ser mostrada com luz, edição ou figurino.</li>
+    <li><b>Sem imitar sotaque</b> nem fazer humor às custas de pessoas negras.</li>
+    <li><b>Violência fora de quadro:</b> só som, sombra ou a reação de quem vê.</li>
+    <li><b>Reescrever termos ofensivos</b> da época.</li>
+    <li><b>Protagonismo voluntário:</b> não escalar ninguém pela cor da pele.</li>
+    <li><b>Autorização de imagem</b> antes de qualquer gravação.</li>
+  </ul>
+
+  <h3>Direitos autorais e créditos</h3>
+  <ul>
+    <li>Obras de autores em <b>domínio público</b> podem ser usadas. Mas <b>traduções e edições comentadas</b> podem ter proteção própria: por isso, <b>reescreva as falas</b>.</li>
+    <li>Autor ainda protegido (ex.: Carolina Maria de Jesus, que morreu em 1977): só <b>inspiração</b>.</li>
+    <li><b>Lei 9.610/1998:</b> a proteção dura <b>70 anos, contados de 1º de janeiro do ano seguinte</b> à morte do autor.</li>
+    <li><b>Créditos no final:</b> obra e autor adaptados, elenco, equipe, agradecimentos.</li>
+  </ul>
+
+  <h3>Etapas do projeto</h3>
+  <p><b>Escolha da obra → oficina de roteiro → roteiro e ficha de adaptação → storyboard e plano de filmagem → filmagem fora da aula (com backup) → edição → festival → reflexão individual.</b></p>
+  <p>O plano de filmagem tem lista de cenas, locações, responsáveis e calendário. As funções são: roteirista, diretor, câmera, editor, produção e atores (com rodízio; é permitido acumular funções).</p>
+
+  <h3>Ficha de adaptação e roteiro</h3>
+  <ul>
+    <li><b>Ficha:</b> obra/autor/trecho; formato; conflito em uma frase; o que <b>MANTÉM</b>; o que <b>MUDA</b>; conceito e onde aparece; locação/figurino; duração; cuidados.</li>
+    <li><b>Modelo de roteiro:</b> <code>CENA 1 | EXT. ou INT. | local | dia/noite</code>; <b>Ação</b> (o que a câmera mostra); <code>PERSONAGEM:</code> fala curta; final com imagem ou pergunta; créditos.</li>
+  </ul>
+
+  <h3>Filmagem e edição com celular</h3>
+  <div class="cards">
+    <div class="card"><h4>Filmar</h4><p>Celular na <b>horizontal</b>. <b>Luz na frente</b> de quem fala (contraluz escurece o rosto). Perto de quem fala, <b>sem vento</b>. <b>Duas tomadas</b> de cada cena. <b>Plano único</b> para iniciantes. <b>Backup</b> em nuvem ou pendrive logo depois.</p></div>
+    <div class="card"><h4>Editar</h4><p><b>Cortar o que não ajuda</b> a história. <b>Trilha baixa</b> sob as falas. <b>3 a 5 minutos.</b> Exportar em <b>MP4</b> e <b>testar</b> o arquivo.</p></div>
+  </div>
+
+  <h3>Como é avaliado (rubrica)</h3>
+  <div class="tabela"><table>
+    <tr><th>Parte</th><th>Peso</th><th>O que olha</th></tr>
+    <tr><td>Roteiro</td><td>35%</td><td>conceito, conflito e estrutura, transposição</td></tr>
+    <tr><td>Curta</td><td>35%</td><td>imagem e enquadramento, som e edição, atuação/prazo/duração, tratamento respeitoso</td></tr>
+    <tr><td>Reflexão individual</td><td>30%</td><td>sua reflexão sobre o processo</td></tr>
+  </table></div>
+  <p>Prêmios simbólicos do Festival <b>não entram na nota</b>.</p>
+
+  <div class="cuidado"><b>Cuidado com a troca</b>Transpor não é “contar a mesma história de roupa antiga” nem “inventar qualquer outra história”. É manter o conflito e trocar o cenário.</div>
+  <div class="quiz" data-aula="festival"></div>
+  <label class="feito"><input type="checkbox" data-feito="festival"> Já estudei o Festival</label>
+</section>
+
+<!-- ============ PARES ============ -->
+<section id="pares">
+  <h2>Não confunda: conceitos parecidos</h2>
+  <p>Muitas questões erradas vêm de trocar um conceito pelo vizinho. Use estes quadros como teste: cubra a coluna da direita e tente explicar.</p>
+
+  <h3>Trabalho</h3>
+  <div class="tabela"><table>
+    <tr><th>Conceito</th><th>Em uma frase</th><th>Pista na situação</th></tr>
+    <tr><td>Empregabilidade</td><td>Conseguir e manter um emprego.</td><td>vaga, empresa, currículo, atualização para continuar contratado</td></tr>
+    <tr><td>Trabalhabilidade</td><td>Gerar renda de forma autônoma e se adaptar ao mercado digital.</td><td>trabalha por conta própria, vários clientes, sem patrão fixo</td></tr>
+    <tr><td>Ubiquidade</td><td>Conexão permanente, em qualquer lugar.</td><td>conectado no ônibus, em casa, na rua</td></tr>
+  </table></div>
+
+  <h3>Pensamento computacional</h3>
+  <div class="tabela"><table>
+    <tr><th>Pilar</th><th>Pergunta que ele responde</th><th>Pista na situação</th></tr>
+    <tr><td>Decomposição</td><td>Como divido isso em partes menores?</td><td>listar tarefas, dividir entre equipes</td></tr>
+    <tr><td>Abstração</td><td>O que é essencial e o que posso ignorar?</td><td>“isso fica para depois”, mapa simplificado</td></tr>
+    <tr><td>Reconhecimento de padrões</td><td>O que se repete? Dá para prever?</td><td>“sempre acontece às segundas”</td></tr>
+    <tr><td>Algoritmo</td><td>Quais passos, em que ordem?</td><td>receita, instruções, passo fora de ordem</td></tr>
+  </table></div>
+
+  <h3>Dados, segurança e informação</h3>
+  <div class="tabela"><table>
+    <tr><th>Conceito</th><th>Em uma frase</th></tr>
+    <tr><td>Pegada digital</td><td>O rastro do que postamos, curtimos e pesquisamos.</td></tr>
+    <tr><td>LGPD</td><td>Os dados pessoais pertencem ao titular; o uso depende de consentimento.</td></tr>
+    <tr><td>2FA</td><td>Código no celular <i>além</i> da senha (protege o acesso).</td></tr>
+    <tr><td>Backup</td><td>Cópia dos arquivos (permite <i>recuperar</i> depois de um desastre).</td></tr>
+    <tr><td>Privilégio mínimo</td><td>Cada pessoa acessa só o necessário para a sua função.</td></tr>
+    <tr><td>Phishing</td><td>Mensagem falsa que tenta fazer você clicar e entregar dados.</td></tr>
+    <tr><td>Pós-verdade</td><td>Emoção e crença pesam mais que os fatos.</td></tr>
+    <tr><td>Viés de confirmação / bolha</td><td>Só vemos o que confirma o que já pensamos.</td></tr>
+    <tr><td>Bolha de filtro</td><td>O algoritmo mostra só o que prevê que você gosta.</td></tr>
+    <tr><td>Segmentação / microdirecionamento</td><td>Anúncio sob medida para grupos pequenos, por interesse, lugar e emoção.</td></tr>
+  </table></div>
+
+  <h3>IH × IA</h3>
+  <div class="tabela"><table>
+    <tr><th>Inteligência humana</th><th>Inteligência artificial</th></tr>
+    <tr><td>consciência, empatia, flexibilidade, valores</td><td>rapidez, volume de dados, lógica dos dados; gera conteúdo sem compreender o sentido</td></tr>
+  </table></div>
+
+  <h3>Festival</h3>
+  <div class="tabela"><table>
+    <tr><th>Transpor</th><th>Ilustrar</th></tr>
+    <tr><td>mantém o <b>conflito</b>, muda o <b>contexto</b> (escola, bairro de hoje)</td><td>repete o original com figurino de época; não cria conflito novo no presente</td></tr>
+    <tr><th>Mantém (ficha)</th><th>Muda (ficha)</th></tr>
+    <tr><td>o conflito central</td><td>lugar, época, pessoas e linguagem</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ LEIS ============ -->
+<section id="leis">
+  <h2>Quadro das leis</h2>
+  <div class="tabela"><table>
+    <tr><th>Lei</th><th>Assunto</th><th>Aulas</th></tr>
+    <tr><td><b>LGPD</b></td><td>Controle do cidadão sobre os dados pessoais; consentimento; proteção contra vazamento.</td><td>113, 119</td></tr>
+    <tr><td><b>Marco Civil da Internet</b> (12.965/2014)</td><td>“Constituição da internet”: direitos e deveres na rede; liberdade de expressão e acesso à informação; remoção de conteúdo ofensivo por ordem judicial.</td><td>114, 118, 119</td></tr>
+    <tr><td><b>13.185/2015</b> (Lei Anti-Bullying)</td><td>Programa de Combate à Intimidação Sistemática; define bullying e cyberbullying.</td><td>114, 118</td></tr>
+    <tr><td><b>13.663/2018</b></td><td>As escolas devem promover conscientização e prevenção.</td><td>118</td></tr>
+    <tr><td><b>9.610/1998</b></td><td>Direitos autorais: proteção por 70 anos contados de 1º de janeiro do ano seguinte à morte do autor.</td><td>119, Festival</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ GLOSSÁRIO ============ -->
+<section id="glossario">
+  <h2>Glossário rápido</h2>
+  <div class="tabela"><table>
+    <tr><th>Termo</th><th>Significado</th></tr>
+    <tr><td>Abstração</td><td>Focar no essencial e ignorar o detalhe irrelevante.</td></tr>
+    <tr><td>Algoritmo</td><td>Sequência finita e lógica de passos.</td></tr>
+    <tr><td>Backup</td><td>Cópia de segurança dos arquivos, em nuvem ou HD externo.</td></tr>
+    <tr><td>Bolha de filtro</td><td>Ver só o que o algoritmo prevê que você gosta.</td></tr>
+    <tr><td>Curadoria</td><td>Selecionar, verificar e validar o que se usa ou se compartilha.</td></tr>
+    <tr><td>Cyberbullying</td><td>Intimidar, humilhar, ameaçar ou assediar, de forma intencional e repetida, por meios digitais.</td></tr>
+    <tr><td>Decomposição</td><td>Dividir um problema em partes menores.</td></tr>
+    <tr><td>Deepfake</td><td>Conteúdo falso (rosto, voz, vídeo) criado com IA e muito convincente.</td></tr>
+    <tr><td>Desastre digital</td><td>Perda, corrupção ou inacessibilidade de dados.</td></tr>
+    <tr><td>Economia da atenção</td><td>Modelo em que a sua atenção e os seus dados dão lucro à plataforma.</td></tr>
+    <tr><td>Empregabilidade</td><td>Conseguir e manter um emprego.</td></tr>
+    <tr><td>Inteligência coletiva</td><td>Conhecimento construído por muitas pessoas conectadas.</td></tr>
+    <tr><td>LGPD</td><td>Lei que protege os dados pessoais.</td></tr>
+    <tr><td>Microdirecionamento</td><td>Anúncio para grupos minúsculos, por interesse, lugar e estado emocional.</td></tr>
+    <tr><td>Netiqueta</td><td>Boas maneiras na comunicação digital.</td></tr>
+    <tr><td>Pegada digital</td><td>Rastro do que postamos, curtimos e pesquisamos.</td></tr>
+    <tr><td>Phishing</td><td>Golpe por mensagem ou link falso para roubar dados.</td></tr>
+    <tr><td>Pós-verdade</td><td>Emoção e crença pesam mais que os fatos.</td></tr>
+    <tr><td>Privilégio mínimo</td><td>Acessar só o necessário para a função.</td></tr>
+    <tr><td>Soft skills</td><td>Comunicação, equipe, resolução de problemas, adaptabilidade.</td></tr>
+    <tr><td>TDIC</td><td>Hardware + software + rede.</td></tr>
+    <tr><td>Trabalhabilidade</td><td>Gerar renda de forma autônoma, adaptando-se ao mercado digital.</td></tr>
+    <tr><td>Transposição</td><td>Manter o conflito de uma obra e mudar o contexto.</td></tr>
+    <tr><td>Ubiquidade</td><td>Conexão permanente, em qualquer lugar.</td></tr>
+    <tr><td>Viés (de IA)</td><td>Preconceito presente nos dados que a IA replica e amplifica.</td></tr>
+    <tr><td>Viés de confirmação</td><td>Tendência de aceitar o que confirma o que já pensamos.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ SIMULADO ============ -->
+<section id="simulado">
+  <h2>Simulado</h2>
+  <p>Escolha o modo. As questões são sorteadas e as alternativas mudam de posição a cada vez. A explicação aparece logo depois de cada resposta.</p>
+  <div class="placar">
+    <button class="acao" id="simPar" type="button">Simulado: Festival (10 questões)</button>
+    <button class="acao" id="simFin" type="button">Simulado: Prova final (20 questões)</button>
+  </div>
+  <div id="simArea"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>Material de apoio elaborado a partir das aulas 111 a 119 e do Festival de Curtas da Consciência Negra (1ª série, 2026). As situações dos exercícios são inventadas para o estudo e <b>não são as questões das provas</b>. Seu progresso fica salvo apenas neste aparelho.</p>
+</footer>
+
+<script>
+"use strict";
+
+/* ===== Banco de questões (situações inventadas para o estudo) =====
+   c = alternativa correta; e = quatro erradas; a = aula; fb = explicação */
+const Q = [
+/* ---- 111 ---- */
+{a:"111", t:"Karen trabalha numa empresa de logística. Todo semestre ela faz um curso online para atualizar o que sabe, mantém o currículo digital em dia e escreve mensagens claras para os colegas. Ela quer continuar sendo chamada para novas vagas e manter o emprego.",
+ q:"Esse conjunto de atitudes fortalece principalmente a sua:",
+ c:"empregabilidade, isto é, a capacidade de conseguir e de manter um emprego.",
+ e:["trabalhabilidade, porque ela precisa abrir o próprio negócio e deixar de ter patrão.","ubiquidade, porque ela só estuda quando está dentro da empresa onde trabalha.","pegada digital, porque o currículo online apaga tudo o que ela já postou na internet.","abstração, porque ela deixa de lado as tarefas essenciais para fazer cursos."],
+ fb:"Empregabilidade = conseguir e manter emprego. Trabalhabilidade seria gerar renda de forma autônoma, sem vaga fixa. Ref.: aula 111."},
+{a:"111", t:"Pedro passa horas por dia no celular, mas só assiste e curte o que os outros fazem. Nunca produziu nada nem se perguntou por que o aplicativo lhe mostra certas coisas.",
+ q:"O desafio que o curso propõe a quem está na situação de Pedro é:",
+ c:"deixar de ser usuário passivo e se tornar um protagonista crítico, capaz também de criar.",
+ e:["abandonar totalmente a internet, já que a tecnologia sempre age contra o usuário.","aceitar o que os aplicativos mostram, porque a tecnologia sempre sabe o que é melhor.","aprender só a usar o hardware, pois software e rede não fazem parte das TDIC.","esperar que a escola faça todas as escolhas digitais por ele, evitando riscos."],
+ fb:"O curso pede passar de usuário passivo a protagonista crítico e autor: “a tecnologia te serve ou você serve à tecnologia?”. Ref.: aula 111."},
+{a:"111",
+ q:"As TDIC (Tecnologias Digitais de Informação e Comunicação) são formadas pela combinação de:",
+ c:"hardware, software e rede, que redefinem as práticas sociais, o conhecimento e o trabalho.",
+ e:["apenas computadores, que são os únicos aparelhos capazes de acessar a internet.","apenas aplicativos de mensagem, que substituíram todas as outras formas de comunicação.","papel, caneta e livros, que continuam sendo a base de toda comunicação digital.","redes sociais e jogos, que são as únicas tecnologias que influenciam o trabalho."],
+ fb:"TDIC = hardware + software + rede. Ref.: aula 111."},
+/* ---- 112 ---- */
+{a:"112", t:"Iara anota as faltas da turma e percebe que elas aumentam sempre nas segundas-feiras e nos dias seguintes a feriados. Com isso, consegue prever em quais dias a sala ficará mais vazia.",
+ q:"O pilar do pensamento computacional que Iara usou foi o:",
+ c:"reconhecimento de padrões, que identifica o que se repete para poder prever.",
+ e:["decomposição, que divide o problema em partes menores para cada pessoa resolver uma.","abstração, que escolhe o essencial e descarta tudo o que não ajuda a resolver.","algoritmo, que escreve uma sequência de passos para que alguém repita a tarefa.","uso da linguagem de baixo nível, que representa a informação apenas por zeros e uns."],
+ fb:"Notar o que se repete e usar isso para prever é reconhecimento de padrões. Ref.: aula 112."},
+{a:"112", t:"O mapa do metrô mostra apenas as linhas e as estações, na ordem em que aparecem. Ele não desenha as ruas, os prédios nem as árvores do caminho.",
+ q:"Ao mostrar só o que importa para quem vai viajar, o mapa aplica a:",
+ c:"abstração, que mantém o essencial e ignora detalhes que não ajudam a resolver o problema.",
+ e:["decomposição, que divide a cidade em bairros para que cada bairro tenha o seu mapa.","reconhecimento de padrões, que prevê em que horário o metrô vai atrasar.","pegada digital, que registra por onde cada passageiro já andou na cidade.","curadoria, que verifica se as informações do mapa foram confirmadas por outros veículos."],
+ fb:"Abstração = focar no essencial e ignorar detalhes irrelevantes. Ref.: aula 112."},
+{a:"112", t:"Uma receita diz: “1. Escorra a água. 2. Coloque o macarrão. 3. Ferva a água. 4. Sirva.”",
+ q:"Por que essa receita falha como algoritmo?",
+ c:"Porque a ordem dos passos está errada, e um passo fora de lugar compromete o resultado.",
+ e:["Porque mistura água e alimento, e um algoritmo só pode tratar de um ingrediente por vez.","Porque não tem imagens ilustrando cada passo, e sem imagens nenhum algoritmo funciona.","Porque foi escrita por uma pessoa, e algoritmos só valem se criados por computadores.","Porque “ferver” e “escorrer” significam a mesma coisa e, por isso, o passo se repete."],
+ fb:"Algoritmo = sequência finita e lógica de passos; a ordem importa (como esquecer o freio de mão ao trocar o pneu). Ref.: aula 112."},
+{a:"112",
+ q:"Quando uma pessoa pede a uma IA, em português comum, “faça um resumo deste texto”, ela está usando uma linguagem que representa:",
+ c:"o nível máximo de abstração: ela conversa com a máquina sem precisar escrever código.",
+ e:["o nível mais baixo de abstração, feito só de zeros e uns que a pessoa precisa digitar.","uma linguagem de baixo nível, usada para controlar diretamente os circuitos.","um algoritmo em Python, que é obrigatório para falar com qualquer IA.","um tipo de pegada digital, que apaga os dados do usuário depois do pedido."],
+ fb:"A escala vai de baixo nível (bits) a alto nível (Python, SQL) e, no topo, a IA com prompts em linguagem natural. Ref.: aula 112."},
+/* ---- 113 ---- */
+{a:"113", t:"Antes de chamar Lia para uma entrevista, a empresa pesquisou o nome dela e viu comentários agressivos que ela fez aos 14 anos e fotos de festas.",
+ q:"O que a empresa encontrou faz parte da:",
+ c:"pegada digital, o rastro de tudo o que postamos, curtimos e pesquisamos, que pode ser visto por recrutadores.",
+ e:["netiqueta, que é a lista de regras que a empresa envia aos candidatos.","ubiquidade, que mostra apenas as postagens feitas na semana da entrevista.","autenticação em duas etapas, que protege os arquivos guardados no celular.","pós-verdade, que faz as postagens antigas valerem menos que as novas."],
+ fb:"Pegada digital é o rastro do que fazemos na rede e é usada por empresas e recrutadores. Ref.: aula 113."},
+{a:"113", t:"Um site oferece 5% de desconto na primeira compra, mas exige foto do RG, endereço completo e acesso aos contatos do celular, sem dizer para que usará esses dados.",
+ q:"Pensando na LGPD, a atitude mais adequada de quem usa o site é:",
+ c:"questionar para que os dados serão usados e só consentir em informar o que for realmente necessário.",
+ e:["informar tudo, porque um desconto justifica qualquer pedido de dados.","informar tudo, porque a LGPD obriga o cidadão a entregar seus dados a qualquer site.","usar um Wi-Fi público para informar os dados, já que ele é mais seguro que o de casa.","postar o RG nas redes sociais para provar que o site é confiável."],
+ fb:"Pela LGPD os dados pertencem ao titular e as organizações precisam de consentimento. Ref.: aulas 113 e 119."},
+{a:"113", t:"Chega uma mensagem: “Você ganhou um prêmio! Clique no link e confirme sua senha em até 10 minutos.”",
+ q:"Essa mensagem tem as marcas de phishing. O que fazer?",
+ c:"Não clicar no link, não informar a senha e, se possível, denunciar a mensagem.",
+ e:["Clicar rápido, pois prêmios desaparecem se a pessoa demora a responder.","Informar só metade da senha, porque assim o golpista não consegue acessar a conta.","Repassar para os amigos, para que eles também possam ganhar o prêmio.","Conectar-se a um Wi-Fi público antes de clicar, para ficar mais seguro."],
+ fb:"Phishing = link ou mensagem falsa que tenta roubar dados; a urgência é uma pista. Ref.: aula 113."},
+{a:"113",
+ q:"Qual é o principal risco de acessar a conta do banco por um Wi-Fi público aberto?",
+ c:"Alguém pode interceptar os dados que passam pela rede, como senhas.",
+ e:["O banco bloqueia a conta, porque só aceita acessos feitos de casa.","A LGPD proíbe o uso de bancos por redes públicas.","O celular perde a pegada digital e deixa de ser identificado.","A senha se torna automaticamente mais forte, e o acesso fica mais demorado."],
+ fb:"Em Wi-Fi público há risco de interceptação dos dados. Ref.: aula 113."},
+/* ---- 114 ---- */
+{a:"114", t:"Um golpista descobriu a senha do e-mail de Bruno, mas não conseguiu entrar: o serviço pediu um código enviado ao celular de Bruno, que o golpista não tinha.",
+ q:"O que protegeu Bruno foi:",
+ c:"a verificação em duas etapas (2FA), que exige um código além da senha.",
+ e:["o backup, que impede o golpista de ver qualquer mensagem do e-mail.","o privilégio mínimo, que limita o que cada pessoa acessa numa empresa.","a netiqueta, que faz o golpista respeitar as regras de boa convivência.","a atualização do aplicativo de fotos, que bloqueia todos os golpes por e-mail."],
+ fb:"2FA = código no celular além da senha. Ref.: aula 114."},
+{a:"114", t:"O celular de Ana caiu na piscina e parou de funcionar. Ela ficou calma: as fotos e os trabalhos estavam copiados na nuvem e num HD externo, atualizados toda semana.",
+ q:"O hábito de segurança que salvou os arquivos de Ana foi:",
+ c:"o backup frequente, única garantia de recuperar os dados depois de um desastre digital.",
+ e:["a senha forte, que protege o celular contra queda e contra água.","o uso de Wi-Fi público, que guarda uma cópia de tudo o que passa por ele.","a pegada digital, que devolve ao dono todos os arquivos apagados.","o consentimento da LGPD, que obriga o celular a funcionar depois de molhado."],
+ fb:"O backup é a única garantia de recuperação depois da perda de dados. Ref.: aula 114."},
+{a:"114", t:"Numa clínica, a recepcionista consegue ver a agenda de consultas, mas não abre os prontuários médicos dos pacientes. Só a equipe de saúde acessa essas informações.",
+ q:"Essa regra de acesso segue o princípio do:",
+ c:"privilégio mínimo, em que cada pessoa acessa só o necessário para a sua função.",
+ e:["backup, em que cada pessoa guarda uma cópia de todos os arquivos da empresa.","phishing, em que o acesso é liberado a quem enviar um link por mensagem.","viés de confirmação, em que cada pessoa vê só o que confirma o que já pensa.","ubiquidade, em que todos acessam tudo, de qualquer lugar e a qualquer hora."],
+ fb:"Privilégio mínimo = acesso só ao que a função exige. Ref.: aula 114."},
+{a:"114", t:"Num grupo da turma, circula a foto íntima de uma colega, enviada sem a permissão dela. Muitos já encaminharam.",
+ q:"A atitude ética, de acordo com o curso, é:",
+ c:"não repassar, não comentar de forma ofensiva e avisar um adulto responsável ou denunciar.",
+ e:["repassar só para quem pedir, porque assim a foto circula menos.","comentar com piadas, porque o grupo é fechado e a ofensa não tem consequências.","esperar para ver se a colega reclama e, só então, decidir se deve parar de repassar.","ficar calado e sair do grupo, porque a situação não é problema de ninguém."],
+ fb:"Não replicar ofensas e nudes, e denunciar. Ref.: aulas 114 e 118."},
+/* ---- 115 ---- */
+{a:"115", t:"Caio diz: “A IA escreve tão bem que ela entende o que está dizendo, igual a uma pessoa.”",
+ q:"Do ponto de vista do que estudamos, essa afirmação está:",
+ c:"errada: a IA processa muitos dados, reconhece padrões e prevê a próxima informação, sem compreender o significado.",
+ e:["certa: a IA tem consciência e empatia e, por isso, compreende o que escreve.","certa: a IA aprende sozinha valores e opiniões, como qualquer pessoa.","errada: a IA não usa dados; ela só repete frases escritas uma a uma pelo programador.","errada: a IA só funciona com zeros e uns digitados pelo usuário a cada pergunta."],
+ fb:"A IA gera conteúdo sem compreender o significado. Consciência e empatia são da inteligência humana. Ref.: aula 115."},
+{a:"115", t:"Um sistema que ajuda a escolher currículos foi treinado com dados de contratações antigas de uma empresa, que quase só contratava homens. Depois de pronto, o sistema passou a dar notas menores a currículos de mulheres.",
+ q:"O que explica o comportamento do sistema é:",
+ c:"o viés nos dados de treino: a IA replica e pode amplificar preconceitos presentes nos dados.",
+ e:["a empatia da IA, que decidiu proteger os candidatos que já eram conhecidos.","a curadoria humana, que revisou cada currículo e escolheu os melhores.","a LGPD, que obriga as empresas a contratar apenas o grupo que já trabalha nelas.","a ubiquidade, que faz o sistema funcionar apenas à noite, em qualquer lugar."],
+ fb:"Dados com preconceito → IA que replica e amplifica o preconceito. Ref.: aula 115."},
+{a:"115", t:"Mari pediu a uma IA um texto sobre o tema do trabalho e entregou exatamente o que veio, sem ler. O texto tinha uma informação inventada.",
+ q:"O erro de Mari foi:",
+ c:"terceirizar o aprendizado: o certo é usar a IA para ideias e depois revisar e validar o conteúdo.",
+ e:["usar a IA, que é proibida em qualquer atividade escolar.","revisar o texto, porque a IA nunca erra e revisar é perda de tempo.","escrever o tema no pedido, pois a IA funciona melhor quando não recebe o assunto.","pedir ajuda a um colega, porque IA e pessoas nunca devem trabalhar juntas."],
+ fb:"Curadoria: usar a IA para ideias, revisar e validar; nunca copiar e colar. Ref.: aula 115."},
+{a:"115",
+ q:"Qual das características abaixo é uma vantagem da inteligência humana (IH) sobre a IA?",
+ c:"consciência, empatia, flexibilidade e valores próprios.",
+ e:["rapidez para processar milhões de dados em poucos segundos.","capacidade de seguir a lógica dos dados sem se cansar.","produção de grande volume de conteúdo em pouco tempo.","aplicação do mesmo cálculo a milhares de casos ao mesmo tempo."],
+ fb:"Rapidez, volume e lógica dos dados são pontos fortes da IA. Ref.: aula 115."},
+/* ---- 116 ---- */
+{a:"116", t:"Corre no WhatsApp a notícia de que as aulas acabarão uma semana antes do previsto. Não há fonte, mas muita gente compartilha porque “é o que todo mundo queria”.",
+ q:"O fenômeno em que a emoção e a crença influenciam mais que os fatos objetivos é a:",
+ c:"pós-verdade.",
+ e:["netiqueta, que organiza as regras de convivência nos grupos.","abstração, que separa o essencial do detalhe em um problema.","trabalhabilidade, que permite gerar renda de forma autônoma.","segmentação, que cria anúncios sob medida para grupos pequenos."],
+ fb:"Pós-verdade = fatos objetivos influenciam menos que emoção e crença. Ref.: aula 116."},
+{a:"116", t:"Chega um áudio alarmante dizendo que um supermercado da cidade foi interditado. Quem mandou pede: “Repassa pra todo mundo!”",
+ q:"A atitude mais adequada de quem faz curadoria da informação é:",
+ c:"verificar a fonte e a data, ver se outros veículos confirmam e, na dúvida, não compartilhar.",
+ e:["compartilhar logo, porque notícias ruins precisam chegar rápido.","compartilhar com “será que é verdade?” no fim: a dúvida resolve o problema.","acreditar, porque áudios não podem ser manipulados.","compartilhar só com os mais próximos, o que elimina qualquer consequência."],
+ fb:"Verificar fonte, data e confirmação por outros veículos; na dúvida, não compartilhar. Compartilhar falsidade pode ter consequência legal. Ref.: aula 116."},
+{a:"116", t:"Léo só segue perfis que pensam como ele e silencia quem discorda. Por isso, acha que “todo mundo” pensa igual a ele.",
+ q:"A situação de Léo mostra:",
+ c:"a bolha e o viés de confirmação, que nos fazem ver só o que reforça o que já pensamos.",
+ e:["a curadoria, que o leva a conferir todas as fontes disponíveis.","a LGPD, que o obriga a seguir perfis iguais aos seus.","o pensamento computacional, que decompõe as opiniões em partes menores.","o backup, que guarda opiniões diferentes da dele para uso futuro."],
+ fb:"Viés de confirmação e bolhas: procuramos o que confirma o que já pensamos. Ref.: aula 116."},
+/* ---- 117 ---- */
+{a:"117", t:"Duas primas pesquisaram o mesmo tênis. Uma recebeu anúncios com fotos de pessoas correndo; a outra, anúncios com “últimas unidades, aproveite hoje!”. Cada anúncio foi montado para um grupo pequeno de pessoas com perfil parecido.",
+ q:"Esse recurso, que adapta o anúncio a grupos pequenos por interesse, localização e até estado emocional, chama-se:",
+ c:"segmentação, ou microdirecionamento.",
+ e:["abstração de dados, que apaga os dados para que o anúncio seja igual para todos.","backup publicitário, que guarda uma cópia do anúncio para o caso de ele sumir.","privilégio mínimo, que permite mostrar a cada pessoa só um anúncio por dia.","curadoria, em que o próprio usuário escolhe todos os anúncios que verá."],
+ fb:"Segmentação e microdirecionamento usam a pegada digital para criar anúncios para grupos minúsculos. Ref.: aula 117."},
+{a:"117", t:"Luma só assiste a vídeos de um tipo de música. Em pouco tempo, o aplicativo passou a sugerir só esse tipo, e ela quase nunca vê coisas diferentes.",
+ q:"O efeito de ver apenas o que a análise dos seus padrões indica que você já gosta é a:",
+ c:"bolha de filtro.",
+ e:["deepfake, que troca o rosto das pessoas nos vídeos.","autenticação em duas etapas, que pede um código a cada vídeo.","netiqueta, que proíbe o aplicativo de mostrar vídeos diferentes.","decomposição, que divide cada vídeo em cenas menores."],
+ fb:"O algoritmo analisa padrões e prevê o que mostrar: bolha de filtro. Ref.: aula 117."},
+{a:"117", t:"Um aplicativo de vídeos curtos não cobra mensalidade de ninguém, mas dá lucro todo mês, mostrando anúncios sob medida para cada usuário.",
+ q:"De onde vem o lucro desse aplicativo, segundo a ideia de economia da atenção?",
+ c:"dos dados e do tempo de atenção dos usuários, que são usados para vender anúncios.",
+ e:["de uma taxa escondida cobrada pelo aplicativo a cada vídeo que o usuário assiste.","de um imposto que o governo repassa às empresas de aplicativos gratuitos.","da venda dos aparelhos celulares aos usuários que baixam o aplicativo.","de doações voluntárias dos usuários, que pagam para ajudar o aplicativo."],
+ fb:"Economia da atenção: em serviços gratuitos, os dados e a atenção do usuário é que geram lucro (“se você não paga pelo produto, o produto é você”). Ref.: aula 117."},
+{a:"117", t:"Antes de comprar um fone que apareceu várias vezes nos anúncios, Davi parou e se perguntou: “Eu preciso disso ou só desejo porque me mostraram vezes demais?”",
+ q:"Davi está exercitando:",
+ c:"a autonomia diante da persuasão digital, distinguindo o que precisa do que apenas deseja.",
+ e:["a terceirização das escolhas, deixando o algoritmo decidir o que comprar.","o compartilhamento de dados, para que a loja o conheça melhor.","o cyberbullying contra a loja, por insistir nos anúncios.","a empregabilidade, pois comprar um fone melhora o currículo."],
+ fb:"Terceirizar escolhas é perder autonomia; o exercício é diferenciar precisar de desejar. Ref.: aula 117."},
+/* ---- 118 ---- */
+{a:"118",
+ q:"Qual das situações abaixo é cyberbullying, e não apenas uma discordância?",
+ c:"Criar um perfil falso para humilhar um colega e publicar ofensas sobre ele toda semana.",
+ e:["Responder, com educação, a uma opinião de um colega num comentário, discordando dele.","Enviar a um colega uma mensagem pedindo desculpas depois de uma briga.","Postar uma crítica a um filme que toda a turma assistiu.","Combinar pelo grupo a data da prova de recuperação."],
+ fb:"Cyberbullying = intimidar, humilhar, ameaçar ou assediar de forma intencional e repetida por meios digitais. Ref.: aula 118."},
+{a:"118",
+ q:"A lei que define bullying e cyberbullying e criou o Programa de Combate à Intimidação Sistemática é a:",
+ c:"Lei 13.185/2015.",
+ e:["Lei 12.965/2014 (Marco Civil), que prevê a remoção de conteúdo ofensivo por ordem judicial.","Lei 13.663/2018, que manda as escolas promoverem conscientização e prevenção.","Lei 9.610/1998, que trata dos direitos autorais.","Lei 12.965/2014 (Marco Civil), que cria o Programa de Combate à Intimidação Sistemática."],
+ fb:"13.185/2015 define bullying e cyberbullying. Marco Civil (12.965/2014): remoção por ordem judicial. 13.663/2018: escolas. Ref.: aula 118."},
+{a:"118", t:"Um vídeo humilhante de uma aluna circula na rede e precisa ser retirado do ar.",
+ q:"Qual lei prevê a remoção desse tipo de conteúdo ofensivo por ordem judicial?",
+ c:"O Marco Civil da Internet (Lei 12.965/2014).",
+ e:["A Lei 13.663/2018, que cuida da conscientização e da prevenção nas escolas.","A Lei 9.610/1998, que cuida dos direitos autorais.","A Lei 13.185/2015, que prevê a remoção de qualquer vídeo sem precisar de decisão judicial.","A LGPD, que obriga as plataformas a apagar todos os vídeos de menores."],
+ fb:"Marco Civil = remoção de conteúdo ofensivo por ordem judicial. Ref.: aula 118."},
+{a:"118", t:"Rafa não criou o meme que humilha um colega, mas curtiu e repassou a vários grupos.",
+ q:"Segundo o curso, quem tem responsabilidade no cyberbullying?",
+ c:"Quem cria, mas também quem curte e repassa; a responsabilidade das plataformas é debatida.",
+ e:["Só quem cria, pois quem repassa apenas ajuda a divulgar.","Ninguém, porque o que está na internet é anônimo e não pode ser rastreado.","Só a plataforma, pois o usuário não tem nenhum controle sobre o que posta.","Só a vítima, que deveria ter configurado melhor a privacidade do perfil."],
+ fb:"Responsáveis: quem cria, quem curte/repassa e (em debate) a plataforma. As pegadas dos agressores podem ser rastreadas. Ref.: aula 118."},
+/* ---- 119 ---- */
+{a:"119",
+ q:"Qual das situações abaixo é um dever do cidadão digital?",
+ c:"Dar crédito ao autor de uma imagem usada num trabalho, respeitando os direitos autorais.",
+ e:["Pedir a senha dos colegas, para vigiar a segurança do grupo.","Compartilhar tudo o que chega, para exercer a liberdade de expressão.","Copiar trabalhos prontos da internet sem citar, pois o que é público é de todos.","Exigir que as plataformas apaguem as opiniões de quem discorda."],
+ fb:"Deveres: respeitar a autoria, não replicar ódio, denunciar cyberbullying e verificar fontes. Ref.: aula 119."},
+{a:"119",
+ q:"O Marco Civil da Internet, conhecido como “Constituição da internet”, trata principalmente de:",
+ c:"direitos e deveres na rede, como a liberdade de expressão e o acesso à informação.",
+ e:["regras de punição para estudantes que usam o celular na escola.","apenas direitos autorais e plágio.","uma lista de sites que não podem ser acessados no Brasil.","regras para que as empresas escolham quais currículos recebem."],
+ fb:"Marco Civil: direitos e deveres na rede, liberdade de expressão e acesso à informação. Ref.: aula 119."},
+{a:"119", t:"Uma aluna posta, sem pedir licença, o vídeo de um colega dançando na quadra. Ele pede que ela apague, e ela responde: “É a minha liberdade de postar.”",
+ q:"Qual é o melhor raciocínio de cidadania digital?",
+ c:"A liberdade de expressão não anula o direito de imagem do colega: o certo é respeitar o pedido e apagar.",
+ e:["A liberdade de expressão vale mais que qualquer direito, então ela pode manter o vídeo.","Como o vídeo foi gravado na escola, ele pertence à escola e ela pode fazer o que quiser.","Se o vídeo já foi curtido, apagar não adianta e o pedido deve ser ignorado.","O colega deveria ter pedido antes de dançar em público; por isso, a culpa é dele."],
+ fb:"Direitos e deveres andam juntos: a liberdade de expressão não dispensa o respeito ao direito de imagem. Ref.: aula 119."},
+/* ---- Festival ---- */
+{a:"festival", t:"Um grupo recebeu o trecho de uma obra (inventada para este estudo) em que um aprendiz é humilhado pelo mestre diante de todos, e ninguém o defende.",
+ q:"Qual ideia mantém o conflito e muda o contexto, isto é, é uma transposição?",
+ c:"Na quadra da escola, um aluno é humilhado pelo capitão do time diante da turma, e ninguém o defende.",
+ e:["Um aluno de roupa antiga lê o trecho inteiro na porta da escola, palavra por palavra.","Os alunos mostram fotos de oficinas antigas e explicam como funcionava o ofício.","Uma festa-surpresa para o professor, sem nenhuma relação com humilhação.","Dois alunos conversam sobre a vida do autor e mostram a capa do livro."],
+ fb:"Transpor = manter o conflito e mudar o contexto. Repetir o original com figurino de época é ilustrar. Ref.: Festival (ideia central)."},
+{a:"festival", t:"O grupo B tem um poema forte, narrado em primeira pessoa, só 3 integrantes e pouco tempo para gravar.",
+ q:"O formato do Festival que combina com essa situação é o:",
+ c:"monólogo: um ator, de 1 a 2 minutos, em plano único ou com voz em off sobre imagens.",
+ e:["eco, em que dez personagens de hoje discutem o poema por vinte minutos.","transposição com cinco cenários diferentes, que exige um dia inteiro de gravação.","documentário, com entrevistas de especialistas e imagens de arquivo.","videoclipe, em que a música precisa aparecer em todos os planos."],
+ fb:"O monólogo é bom para poemas, cartas e discursos. Ref.: Festival (3 formatos)."},
+{a:"festival",
+ q:"No formato “eco”, o grupo:",
+ c:"mostra personagens de hoje vivendo um dilema e cita a obra em um ou dois momentos.",
+ e:["lê a obra inteira em plano único, sem nenhuma outra pessoa em cena.","repete as falas da obra com o mesmo cenário e o mesmo figurino da época.","grava o som de ecos em lugares fechados para usar como trilha.","mostra a obra em fotos e legendas, sem atores."],
+ fb:"Eco = personagens de hoje + dilema + citação da obra em 1 ou 2 momentos. Ref.: Festival (3 formatos)."},
+{a:"festival",
+ q:"A ordem dos 4 passos do grupo para criar o curta é:",
+ c:"achar o conflito → mudar o contexto → escolher o conceito e onde ele aparece → fechar com imagem ou pergunta.",
+ e:["mudar o contexto → fechar com uma pergunta → achar o conflito → escolher o conceito.","escolher a trilha → filmar → achar o conflito → fechar com lição de moral.","fechar o final → achar o conflito → escolher o figurino → mudar o contexto.","filmar → editar → mudar o contexto → achar o conflito."],
+ fb:"Os passos: (1) achar o conflito, (2) mudar o contexto, (3) escolher um conceito e onde aparece, (4) fechar com imagem ou pergunta. Ref.: Festival (4 passos)."},
+{a:"festival",
+ q:"Para o final do curta, o Festival orienta:",
+ c:"fechar com uma imagem ou com uma pergunta, sem lição de moral pronta.",
+ e:["terminar com um narrador explicando a moral da história para o público.","terminar com um texto longo na tela, resumindo tudo o que o curta quis dizer.","terminar no meio da cena, sem créditos, para deixar o público confuso.","terminar com uma legenda dizendo qual personagem estava certo e qual estava errado."],
+ fb:"O quarto passo é fechar com imagem ou pergunta, sem lição de moral pronta. Ref.: Festival (4 passos)."},
+{a:"festival", t:"O roteiro de um grupo tem uma cena de agressão. Alguém propõe filmar o soco de perto, em câmera lenta.",
+ q:"De acordo com o pacto de respeito do Festival, o grupo deve:",
+ c:"deixar a violência fora de quadro, mostrando só o som, a sombra ou a reação de quem vê.",
+ e:["filmar de perto, porque a cena precisa chocar para ter valor.","trocar o soco por um tapa de verdade, leve, para parecer natural.","filmar apenas o rosto de quem apanha, de perto, durante a cena inteira.","transformar a cena em comédia, com risadas gravadas."],
+ fb:"Pacto de respeito: violência fora de quadro (som, sombra ou reação de quem vê). Ref.: Festival (pacto de respeito)."},
+{a:"festival", t:"Para interpretar um personagem negro, um grupo pensa em pedir que um colega de pele clara passe maquiagem escura no rosto.",
+ q:"O pacto de respeito do Festival:",
+ c:"proíbe isso: a mudança de cor da pele não deve ser feita com maquiagem; pode ser sugerida com luz, edição ou figurino.",
+ e:["permite, desde que o colega peça desculpas depois da exibição.","permite, desde que a maquiagem seja bem feita e feita com respeito.","permite, se o professor concordar apenas com a cor do figurino.","obriga a escalar para o papel apenas quem tiver a mesma cor de pele do personagem."],
+ fb:"Sem blackface nem maquiagem para mudar a cor da pele; o protagonismo é voluntário (ninguém é escalado pela cor da pele). Ref.: Festival (pacto de respeito)."},
+{a:"festival", t:"Um grupo quer usar na íntegra o texto de um autor que morreu em 12 de março de 1960. Pela lei de direitos autorais (9.610/1998), a proteção dura 70 anos, contados de 1º de janeiro do ano seguinte à morte.",
+ q:"Em 2026, o texto desse autor está:",
+ c:"ainda protegido (até 31/12/2030); o grupo deve usar só como inspiração e escrever falas próprias.",
+ e:["em domínio público desde 2020, e pode ser copiado sem nenhum cuidado.","em domínio público desde 1960, porque o autor morreu há mais de 50 anos.","protegido para sempre, e nenhum grupo pode se inspirar nele.","livre, pois tudo o que está na internet pode ser copiado."],
+ fb:"A contagem começa em 1º/01/1961; 70 anos depois, a proteção termina em 31/12/2030. Ref.: Festival (direitos autorais); aula 119."},
+{a:"festival", t:"O autor de um romance morreu em 1900, e o grupo encontrou uma tradução publicada em 2015, com notas de um estudioso.",
+ q:"O que o grupo deve fazer com as falas do curta?",
+ c:"reescrever as falas com as próprias palavras, porque a tradução e a edição comentada podem ter proteção própria.",
+ e:["copiar as falas da tradução, pois o autor original está em domínio público.","copiar as falas da tradução e esconder o nome do tradutor nos créditos.","pedir que os atores decorem as notas do estudioso e as digam como falas.","desistir da obra, pois qualquer obra que tenha tradução fica proibida."],
+ fb:"Autor em domínio público não garante que a tradução ou a edição comentada também estejam: reescreva as falas. Ref.: Festival (direitos autorais)."},
+{a:"festival", t:"O grupo vai gravar uma cena no pátio, onde passam alunos de outras turmas.",
+ q:"Antes de começar a gravar, é preciso:",
+ c:"obter a autorização de imagem das pessoas que aparecerão no curta.",
+ e:["só conferir a bateria do celular, pois a autorização é pedida depois da exibição.","pedir autorização apenas dos professores, pois os alunos podem ser filmados sem aviso.","pedir aos colegas que não olhem para a câmera, o que dispensa a autorização.","publicar primeiro e pedir a autorização só de quem reclamar."],
+ fb:"A autorização de imagem vem antes de qualquer gravação. Ref.: Festival (autorização de imagem); aula 119 (direito de imagem)."},
+{a:"festival",
+ q:"Nos créditos do curta, o grupo deve informar:",
+ c:"a obra e o autor adaptados, o elenco, a equipe e os agradecimentos.",
+ e:["só o nome da escola e a data da exibição.","apenas o nome do editor, porque ele fez o último trabalho do curta.","somente o nome do autor da obra, já que o grupo não tem autoria.","nada, porque os créditos fariam o curta passar de 5 minutos."],
+ fb:"Créditos no final: obra e autor adaptados, elenco, equipe, agradecimentos. Ref.: Festival (créditos); aula 119 (respeito à autoria)."},
+{a:"festival",
+ q:"Na ficha de adaptação, o que vai na linha “O que MUDA”?",
+ c:"o contexto: o lugar, a época, as pessoas e a linguagem, como a escola ou o grupo de WhatsApp.",
+ e:["o conflito central da obra, que é trocado por outro mais atual.","o nome do autor, que é trocado pelo do roteirista.","a duração mínima, que passa de 3 minutos para 30.","o conceito estudado, que deixa de aparecer na história."],
+ fb:"A transposição mantém o conflito (MANTÉM) e muda o contexto (MUDA). Ref.: Festival (ficha de adaptação)."},
+{a:"festival",
+ q:"Qual trecho segue o modelo de roteiro do Festival?",
+ c:"CENA 2 | INT. | cantina | noite. Ação: Bia olha o pacote vazio sobre a mesa. BIA: Era meu.",
+ e:["Cena na cantina: Bia pensa em tudo o que sente e, em um parágrafo longo, o narrador explica a lição de moral.","CENA 2 | cantina. BIA: (fala por dois minutos, sem Ação, explicando o que o público deve pensar).","Ação: a câmera deve fazer o público chorar. BIA: tudo. FINAL: lição de moral escrita na tela.","BIA: Era meu. | CENA 2 | noite. Ação: (em branco). Locação: a ser decidida depois da filmagem."],
+ fb:"Modelo: CENA | EXT. ou INT. | local | dia/noite; Ação (o que a câmera mostra); PERSONAGEM: fala curta; final com imagem ou pergunta. Ref.: Festival (modelo de roteiro)."},
+{a:"festival", t:"Um grupo gravou o diálogo com a janela clara atrás dos atores, com o celular na vertical, a vários metros de distância e com vento forte.",
+ q:"Qual conjunto de cuidados corrige os erros do grupo?",
+ c:"luz na frente de quem fala, celular na horizontal, câmera perto de quem fala e abrigada do vento.",
+ e:["luz atrás dos atores, celular na vertical e câmera afastada para caber o cenário inteiro.","luz atrás dos atores, celular na horizontal e gravação de longe, para não atrapalhar a cena.","celular na horizontal, luz nas costas dos atores e vento a favor, para dar efeito dramático.","manter tudo como está e só aumentar o volume do celular na hora da edição."],
+ fb:"Horizontal; luz na frente (contraluz escurece o rosto); perto de quem fala, sem vento. Ref.: Festival (dicas de filmagem)."},
+{a:"festival", t:"Um grupo terminou um dia inteiro de filmagem.",
+ q:"O que o grupo deve fazer em seguida?",
+ c:"fazer o backup na nuvem ou no pendrive logo depois de gravar (e ter gravado duas tomadas de cada cena).",
+ e:["apagar as tomadas repetidas do celular para ter espaço para gravar mais.","deixar os vídeos só no celular de um integrante e avisar os demais.","editar imediatamente sem copiar nada, para ganhar tempo.","enviar os vídeos brutos para toda a escola, para ter cópias espalhadas."],
+ fb:"Backup logo após gravar; duas tomadas de cada cena. Ref.: Festival (dicas de filmagem); aula 114 (backup)."},
+{a:"festival",
+ q:"Na edição do curta, o grupo deve:",
+ c:"cortar o que não ajuda a história, manter a trilha baixa sob as falas, ficar entre 3 e 5 minutos e exportar em MP4, testando o arquivo.",
+ e:["manter todas as cenas, porque cortar prejudica a nota, e deixar a trilha mais alta que as falas.","deixar o curta com 15 minutos, para mostrar todo o trabalho de filmagem.","usar a trilha em volume alto para que as falas fiquem abafadas e a surpresa se mantenha.","exportar o curta em qualquer formato e só testar no dia do Festival."],
+ fb:"Edição: cortar o que não ajuda, trilha baixa sob as falas, 3 a 5 minutos, MP4 testado. Ref.: Festival (edição)."},
+{a:"festival", t:"O grupo C venceu o prêmio simbólico de “melhor curta” do Festival.",
+ q:"Qual é o efeito desse prêmio sobre a nota?",
+ c:"Nenhum: prêmios simbólicos não entram na nota, que segue a rubrica (roteiro 35%, curta 35%, reflexão 30%).",
+ e:["Soma 10 pontos à nota de todos os integrantes do grupo, de forma automática.","Garante a nota máxima na reflexão individual, que vale 30%.","Dispensa o grupo de entregar o roteiro, que vale 35% da nota.","Reduz a nota do curta, porque o prêmio indica que ele já foi avaliado."],
+ fb:"Rubrica: roteiro 35%, curta 35%, reflexão 30%. Prêmios simbólicos não entram na nota. Ref.: Festival (rubrica)."},
+{a:"festival",
+ q:"O dia 20 de novembro lembra:",
+ c:"a morte de Zumbi dos Palmares, em 1695, e é feriado nacional.",
+ e:["o nascimento de Zumbi dos Palmares, em 1695, e é dia letivo comum.","a assinatura da Lei Áurea, em 1888, e é feriado nacional.","a estreia do Festival de Curtas da escola, em 2026.","a morte de Machado de Assis, em 1908, e é feriado escolar."],
+ fb:"20/11: morte de Zumbi dos Palmares, em 1695; feriado nacional. Ref.: Festival (cuidados: contexto do 20/11)."},
+{a:"festival", t:"Num grupo de 5 alunos, uma pessoa escreve o roteiro, outra comanda a cena, outra grava, outra monta o vídeo e outra cuida dos locais, dos horários e do figurino.",
+ q:"A função de quem cuida dos locais, dos horários e do figurino é:",
+ c:"produção.",
+ e:["roteirista.","editor.","câmera.","diretor."],
+ fb:"Funções: roteirista, diretor, câmera, editor, produção e atores (com rodízio; é permitido acumular). Ref.: Festival (funções)."},
+{a:"festival",
+ q:"A sequência correta das etapas do projeto do Festival é:",
+ c:"escolha da obra → oficina de roteiro → roteiro e ficha de adaptação → storyboard e plano de filmagem → filmagem → edição → festival → reflexão individual.",
+ e:["filmagem → escolha da obra → roteiro e ficha → edição → festival → storyboard → reflexão individual.","escolha da obra → filmagem → oficina de roteiro → storyboard → edição → reflexão individual → festival.","oficina de roteiro → edição → escolha da obra → filmagem → storyboard → festival → reflexão individual.","escolha da obra → roteiro e ficha → edição → filmagem → storyboard → festival → reflexão individual."],
+ fb:"Escolha da obra → oficina de roteiro → roteiro e ficha → storyboard e plano de filmagem → filmagem fora da aula (com backup) → edição → festival → reflexão. Ref.: Festival (etapas)."}
+];
+
+/* ===== utilidades ===== */
+const LETRAS = ["A","B","C","D","E"];
+function embaralhar(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function el(tag, cls, txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function ler(k,pad){try{const v=localStorage.getItem(k);return v?JSON.parse(v):pad;}catch(e){return pad;}}
+
+/* ===== cartão de questão ===== */
+function cartaoQuestao(q, num, aoResponder){
+  const box = el("div","q");
+  if(num) box.appendChild(el("p","enun","Questão "+num));
+  if(q.t) box.appendChild(el("div","texto",q.t));
+  box.appendChild(el("p","enun",q.q));
+  const lista = embaralhar([{txt:q.c,ok:true}].concat(q.e.map(x=>({txt:x,ok:false}))));
+  const wrap = el("div","opts"); wrap.setAttribute("role","group"); wrap.setAttribute("aria-label","Alternativas");
+  const botoes = [];
+  lista.forEach((o,i)=>{
+    const b = el("button","opt"); b.type="button";
+    b.appendChild(el("span","l",LETRAS[i]));
+    b.appendChild(el("span","t",o.txt));
+    b.addEventListener("click",()=>{
+      botoes.forEach((x,j)=>{x.disabled=true; if(lista[j].ok)x.classList.add("certa");});
+      if(!o.ok) b.classList.add("errada");
+      const f = el("div","fb "+(o.ok?"acertou":"errou"));
+      f.appendChild(el("b",null,o.ok?"Correto!":"Não foi dessa vez."));
+      f.appendChild(el("span",null,(o.ok?"":"A alternativa certa está marcada em verde. ")+q.fb));
+      f.setAttribute("role","status");
+      box.appendChild(f);
+      if(aoResponder) aoResponder(o.ok,q);
+    });
+    botoes.push(b); wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+  return box;
+}
+
+/* ===== quizzes por aula ===== */
+function montarQuiz(cont){
+  const aula = cont.dataset.aula;
+  const lista = Q.filter(q=>q.a===aula);
+  cont.textContent = "";
+  const h = el("h3"); h.appendChild(el("span",null,"Teste-se ("+lista.length+" questões)"));
+  const refazer = el("button","acao sec pequeno","Refazer"); refazer.type="button";
+  refazer.addEventListener("click",()=>montarQuiz(cont));
+  h.appendChild(refazer); cont.appendChild(h);
+  embaralhar(lista).forEach((q,i)=>cont.appendChild(cartaoQuestao(q,i+1)));
+}
+document.querySelectorAll(".quiz").forEach(montarQuiz);
+
+/* ===== progresso ===== */
+const PARTES = ["111","112","113","114","115","116","117","118","119","festival"];
+let feitos = ler("edm-feitos",{});
+function atualizarProgresso(){
+  const n = PARTES.filter(p=>feitos[p]).length;
+  document.getElementById("barraI").style.width = (n/PARTES.length*100)+"%";
+  document.getElementById("barra").setAttribute("aria-valuenow",n);
+  document.getElementById("barraT").textContent = "Você marcou "+n+" de "+PARTES.length+" partes como estudadas.";
+  document.querySelectorAll("nav.menu a[data-nav]").forEach(a=>a.classList.toggle("feita",!!feitos[a.dataset.nav]));
+}
+document.querySelectorAll("input[data-feito]").forEach(c=>{
+  c.checked = !!feitos[c.dataset.feito];
+  c.addEventListener("change",()=>{feitos[c.dataset.feito]=c.checked;guardar("edm-feitos",feitos);atualizarProgresso();});
+});
+atualizarProgresso();
+
+/* ===== simulado ===== */
+const area = document.getElementById("simArea");
+function iniciarSimulado(modo){
+  const festival = Q.filter(q=>q.a==="festival");
+  const aulas = Q.filter(q=>q.a!=="festival");
+  const sel = modo==="par"
+    ? embaralhar(festival).slice(0,10)
+    : embaralhar(aulas).slice(0,15).concat(embaralhar(festival).slice(0,5));
+  const ordem = modo==="par" ? sel : embaralhar(sel);
+  let i = 0, acertos = 0; const erradas = [];
+  function mostrar(){
+    area.textContent = "";
+    if(i>=ordem.length){ return fim(); }
+    const pl = el("div","placar");
+    pl.appendChild(el("b",null,"Questão "+(i+1)+" de "+ordem.length));
+    pl.appendChild(el("span",null,"Acertos até agora: "+acertos));
+    area.appendChild(pl);
+    const cartao = cartaoQuestao(ordem[i],null,(ok,q)=>{
+      if(ok)acertos++; else erradas.push(q);
+      const prox = el("button","acao",i+1<ordem.length?"Próxima questão":"Ver resultado");
+      prox.type="button"; prox.style.marginTop="12px";
+      prox.addEventListener("click",()=>{i++;mostrar();area.scrollIntoView({block:"start"});});
+      cartao.appendChild(prox);
+    });
+    area.appendChild(cartao);
+  }
+  function fim(){
+    const pct = Math.round(acertos/ordem.length*100);
+    const r = el("div","resultado");
+    r.appendChild(el("h3",null,"Resultado: "+acertos+" de "+ordem.length+" ("+pct+"%)"));
+    const msg = pct>=70 ? "Muito bem! Refaça mais uma vez em outro dia para fixar."
+              : pct>=50 ? "Está no caminho. Releia as partes indicadas abaixo e refaça o simulado."
+              : "Calma: releia as partes indicadas abaixo, refaça as questões de cada aula e tente de novo.";
+    r.appendChild(el("p",null,msg));
+    const partes = [...new Set(erradas.map(q=>q.a))];
+    if(partes.length){
+      r.appendChild(el("p",null,"Revise estas partes:"));
+      const d = el("div","rev");
+      partes.forEach(p=>{const a=el("a",null,p==="festival"?"Festival":"Aula "+p);a.href="#"+(p==="festival"?"festival":"a"+p);d.appendChild(a);});
+      r.appendChild(d);
+    }
+    const nov = el("button","acao","Fazer outro simulado"); nov.type="button"; nov.style.marginTop="10px";
+    nov.addEventListener("click",()=>iniciarSimulado(modo));
+    r.appendChild(nov);
+    area.appendChild(r);
+    const rec = ler("edm-sim",{}); rec[modo]=Math.max(rec[modo]||0,pct); guardar("edm-sim",rec);
+    area.appendChild(el("p",null,"Seu melhor resultado neste modo (neste aparelho): "+rec[modo]+"%."));
+  }
+  mostrar(); area.scrollIntoView({block:"start"});
+}
+document.getElementById("simPar").addEventListener("click",()=>iniciarSimulado("par"));
+document.getElementById("simFin").addEventListener("click",()=>iniciarSimulado("fin"));
+</script>
+</body>
+</html>
